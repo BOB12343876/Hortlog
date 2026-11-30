@@ -78,12 +78,12 @@ h1,h2,h3{font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;font-we
 }
 
 /* strip */
-.strip{background:var(--sun);color:#0B1F20}
+.strip{background:var(--map);color:var(--deep);border-block:1px solid var(--line)}
 .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-top:0;padding-bottom:0}
-.strip .it{padding:26px 18px 24px;border-left:2px solid rgba(11,31,32,.18)}
+.strip .it{padding:24px 20px 22px;border-left:1px solid rgba(15,61,62,.16)}
 .strip .it:first-child{border-left:0}
-.strip b{display:block;font:800 44px/1 'Barlow Condensed',sans-serif}
-.strip span{font-weight:600;font-size:16px;display:block;margin-top:4px}
+.strip b{display:block;font:800 34px/1 'Barlow Condensed',sans-serif;letter-spacing:.01em;color:var(--deep)}
+.strip span{font-weight:600;font-size:15px;display:block;margin-top:6px;color:var(--soft)}
 @media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}.strip .it:nth-child(3){border-left:0}.strip .it{border-top:2px solid rgba(11,31,32,.18)}.strip .it:nth-child(-n+2){border-top:0}}
 
 section{padding:84px 0}
@@ -105,8 +105,8 @@ section{padding:84px 0}
 /* feature rows */
 .row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:44px 0}
 .row.flip .txt{order:2}
-.featband{background:var(--sun);color:#0B1F20;text-align:center;padding:84px 0 76px;margin-bottom:24px}
-.feat-h{font-size:clamp(34px,5.4vw,64px);max-width:none;margin:0 auto}.feat-h span{color:var(--deep)}
+.featband{background:var(--deep);color:#fff;text-align:center;padding:72px 0 68px;margin-bottom:24px;border-block:1px solid rgba(255,255,255,.08)}
+.feat-h{font-size:clamp(34px,5.4vw,64px);max-width:none;margin:0 auto;color:#fff}.feat-h span{color:var(--sun)}
 .row h3{font-size:clamp(30px,3.8vw,44px);text-transform:uppercase;margin-bottom:16px}
 .row p{margin:0 0 14px;color:var(--soft)}
 .row ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
@@ -127,6 +127,19 @@ section{padding:84px 0}
 .card p{margin:0;color:var(--soft);font-size:17px;line-height:1.5}
 
 .g4{grid-template-columns:repeat(4,1fr)}@media(max-width:980px){.g4{grid-template-columns:1fr 1fr}}@media(max-width:560px){.g4{grid-template-columns:1fr}}
+
+/* Hortlog landing: clearer value panels */
+.benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:38px}
+.benefit-item{display:grid;grid-template-columns:48px minmax(0,1fr);gap:18px;align-items:start;padding:25px 26px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;min-height:154px;box-shadow:0 8px 22px rgba(15,61,62,.045)}
+.benefit-mark{width:42px;height:42px;display:grid;place-items:center;background:var(--bg);border-radius:10px;color:var(--accent);font:800 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em}
+.benefit-item h3,.orchard-item h3{font:800 27px/1.05 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;color:var(--deep);margin:1px 0 8px}
+.benefit-item p,.orchard-item p{margin:0;color:var(--soft);font-size:17px;line-height:1.5}
+.orchard-section{background:var(--card);border-block:1px solid var(--line)}
+.orchard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:34px}
+.orchard-item{display:grid;grid-template-columns:14px minmax(0,1fr);gap:16px;padding:25px 10px 25px 2px;border-top:1px solid var(--line)}
+.orchard-pin{width:10px;height:10px;margin-top:7px;background:var(--accent);transform:rotate(45deg);border-radius:1px}
+@media(max-width:700px){.benefit-grid,.orchard-grid{grid-template-columns:1fr}.benefit-item{min-height:0;padding:21px 20px}.orchard-grid{gap:0}.orchard-item{padding:21px 4px}}
+
 /* desktop product preview */
 .desktop-section{background:var(--card);border-block:1px solid var(--line);overflow:hidden}
 .desktop-intro{max-width:790px}
@@ -410,16 +423,28 @@ footer a{color:#fff}
 <div class="it"><b>Patchy signal</b><span>no problem, it still opens</span></div>
 <div class="it"><b>Your team</b><span>manager to contractor, one orchard</span></div>
 </div></div>
-<section>
+<section class="benefit-section">
 <div class="wrap">
 <p class="eyebrow rv">What you get back</p>
 <h2 class="h2 rv">Never lose a job again.</h2>
 <p class="sub rv">Say it once, wherever you are in the orchard. Hortlog does the rest.</p>
-<div class="grid g4">
-<div class="card cut rv" style="--c:#FF6B2C"><h3>Nothing gets forgotten</h3><p>Every job, spray and problem is filed and dated the moment you say it, and it waits on your calendar.</p></div>
-<div class="card cut rv" style="--c:#E03131"><h3>Know exactly where</h3><p>Every PSA and dead vine is pinned on the aerial map of its block, so anyone can walk straight to it.</p></div>
-<div class="card cut rv" style="--c:#0A9C82"><h3>Audit ready, any day</h3><p>Records are kept as you go. When the auditor rings, your audit pack is one tap away.</p></div>
-<div class="card cut rv" style="--c:#1C7ED6"><h3>The whole crew in the loop</h3><p>Spray alerts, assigned jobs and morning reminders reach the right people before they walk in.</p></div>
+<div class="benefit-grid">
+<article class="benefit-item rv" style="--accent:#FF6B2C">
+<div class="benefit-mark" aria-hidden="true">01</div>
+<div><h3>Nothing gets forgotten</h3><p>Every job, spray and problem is filed and dated the moment you say it, and it waits on your calendar.</p></div>
+</article>
+<article class="benefit-item rv" style="--accent:#E03131">
+<div class="benefit-mark" aria-hidden="true">02</div>
+<div><h3>Know exactly where</h3><p>Every PSA and dead vine is pinned on the aerial map of its block, so anyone can walk straight to it.</p></div>
+</article>
+<article class="benefit-item rv" style="--accent:#0A9C82">
+<div class="benefit-mark" aria-hidden="true">03</div>
+<div><h3>Audit ready, any day</h3><p>Records are kept as you go. When the auditor rings, your audit pack is one tap away.</p></div>
+</article>
+<article class="benefit-item rv" style="--accent:#1C7ED6">
+<div class="benefit-mark" aria-hidden="true">04</div>
+<div><h3>The whole crew in the loop</h3><p>Spray alerts, assigned jobs and morning reminders reach the right people before they walk in.</p></div>
+</article>
 </div>
 </div>
 </section>
@@ -475,15 +500,15 @@ footer a{color:#fff}
 </div>
 </div>
 </section>
-<section style="background:var(--card);border-block:1px solid var(--line)">
+<section class="orchard-section">
 <div class="wrap">
 <p class="eyebrow rv">Built for the orchard</p>
 <h2 class="h2 rv">Made for a real orchard.</h2>
-<div class="grid g4">
-<div class="card cut rv" style="--c:#FF6B2C"><h3>Works with patchy signal</h3><p>Hortlog opens fast and keeps working when the signal drops. It catches up when you are back in range.</p></div>
-<div class="card cut rv" style="--c:#0A9C82"><h3>On your Home Screen</h3><p>No app store needed. Open it in your phone’s browser and add it to your Home Screen.</p></div>
-<div class="card cut rv" style="--c:#7C4DFF"><h3>Your records are yours</h3><p>Only people in your orchard see your records. Built to follow the New Zealand Privacy Act 2020.</p></div>
-<div class="card cut rv" style="--c:#1C7ED6"><h3>Alerts that matter</h3><p>The team is told when spraying is on, and the person who logged it is not pinged about their own entry.</p></div>
+<div class="orchard-grid">
+<article class="orchard-item rv" style="--accent:#FF6B2C"><span class="orchard-pin" aria-hidden="true"></span><div><h3>Works with patchy signal</h3><p>Hortlog opens fast and keeps working when the signal drops. It catches up when you are back in range.</p></div></article>
+<article class="orchard-item rv" style="--accent:#0A9C82"><span class="orchard-pin" aria-hidden="true"></span><div><h3>On your Home Screen</h3><p>No app store needed. Open it in your phone’s browser and add it to your Home Screen.</p></div></article>
+<article class="orchard-item rv" style="--accent:#7C4DFF"><span class="orchard-pin" aria-hidden="true"></span><div><h3>Your records are yours</h3><p>Only people in your orchard see your records. Built to follow the New Zealand Privacy Act 2020.</p></div></article>
+<article class="orchard-item rv" style="--accent:#1C7ED6"><span class="orchard-pin" aria-hidden="true"></span><div><h3>Alerts that matter</h3><p>The team is told when spraying is on, and the person who logged it is not pinged about their own entry.</p></div></article>
 </div>
 </div>
 </section>
