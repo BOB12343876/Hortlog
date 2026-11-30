@@ -395,7 +395,39 @@ footer a{color:#fff}
 .talk-demo-saved>i{font-style:normal;margin-left:auto;background:#0A9C82;color:#fff;width:24px;height:24px;display:grid;place-items:center;font-weight:800}
 .talk-demo-note{display:block;margin-top:13px;color:#9EBAB3;font:500 10px/1.3 Barlow,sans-serif;text-align:right}
 @media(max-width:620px){.talk-demo-panel{padding:17px}.talk-demo-mic{margin:19px 0 16px}.talk-demo-quote strong{font-size:26px}.talk-demo-tags span{font-size:9px;padding:8px}}
-</style></head>
+</style>
+<style id="hortlog-groundshift-benefits-preview-v86">
+/* A more editorial, nature-led treatment for the benefits section only. */
+:root{--benefit-surface:#F2F4ED;--benefit-rule:#D8E1D7;--benefit-number:#82988C}
+@media(prefers-color-scheme:dark){:root{--benefit-surface:#122A2B;--benefit-rule:#294D4B;--benefit-number:#8DA99E}}
+.benefit-section{background:var(--benefit-surface);border-block:1px solid var(--benefit-rule);padding:104px 0 110px}
+.benefit-section .wrap{max-width:1120px}
+.benefit-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:end;gap:72px}
+.benefit-heading .eyebrow{margin-bottom:20px}
+.benefit-heading .h2{max-width:650px;margin:0;color:var(--deep);font:600 clamp(43px,5.4vw,66px)/.99 Barlow,system-ui,sans-serif;letter-spacing:-.045em;text-transform:none}
+.benefit-intro .sub{max-width:390px;margin:0 0 5px;padding-left:22px;border-left:1px solid var(--benefit-rule);color:var(--soft);font-size:20px;line-height:1.48}
+.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 58px;margin-top:62px}
+.benefit-item{grid-template-columns:34px minmax(0,1fr);gap:19px;align-items:start;min-height:0;padding:28px 12px 32px 0;background:transparent;border:0;border-top:1px solid var(--benefit-rule);border-radius:0;box-shadow:none}
+.benefit-mark{width:28px;height:auto;min-height:0;display:block;padding-top:3px;background:transparent;border-radius:0;color:var(--benefit-number);font:600 14px/1.2 Barlow,system-ui,sans-serif;letter-spacing:.08em}
+.benefit-item h3{margin:0 0 9px;color:var(--deep);font:600 24px/1.16 Barlow,system-ui,sans-serif;letter-spacing:-.02em;text-transform:none}
+.benefit-item p{max-width:470px;margin:0;color:var(--soft);font-size:17px;line-height:1.58}
+.benefit-item:hover .benefit-mark{color:var(--accent)}
+@media(max-width:760px){
+  .benefit-section{padding:70px 0 76px}
+  .benefit-intro{grid-template-columns:1fr;gap:17px}
+  .benefit-heading .h2{font-size:clamp(40px,10vw,54px)}
+  .benefit-intro .sub{max-width:520px;margin:0;padding:0;border:0;font-size:18px}
+  .benefit-grid{grid-template-columns:1fr;gap:0;margin-top:38px}
+  .benefit-item{padding:22px 0 25px;grid-template-columns:30px minmax(0,1fr);gap:14px}
+  .benefit-item h3{font-size:22px}
+}
+/* Keep the desktop product preview present, but give it more breathing room. */
+#desktop #hortlogDevicePreview[data-mode="desktop"]{max-width:960px;width:100%;margin:26px auto 0}
+#desktop #hortlogDevicePreview[data-mode="desktop"] .desktop-mockup-view{max-width:960px;width:100%;margin:0 auto}
+@media(max-width:720px){#desktop #hortlogDevicePreview[data-mode="desktop"]{max-width:100%}}
+</style>
+
+</head>
 <body>
 <header class="top"><div class="in">
 <a class="lg" href="home.html">Hort<i>log</i></a>
@@ -423,11 +455,15 @@ footer a{color:#fff}
 <div class="it"><b>Patchy signal</b><span>no problem, it still opens</span></div>
 <div class="it"><b>Your team</b><span>manager to contractor, one orchard</span></div>
 </div></div>
-<section class="benefit-section">
+<section class="benefit-section" aria-labelledby="benefit-heading">
 <div class="wrap">
+<div class="benefit-intro">
+<div class="benefit-heading">
 <p class="eyebrow rv">What you get back</p>
-<h2 class="h2 rv">Never lose a job again.</h2>
+<h2 class="h2 rv" id="benefit-heading">Never lose a job again.</h2>
+</div>
 <p class="sub rv">Say it once, wherever you are in the orchard. Hortlog does the rest.</p>
+</div>
 <div class="benefit-grid">
 <article class="benefit-item rv" style="--accent:#FF6B2C">
 <div class="benefit-mark" aria-hidden="true">01</div>
