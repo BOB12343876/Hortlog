@@ -251,6 +251,48 @@ footer a{color:#fff}
 @media(max-width:620px){.mini-cal-phone{width:190px!important;bottom:-95px!important;right:-2px!important}.mini-cal-ui{min-height:345px;padding:15px 8px 8px;border-radius:26px}.mini-cal-brand{margin-top:-15px;padding:19px 10px 10px}.mini-cal-title{padding:12px 6px 9px}.mini-cal-title strong{font-size:20px}.mini-cal-days{padding-bottom:8px}.mini-cal-jobs{gap:8px;padding:8px}.mini-cal-nav{margin-top:9px}.map-preview-card{width:100%;padding:7px}.map-preview-window{height:180px}.map-preview-legend{gap:9px;font-size:9px}.schedule-preview{width:100%;padding:14px}.schedule-list>div{gap:6px}.preview-switch{margin-top:23px}.preview-choice{padding:10px 13px;font-size:12px}.preview-switch>span{font-size:9px}.device-wrap{margin-top:20px;padding:0 2px}.device-perspective{transform:none}.laptop-screen-shell{padding:10px 9px 10px;border-radius:12px 12px 5px 5px}.laptop-camera{top:3px;width:4px;height:4px}.desktop-browserbar{height:22px;gap:5px;padding:0 5px 6px}.desktop-dots{gap:3px}.desktop-dots i{width:5px;height:5px}.desktop-address{font-size:7px;padding:4px;width:60%}.desktop-account{width:17px;height:17px;font-size:9px}.desktop-screen{grid-template-columns:53px minmax(0,1fr);min-height:390px}.demo-sidebar{padding:13px 4px;gap:12px}.demo-brand{font-size:16px;padding:0 3px}.demo-nav-label{font-size:0;height:1px;padding:0;margin:0}.demo-nav{gap:2px}.demo-nav-item{justify-content:center;padding:8px 2px;font-size:0;gap:0}.demo-nav-item i{font-size:12px}.demo-nav-spacer{min-height:10px}.demo-sidebar-foot{padding-top:7px;justify-content:center}.demo-sidebar-foot span:last-child{display:none}.demo-orchard-mark{width:20px;height:20px;font-size:9px}.demo-main{padding:12px 9px}.demo-greeting{margin-bottom:10px;gap:4px}.demo-date{font-size:6px;margin-bottom:5px}.demo-greeting h3{font-size:19px}.demo-greeting p{font-size:8px}.demo-daytag{font-size:0;padding:6px;width:10px;height:10px;border-left:0;border-radius:50%;background:#0A9C82}.demo-daytag i{display:none}.demo-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:7px}.demo-stat{min-height:61px;padding:7px 6px;border-top-width:3px}.demo-stat span{font-size:6px}.demo-stat b{font-size:22px;margin-top:6px}.demo-stat small{font-size:6px;margin-top:2px}.demo-lower{grid-template-columns:1fr;gap:6px}.demo-panel{padding:8px}.demo-panel-title{font-size:15px}.demo-panel-head>span{font-size:6px}.demo-quick-row{padding:6px 0;gap:6px}.quick-ico{width:20px;height:20px;font-size:12px}.demo-quick-row b{font-size:7px}.demo-quick-row small{font-size:6px}.demo-quick-row em{font-size:11px}.crew-panel-heading h4{font-size:16px}.crew-metrics div{padding:6px 5px}.crew-metrics b{font-size:19px}.crew-metrics span,.crew-teamline>span{font-size:6px}.crew-note{margin-top:6px;padding-top:6px}.crew-note b{font-size:7px}.crew-note small,.crew-note strong{font-size:6px}.laptop-hinge{height:5px}.laptop-base{height:36px;margin:0 -5%;padding-top:4px}.keyboard-grid{width:58%;height:17px;background-size:13px 5px,100% 6px}.keyboard-grid:before{inset:1px 2px;background-size:13px 100%}.laptop-trackpad{height:10px;bottom:3px;width:22%}.laptop-notch{height:2px}.device-wrap[data-mode="tablet"] .device-perspective{max-width:100%}.device-wrap[data-mode="tablet"] .laptop-screen-shell{width:95%;margin:0 auto;padding:13px 9px;border-radius:18px}.device-wrap[data-mode="tablet"] .desktop-screen{grid-template-columns:53px minmax(0,1fr);min-height:410px}.device-wrap[data-mode="tablet"] .demo-main{padding:12px 9px}.device-wrap[data-mode="tablet"] .laptop-camera{top:5px}.device-wrap[data-mode="tablet"] .tablet-home-indicator{width:48px;height:3px}}
 @media(prefers-reduced-motion:reduce){.device-perspective,.preview-choice{transition:none}}
 
+
+/* v88 — benefits hover + distinctive orchard feature treatment */
+.benefit-item h3{transition:color .18s ease}
+.benefit-item:hover h3,.benefit-item:focus-within h3,.benefit-item h3:hover{color:#FF6B2C!important}
+.benefit-item:hover .benefit-mark,.benefit-item:focus-within .benefit-mark{color:#FF6B2C!important}
+
+.orchard-editorial{position:relative;overflow:hidden;background:#0F3D3E;color:#E6EFEC;border:0;padding:clamp(62px,8vw,108px) 0}
+.orchard-editorial:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 5% 95%,rgba(255,107,44,.12),transparent 38%),linear-gradient(115deg,rgba(255,255,255,.025),transparent 55%)}
+.orchard-editorial .wrap{position:relative;z-index:1;max-width:1200px}
+.orchard-editorial-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(46px,7vw,100px);align-items:center}
+.orchard-editorial-intro{min-width:0}
+.orchard-kicker{display:flex;align-items:center;gap:11px;margin:0 0 22px;color:#FF9A6B;font:700 12px/1.2 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.orchard-kicker span{width:25px;height:2px;background:#FF6B2C;display:inline-block}
+.orchard-editorial-title{max-width:510px;margin:0;color:#FBFDFC;font:800 clamp(48px,5.5vw,76px)/.96 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.025em;text-transform:none}
+.orchard-editorial-title em{color:#FFD23F;font-style:normal}
+.orchard-field-art{max-width:470px;margin:36px 0 0;transform:translateX(-5px)}
+.orchard-field-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(0,0,0,.12))}
+.orchard-editorial-list{min-width:0;border-top:1px solid rgba(214,235,226,.24)}
+.orchard-feature{display:grid;grid-template-columns:42px minmax(0,1fr) 18px;gap:18px;align-items:start;padding:22px 8px 23px 0;border-bottom:1px solid rgba(214,235,226,.24);transition:background .18s ease,padding .18s ease}
+.orchard-feature-no{padding-top:3px;color:#FF8A55;font:700 13px/1.3 Barlow,sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.orchard-feature-copy h3{margin:0 0 7px;color:#FBFDFC;font:700 clamp(21px,2vw,25px)/1.12 Barlow,sans-serif;letter-spacing:-.025em;text-transform:none;transition:color .18s ease}
+.orchard-feature-copy p{max-width:510px;margin:0;color:#C0D7D0;font:400 16px/1.55 Barlow,sans-serif}
+.orchard-feature-corner{padding-top:2px;color:rgba(255,210,63,.62);font-size:17px;opacity:0;transform:translate(-4px,4px);transition:opacity .18s ease,transform .18s ease}
+.orchard-feature:hover,.orchard-feature:focus-within{padding-left:12px;padding-right:8px;background:rgba(255,255,255,.045)}
+.orchard-feature:hover .orchard-feature-copy h3,.orchard-feature:focus-within .orchard-feature-copy h3{color:#FF8A55}
+.orchard-feature:hover .orchard-feature-no,.orchard-feature:focus-within .orchard-feature-no{color:#FFD23F}
+.orchard-feature:hover .orchard-feature-corner,.orchard-feature:focus-within .orchard-feature-corner{opacity:1;transform:translate(0,0)}
+@media(max-width:820px){
+  .orchard-editorial-layout{grid-template-columns:1fr;gap:38px}
+  .orchard-editorial-title{max-width:680px;font-size:clamp(46px,9vw,68px)}
+  .orchard-field-art{max-width:430px;margin-top:26px}
+}
+@media(max-width:560px){
+  .orchard-editorial{padding:58px 0 64px}
+  .orchard-editorial-layout{gap:28px}
+  .orchard-feature{grid-template-columns:30px minmax(0,1fr);gap:12px;padding:19px 0 20px}
+  .orchard-feature-corner{display:none}
+  .orchard-feature-copy h3{font-size:21px}
+  .orchard-feature-copy p{font-size:15.5px;line-height:1.52}
+}
+@media(prefers-reduced-motion:reduce){.benefit-item h3,.orchard-feature,.orchard-feature-copy h3,.orchard-feature-corner{transition:none}}
+
 </style>
 <script>document.documentElement.className='js'</script>
 <style id="hortlog-real-device-mockups">
@@ -461,7 +503,6 @@ footer a{color:#fff}
 <div class="wrap">
 <div class="benefit-intro">
 <div class="benefit-heading">
-<p class="eyebrow rv">What you get back</p>
 <h2 class="h2 rv" id="benefit-heading">Never lose a job again.</h2>
 </div>
 <p class="sub rv">Say it once, wherever you are in the orchard. Hortlog does the rest.</p>
@@ -538,15 +579,44 @@ footer a{color:#fff}
 </div>
 </div>
 </section>
-<section class="orchard-section">
-<div class="wrap">
-<p class="eyebrow rv">Built for the orchard</p>
-<h2 class="h2 rv">Made for a real orchard.</h2>
-<div class="orchard-grid">
-<article class="orchard-item rv" style="--accent:#FF6B2C"><span class="orchard-pin" aria-hidden="true"></span><div><h3>Works with patchy signal</h3><p>Hortlog opens fast and keeps working when the signal drops. It catches up when you are back in range.</p></div></article>
-<article class="orchard-item rv" style="--accent:#0A9C82"><span class="orchard-pin" aria-hidden="true"></span><div><h3>On your Home Screen</h3><p>No app store needed. Open it in your phone’s browser and add it to your Home Screen.</p></div></article>
-<article class="orchard-item rv" style="--accent:#7C4DFF"><span class="orchard-pin" aria-hidden="true"></span><div><h3>Your records are yours</h3><p>Only people in your orchard see your records. Built to follow the New Zealand Privacy Act 2020.</p></div></article>
-<article class="orchard-item rv" style="--accent:#1C7ED6"><span class="orchard-pin" aria-hidden="true"></span><div><h3>Alerts that matter</h3><p>The team is told when spraying is on, and the person who logged it is not pinged about their own entry.</p></div></article>
+<section class="orchard-section orchard-editorial" aria-labelledby="orchard-heading">
+<div class="wrap orchard-editorial-layout">
+<header class="orchard-editorial-intro">
+<p class="orchard-kicker rv"><span aria-hidden="true"></span> Built for the orchard</p>
+<h2 class="orchard-editorial-title rv" id="orchard-heading">Made for a <em>real orchard.</em></h2>
+<div class="orchard-field-art rv" aria-hidden="true">
+<svg viewBox="0 0 480 270" role="presentation" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="478" height="268" rx="18" fill="#164B4C" stroke="#376A67"/>
+<g fill="none" stroke="#6D9690" stroke-width="2" opacity=".7">
+<path d="M-18 63C75 14 157 17 242 64s162 53 258 3"/>
+<path d="M-18 92C75 43 157 46 242 93s162 53 258 3"/>
+<path d="M-18 121C75 72 157 75 242 122s162 53 258 3"/>
+<path d="M-18 150C75 101 157 104 242 151s162 53 258 3"/>
+<path d="M-18 179C75 130 157 133 242 180s162 53 258 3"/>
+<path d="M-18 208C75 159 157 162 242 209s162 53 258 3"/>
+</g>
+<g fill="#A8C9BC" opacity=".9">
+<circle cx="74" cy="51" r="5"/><circle cx="119" cy="38" r="5"/><circle cx="164" cy="42" r="5"/><circle cx="205" cy="60" r="5"/>
+<circle cx="42" cy="89" r="5"/><circle cx="92" cy="76" r="5"/><circle cx="143" cy="79" r="5"/><circle cx="191" cy="97" r="5"/>
+<circle cx="36" cy="147" r="5"/><circle cx="91" cy="137" r="5"/><circle cx="146" cy="145" r="5"/><circle cx="203" cy="165" r="5"/>
+<circle cx="290" cy="93" r="5"/><circle cx="340" cy="103" r="5"/><circle cx="389" cy="98" r="5"/><circle cx="435" cy="78" r="5"/>
+<circle cx="276" cy="151" r="5"/><circle cx="331" cy="166" r="5"/><circle cx="385" cy="163" r="5"/><circle cx="437" cy="143" r="5"/>
+<circle cx="270" cy="207" r="5"/><circle cx="322" cy="222" r="5"/><circle cx="375" cy="220" r="5"/><circle cx="430" cy="200" r="5"/>
+</g>
+<g transform="translate(332 63)">
+<circle r="27" fill="#FF6B2C" opacity=".14"/><circle r="16" fill="#FF6B2C"/><circle r="5" fill="#FFF3E9"/>
+<path d="M0 20v23" stroke="#FF6B2C" stroke-width="2" stroke-linecap="round"/>
+</g>
+<path d="M26 240h428" stroke="#6D9690" stroke-width="1" opacity=".65"/>
+<text x="27" y="257" fill="#B9D2C9" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">YOUR ORCHARD, CONNECTED</text>
+</svg>
+</div>
+</header>
+<div class="orchard-editorial-list">
+<article class="orchard-feature rv"><span class="orchard-feature-no">01</span><div class="orchard-feature-copy"><h3>Works with patchy signal</h3><p>Hortlog opens fast and keeps working when the signal drops. It catches up when you are back in range.</p></div><span class="orchard-feature-corner" aria-hidden="true">↗</span></article>
+<article class="orchard-feature rv"><span class="orchard-feature-no">02</span><div class="orchard-feature-copy"><h3>On your Home Screen</h3><p>No app store needed. Open it in your phone’s browser and add it to your Home Screen.</p></div><span class="orchard-feature-corner" aria-hidden="true">↗</span></article>
+<article class="orchard-feature rv"><span class="orchard-feature-no">03</span><div class="orchard-feature-copy"><h3>Your records are yours</h3><p>Only people in your orchard see your records. Built to follow the New Zealand Privacy Act 2020.</p></div><span class="orchard-feature-corner" aria-hidden="true">↗</span></article>
+<article class="orchard-feature rv"><span class="orchard-feature-no">04</span><div class="orchard-feature-copy"><h3>Alerts that matter</h3><p>The team is told when spraying is on, and the person who logged it is not pinged about their own entry.</p></div><span class="orchard-feature-corner" aria-hidden="true">↗</span></article>
 </div>
 </div>
 </section>
