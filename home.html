@@ -471,6 +471,136 @@ footer a{color:#fff}
 @media(max-width:720px){#desktop #hortlogDevicePreview[data-mode="desktop"]{max-width:100%}}
 </style>
 
+<style id="hortlog-v89-orchard-playground">
+/* Connected, colourful proof-point ribbon */
+.strip{background:#DCE9E3;border:0;padding:17px 0;overflow:hidden}
+.strip .wrap{display:flex;align-items:stretch;gap:0;padding-top:0;padding-bottom:0}
+.strip .it{position:relative;z-index:1;flex:1;min-width:0;margin-left:-15px;padding:22px 25px 21px 37px;border:0;clip-path:polygon(0 0,calc(100% - 19px) 0,100% 50%,calc(100% - 19px) 100%,0 100%,19px 50%);transition:filter .18s ease,transform .18s ease}
+.strip .it:first-child{margin-left:0;padding-left:25px;clip-path:polygon(0 0,calc(100% - 19px) 0,100% 50%,calc(100% - 19px) 100%,0 100%)}
+.strip .it:nth-child(1){z-index:4;background:#0F3D3E;color:#FBFDFC}
+.strip .it:nth-child(2){z-index:3;background:#FF6B2C;color:#fff}
+.strip .it:nth-child(3){z-index:2;background:#A9C9BE;color:#0B1F20}
+.strip .it:nth-child(4){z-index:1;background:#FFD23F;color:#0B1F20}
+.strip .it:hover{filter:brightness(1.04);transform:translateY(-3px)}
+.strip b{display:block;font:800 clamp(26px,2.6vw,34px)/1 'Barlow Condensed',sans-serif;letter-spacing:.01em;color:inherit}
+.strip span{font-weight:600;font-size:14px;line-height:1.3;display:block;margin-top:7px;color:inherit;opacity:.86}
+@media(max-width:760px){
+ .strip{padding:12px 0}
+ .strip .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px 0}
+ .strip .it{margin-left:-12px;padding:17px 15px 16px 27px}
+ .strip .it:first-child{margin-left:0;padding-left:16px}
+ .strip .it:nth-child(3){z-index:4;margin-left:0;padding-left:16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%)}
+ .strip .it:nth-child(4){z-index:3}
+ .strip b{font-size:26px}
+ .strip span{font-size:12px}
+}
+
+/* Interactive orchard playground */
+.orchard-playground{position:relative;overflow:hidden;padding:clamp(62px,7vw,96px) 0;background:linear-gradient(130deg,#F1F6F2 0%,#E3EEE8 48%,#F8EDE3 100%);color:#0B1F20;border-block:1px solid #D2E2DA}
+.orchard-playground:before,.orchard-playground:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.orchard-playground:before{width:390px;height:390px;right:-170px;top:-180px;background:radial-gradient(circle,rgba(255,210,63,.34),rgba(255,210,63,0) 70%)}
+.orchard-playground:after{width:480px;height:480px;left:-245px;bottom:-270px;background:radial-gradient(circle,rgba(255,107,44,.17),rgba(255,107,44,0) 72%)}
+.orchard-playground>.wrap{position:relative;z-index:1;max-width:1240px}
+.orchard-playground-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:38px}
+.orchard-playground-intro{max-width:760px}
+.orchard-playground-kicker{display:flex;align-items:center;gap:10px;margin:0 0 16px;color:#51736B;font:800 12px/1.2 Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.orchard-playground-kicker span{display:inline-block;width:26px;height:3px;background:#FF6B2C;border-radius:3px}
+.orchard-playground-intro h2{max-width:780px;margin:0;color:#0F3D3E;font:800 clamp(48px,6.4vw,82px)/.94 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.025em}
+.orchard-playground-intro h2 em{color:#FF6B2C;font-style:normal}
+.orchard-playground-lead{max-width:650px;margin:17px 0 0;color:#4D6665;font-size:clamp(17px,1.6vw,20px);line-height:1.5}
+.orchard-playground-prompt{display:flex;align-items:center;gap:12px;flex:none;padding:14px 17px;background:#0F3D3E;color:#FBFDFC;box-shadow:0 12px 26px rgba(15,61,62,.12);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.orchard-prompt-dot{width:11px;height:11px;flex:none;border-radius:50%;background:#FF6B2C;box-shadow:0 0 0 5px rgba(255,107,44,.18)}
+.orchard-playground-prompt div{display:grid;gap:3px}.orchard-playground-prompt b{font:800 11px/1 Barlow,sans-serif;letter-spacing:.13em;color:#FFD23F}.orchard-playground-prompt div span{font-size:13px;color:#D5E6DF}.orchard-prompt-arrow{font-size:23px;color:#FFD23F;margin-left:5px}
+.orchard-playground-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:clamp(34px,6vw,84px);align-items:center}
+.orchard-playground-left{min-width:0}
+.orchard-playground-features{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.orchard-play-feature{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:13px;align-items:start;min-height:150px;padding:19px 19px 20px;background:rgba(251,253,252,.84);border:1px solid rgba(15,61,62,.09);border-top:3px solid var(--feature);box-shadow:0 9px 22px rgba(15,61,62,.045);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.orchard-play-feature:hover,.orchard-play-feature:focus-within{transform:translateY(-4px);background:#FBFDFC;box-shadow:0 16px 28px rgba(15,61,62,.1)}
+.orchard-play-feature-no{display:grid;place-items:center;width:34px;height:34px;background:color-mix(in srgb,var(--feature) 14%,white);border-radius:10px;color:var(--feature);font:800 15px/1 'Barlow Condensed',sans-serif}
+.orchard-play-feature h3{margin:1px 0 7px;color:#0F3D3E;font:800 24px/1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;transition:color .18s ease}
+.orchard-play-feature:hover h3,.orchard-play-feature:focus-within h3{color:#FF6B2C}
+.orchard-play-feature p{margin:0;color:#526D66;font-size:14px;line-height:1.48}
+.orchard-play-feature-mark{position:absolute;right:13px;bottom:10px;color:var(--feature);font-size:16px;opacity:.65}
+.orchard-demo-disclaimer{display:flex;align-items:center;gap:9px;margin-top:18px;color:#55716A;font-size:12px;font-weight:600}
+.orchard-demo-disclaimer span{width:8px;height:8px;flex:none;border-radius:50%;background:#FF6B2C;box-shadow:0 0 0 4px rgba(255,107,44,.14)}
+.orchard-demo-stage{position:relative;display:grid;justify-items:center;min-width:0;padding:12px 0 0}
+.orchard-demo-orbit{position:absolute;z-index:0;border:1px dashed rgba(15,61,62,.2);border-radius:50%;pointer-events:none}
+.orchard-demo-orbit-one{width:430px;height:430px;top:50%;left:50%;transform:translate(-50%,-54%)}
+.orchard-demo-orbit-two{width:490px;height:490px;top:50%;left:50%;transform:translate(-50%,-54%);border-color:rgba(255,107,44,.19)}
+.orchard-demo-phone{position:relative;z-index:1;width:min(100%,354px);padding:10px;background:linear-gradient(145deg,#284849,#071A1B 70%);border:1px solid rgba(255,255,255,.55);border-radius:47px;box-shadow:0 28px 60px rgba(7,37,37,.28),0 8px 16px rgba(7,37,37,.15),inset 0 1px 2px rgba(255,255,255,.55)}
+.orchard-demo-phone:before{content:"";position:absolute;z-index:5;top:16px;left:50%;width:90px;height:20px;transform:translateX(-50%);background:#061516;border-radius:14px}
+.orchard-demo-phone-screen{position:relative;display:flex;flex-direction:column;height:650px;overflow:hidden;border-radius:37px;background:#E6EFEC;color:#0B1F20}
+.orchard-demo-status{height:32px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 18px 0;font:700 10px/1 Barlow,sans-serif;color:#244544}
+.orchard-demo-appbar{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid rgba(15,61,62,.1)}
+.orchard-demo-wordmark{font:800 25px/.9 'Barlow Condensed',Impact,sans-serif;color:#0F3D3E;letter-spacing:-.03em}.orchard-demo-wordmark span{color:#FFD23F}
+.orchard-demo-avatar{display:grid;place-items:center;width:29px;height:29px;border:2px solid #FBFDFC;border-radius:50%;background:#FF6B2C;color:#fff;font:800 13px/1 Barlow,sans-serif;box-shadow:0 0 0 1px rgba(15,61,62,.1)}
+.orchard-demo-pages{position:relative;flex:1;min-height:0;overflow:hidden}
+.orchard-demo-page{height:100%;overflow:auto;padding:17px 17px 18px;scrollbar-width:thin;scrollbar-color:#9BBAB0 transparent}
+.orchard-demo-page[hidden]{display:none}
+.orchard-demo-date{margin:0 0 8px;color:#607C74;font:800 9px/1 Barlow,sans-serif;letter-spacing:.12em}
+.orchard-demo-page h3{margin:0;color:#0B1F20;font:800 35px/.96 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.015em}
+.orchard-demo-page h3 em{color:#0A9C82;font-style:normal}
+.orchard-demo-subtitle{margin:7px 0 15px;color:#60746F;font-size:13px}
+.orchard-demo-work-card{padding:15px 14px 12px;background:#FBFDFC;border-left:5px solid #FF6B2C;box-shadow:0 6px 15px rgba(15,61,62,.06);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.orchard-demo-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.orchard-demo-card-head span,.orchard-demo-section-label{color:#607C74;font:800 9px/1 Barlow,sans-serif;letter-spacing:.13em}.orchard-demo-card-head b{padding:5px 9px;background:#FFF0E8;color:#D94D1E;border-radius:99px;font:800 11px/1 Barlow,sans-serif}
+.orchard-demo-task{display:grid;grid-template-columns:8px minmax(0,1fr) 12px;gap:9px;align-items:center;padding:8px 0;border-top:1px solid #E7EFEB;font-size:12px;color:#24413F}.orchard-demo-task i{width:7px;height:7px;border-radius:2px;transform:rotate(45deg)}.task-orange{background:#FF6B2C}.task-purple{background:#7C4DFF}.task-green{background:#0A9C82}.orchard-demo-task b{font-size:18px;color:#819B92;font-weight:500}
+.orchard-demo-attention{margin-top:9px;padding:8px 9px;background:#FFF3E9;color:#9C4928;font-size:11px;font-weight:700;border-radius:7px}.orchard-demo-attention span{color:#FF6B2C;margin-right:5px}
+.orchard-demo-quicklink{width:100%;display:flex;align-items:center;gap:9px;margin-top:12px;padding:11px 12px;border:1px solid #0F3D3E;background:#FBFDFC;color:#0F3D3E;text-align:left;font:700 12px/1.2 Barlow,sans-serif;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}.orchard-demo-quicklink:first-letter{color:#FF6B2C}.orchard-demo-quicklink span{flex:1}.orchard-demo-quicklink>b{color:#FF6B2C;font-size:16px}
+.orchard-demo-recent-head{margin:18px 0 5px;color:#607C74;font:800 9px/1 Barlow,sans-serif;letter-spacing:.13em}
+.orchard-demo-record-list{display:grid;gap:0;margin:0;padding:0;list-style:none}.orchard-demo-record-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px dashed #CCDCD4}.record-diamond{width:10px;height:10px;margin-top:4px;border:1.5px solid #78968C;transform:rotate(45deg);flex:none}.orchard-demo-record-list li>div{display:grid;gap:3px;min-width:0}.orchard-demo-record-list b{font-size:12px;color:#193B38}.orchard-demo-record-list small{font-size:10px;color:#688078}.orchard-demo-record-list em{justify-self:start;margin-top:2px;padding:3px 7px;background:#EAF3EF;color:#477166;font-size:9px;font-style:normal;border-radius:99px}
+.orchard-demo-month-card{padding:13px;background:#FBFDFC;border-radius:11px;box-shadow:0 5px 15px rgba(15,61,62,.06)}.orchard-demo-month-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;color:#0F3D3E;font:800 11px/1 Barlow,sans-serif;letter-spacing:.06em}.orchard-demo-month-head span{color:#FF6B2C;font-size:18px}.orchard-demo-weekdays,.orchard-demo-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.orchard-demo-weekdays span{padding:5px 0;color:#91A89F;font:800 9px/1 Barlow,sans-serif}.orchard-demo-days span{display:grid;place-items:center;aspect-ratio:1;background:#F0F5F2;border-radius:50%;font-size:11px;color:#425F56}.orchard-demo-days .day-today{background:#FF6B2C;color:white;font-weight:800}.orchard-demo-calendar-dots{display:flex;justify-content:center;gap:5px;margin-top:11px}.orchard-demo-calendar-dots i{width:5px;height:5px;border-radius:50%;background:#FF6B2C}.orchard-demo-calendar-dots i:nth-child(2){background:#7C4DFF}.orchard-demo-calendar-dots i:nth-child(3){background:#0A9C82}
+.orchard-demo-section-label{margin:17px 0 7px}.orchard-demo-agenda{display:grid;grid-template-columns:78px 7px minmax(0,1fr);gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid #D9E5DF;font-size:11px;color:#34524A}.orchard-demo-agenda>b{font-size:10px;color:#0F3D3E}.agenda-dot{width:7px;height:7px;border-radius:50%}.agenda-dot.orange{background:#FF6B2C}.agenda-dot.purple{background:#7C4DFF}.agenda-dot.green{background:#0A9C82}
+.orchard-demo-map{position:relative;padding:12px;background:#D3E5DA;border:1px solid #C0D8CB;border-radius:12px;overflow:hidden}.demo-map-row{display:flex;gap:7px;margin:0 0 7px}.demo-map-row:last-of-type{margin-bottom:0}.map-block{display:grid;place-items:center;flex:1;min-height:62px;border:1px solid rgba(15,61,62,.25);color:#244B41;font:800 10px/1 Barlow,sans-serif;letter-spacing:.06em;clip-path:polygon(0 8px,100% 0,calc(100% - 6px) 100%,7px calc(100% - 4px))}.block-a{background:#B2D2BB}.block-b{background:#D8E4A8}.block-c{background:#8FBFA6}.block-d{background:#C0D9C9}.demo-map-pin{position:absolute;display:grid;place-items:center;width:22px;height:22px;border:2px solid white;border-radius:50% 50% 50% 0;transform:rotate(-45deg);font-size:10px;font-weight:900;color:#fff}.demo-map-pin.pin-a{top:31px;left:36%;background:#FF6B2C}.demo-map-pin.pin-b{right:30%;bottom:28px;background:#0A9C82}.orchard-demo-block-list{display:grid;gap:0;margin-top:10px}.orchard-demo-block-list>div{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid #D7E4DD}.orchard-demo-block-list>div>span{display:grid;gap:3px;flex:1}.orchard-demo-block-list b{font-size:12px;color:#193B38}.orchard-demo-block-list small{font-size:10px;color:#688078}.orchard-demo-block-list strong{color:#7D968D;font-size:16px}.block-status{width:8px;height:8px;border-radius:50%;flex:none}.block-status.green{background:#0A9C82}.block-status.orange{background:#FF6B2C}.block-status.purple{background:#7C4DFF}
+.orchard-demo-record-summary{display:flex;align-items:center;gap:10px;margin:15px 0;padding:13px;background:#0F3D3E;color:#FBFDFC;border-radius:10px}.orchard-demo-record-summary b{font:800 34px/1 'Barlow Condensed',sans-serif;color:#FFD23F}.orchard-demo-record-summary span{flex:1;font-size:12px;color:#D5E6DF}.orchard-demo-record-summary i{color:#FF8C58;font-size:20px;font-style:normal}.orchard-demo-records-full{margin-bottom:11px}
+.orchard-demo-bottom-nav{height:65px;flex:none;display:grid;grid-template-columns:1fr 1fr 1.12fr 1fr 1fr;align-items:center;padding:5px 8px 7px;background:#4D7772;border-top:1px solid rgba(255,255,255,.22);box-shadow:0 -6px 18px rgba(15,61,62,.08)}.orchard-demo-bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:3px 0;border:0;background:transparent;color:#E5F0EB;cursor:pointer}.orchard-demo-bottom-nav button>span{font-size:20px;line-height:1}.orchard-demo-bottom-nav button small{font:700 9px/1 Barlow,sans-serif}.orchard-demo-bottom-nav button.is-active{color:#FFD23F}.orchard-demo-bottom-nav button.demo-plus{justify-self:center;width:49px;height:49px;margin-top:-22px;border:2px solid rgba(255,255,255,.38);border-radius:50%;background:#FF6B2C;color:#fff;font:500 30px/1 Barlow,sans-serif;box-shadow:0 5px 12px rgba(15,61,62,.28)}.orchard-demo-bottom-nav button:focus-visible,.orchard-demo-quicklink:focus-visible,.orchard-demo-sheet button:focus-visible{outline:3px solid #FFD23F;outline-offset:2px}
+.orchard-demo-sheet{position:absolute;z-index:8;inset:0;display:flex;align-items:flex-end}.orchard-demo-sheet[hidden]{display:none}.orchard-demo-sheet-backdrop{position:absolute;inset:0;width:100%;border:0;background:rgba(5,25,25,.56);cursor:pointer}.orchard-demo-sheet-panel{position:relative;width:100%;padding:11px 17px 18px;background:#FBFDFC;border-radius:23px 23px 0 0;box-shadow:0 -12px 34px rgba(7,26,27,.2);animation:orchard-sheet-in .22s ease-out}.orchard-demo-sheet-grabber{width:38px;height:4px;margin:0 auto 13px;background:#C6D6CE;border-radius:9px}.orchard-demo-sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.orchard-demo-sheet-head small{color:#789188;font:800 9px/1 Barlow,sans-serif;letter-spacing:.13em}.orchard-demo-sheet-head h4{margin:5px 0 0;color:#0F3D3E;font:800 27px/1 'Barlow Condensed',sans-serif}.orchard-demo-sheet-head>button{width:30px;height:30px;border:0;border-radius:50%;background:#E6EFEC;color:#0F3D3E;font-size:21px;cursor:pointer}.orchard-demo-type-row{display:flex;gap:6px;margin-bottom:12px}.orchard-demo-type-row button{flex:1;padding:8px 4px;border:1px solid #D4E2DA;border-radius:7px;background:#F1F6F3;color:#4D6665;font:700 11px/1 Barlow,sans-serif;cursor:pointer}.orchard-demo-type-row button.selected{border-color:#FF6B2C;background:#FFF0E8;color:#C94E21}.orchard-demo-label{display:block;margin-bottom:5px;color:#4D6665;font-size:11px;font-weight:700}.orchard-demo-sheet textarea{display:block;width:100%;min-height:61px;resize:vertical;padding:10px;border:1px solid #CBDCD3;border-radius:8px;background:#fff;color:#0B1F20;font:500 12px/1.4 Barlow,sans-serif}.orchard-demo-sheet textarea:focus{outline:2px solid rgba(255,107,44,.38);border-color:#FF6B2C}.orchard-demo-sheet-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.orchard-demo-voice-example{padding:9px 0;border:0;background:transparent;color:#0A7B67;font:700 11px/1 Barlow,sans-serif;cursor:pointer}.orchard-demo-save{padding:11px 14px;border:0;border-radius:7px;background:#FF6B2C;color:white;font:800 12px/1 Barlow,sans-serif;cursor:pointer;box-shadow:0 4px 9px rgba(255,107,44,.2)}.orchard-demo-save span{margin-left:7px}.orchard-demo-feedback{margin:8px 0 0;color:#71877E;font-size:10px;line-height:1.35}
+.orchard-demo-stage-caption{display:flex;align-items:center;gap:8px;margin-top:17px;color:#57746A;font-size:11px;font-weight:700}.orchard-demo-stage-caption span{width:7px;height:7px;border-radius:50%;background:#0A9C82}.orchard-demo-stage-caption b{color:#FF6B2C;font-size:15px}
+@keyframes orchard-sheet-in{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
+@media(max-width:940px){.orchard-playground-head{align-items:flex-start;flex-direction:column}.orchard-playground-prompt{align-self:flex-start}.orchard-playground-grid{grid-template-columns:minmax(0,1fr) minmax(290px,.82fr);gap:28px}.orchard-play-feature{min-height:160px;padding:16px}.orchard-play-feature h3{font-size:21px}}
+@media(max-width:760px){.orchard-playground{padding:60px 0 68px}.orchard-playground-head{margin-bottom:28px}.orchard-playground-grid{grid-template-columns:1fr;gap:30px}.orchard-playground-left{order:2}.orchard-demo-stage{order:1}.orchard-demo-phone{width:min(100%,360px)}.orchard-playground-features{gap:10px}}
+@media(max-width:480px){.orchard-playground-intro h2{font-size:clamp(44px,13vw,61px)}.orchard-playground-lead{font-size:16px}.orchard-playground-prompt{padding:11px 13px}.orchard-playground-features{grid-template-columns:1fr}.orchard-play-feature{min-height:0;padding:17px 16px}.orchard-play-feature h3{font-size:22px}.orchard-demo-phone{width:min(100%,348px);padding:8px;border-radius:39px}.orchard-demo-phone-screen{height:620px;border-radius:31px}.orchard-demo-phone:before{top:13px}.orchard-demo-page{padding:16px 15px}.orchard-demo-page h3{font-size:33px}}
+@media(prefers-reduced-motion:reduce){.strip .it,.orchard-play-feature,.orchard-demo-sheet-panel{transition:none!important;animation:none!important}}
+</style>
+<style id="hortlog-forced-desktop-dark">
+/* Keep desktop visitors on one consistent dark landing-page theme, regardless of OS setting. */
+@media (min-width:761px){
+ :root{color-scheme:dark;--bg:#0A1718;--card:#122A2B;--ink:#E6F2EF;--soft:#9DB8B3;--line:#1D4E4F;--deep2:#071F20;--on-deep:#D7E7E2;--benefit-surface:#122A2B;--benefit-rule:#294D4B;--benefit-number:#8DA99E;--map:#174647}
+ body{background:var(--bg);color:var(--ink)}
+ .h2{color:#E6F2EF}
+ .sub{color:#A8BEB6}
+ .strip{background:#102627!important;color:#E6F2EF;border-block-color:#294D4B}
+ .strip .it:nth-child(1){background:#0F3D3E;color:#FBFDFC}
+ .strip .it:nth-child(2){background:#B95027;color:#fff}
+ .strip .it:nth-child(3){background:#1A4B44;color:#E6F2EF}
+ .strip .it:nth-child(4){background:#8C6F00;color:#fff}
+ .benefit-section{background:#122A2B!important;border-color:#294D4B!important}
+ .benefit-heading .h2,.benefit-item h3{color:#E6F2EF!important}
+ .benefit-heading .h2 .benefit-accent{color:#FF6B2C!important}
+ .benefit-item p{color:#AFC4BC}
+ .orchard-playground{background:linear-gradient(130deg,#0B1B1C 0%,#102B2B 48%,#24201D 100%)!important;color:#E6F2EF!important;border-color:#294D4B!important}
+ .orchard-playground-intro h2{color:#E6F2EF!important}
+ .orchard-playground-lead{color:#AFC4BC!important}
+ .orchard-playground-kicker{color:#FF8A59!important}
+ .orchard-play-feature{background:rgba(18,42,43,.96)!important;border-color:#294D4B!important;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+ .orchard-play-feature:hover,.orchard-play-feature:focus-within{background:#193738!important;box-shadow:0 16px 32px rgba(0,0,0,.28)}
+ .orchard-play-feature h3{color:#E6F2EF!important}
+ .orchard-play-feature p{color:#AFC4BC!important}
+ .orchard-play-feature-no{background:color-mix(in srgb,var(--feature) 22%,#122A2B)!important}
+ .orchard-demo-disclaimer{color:#AFC4BC!important}
+ .pane{background:#122A2B;border-color:#294D4B;color:#E6F2EF}
+ .pane h3{color:#E6F2EF}
+ .pane ul,.pane li{color:#E6F2EF}
+ .pane.after{background:#0F3D3E;border-color:#0F3D3E}
+ #faq{background:#122A2B!important;border-top-color:#294D4B!important}
+ #faq details{border-color:#294D4B}
+ #faq summary{color:#E6F2EF}
+ #faq details p{color:#AFC4BC}
+}
+.benefit-heading .h2 .benefit-accent{color:#FF6B2C}
+.orchard-play-feature-mark{display:none!important}
+.orchard-play-feature h3{margin-bottom:11px}
+.orchard-play-feature p{padding-right:0}
+</style>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -503,7 +633,7 @@ footer a{color:#fff}
 <div class="wrap">
 <div class="benefit-intro">
 <div class="benefit-heading">
-<h2 class="h2 rv" id="benefit-heading">Never lose a job again.</h2>
+<h2 class="h2 rv" id="benefit-heading"><span class="benefit-accent">Never</span> lose a job again.</h2>
 </div>
 <p class="sub rv">Say it once, wherever you are in the orchard. Hortlog does the rest.</p>
 </div>
@@ -579,46 +709,151 @@ footer a{color:#fff}
 </div>
 </div>
 </section>
-<section class="orchard-section orchard-editorial" aria-labelledby="orchard-heading">
-<div class="wrap orchard-editorial-layout">
-<header class="orchard-editorial-intro">
-<p class="orchard-kicker rv"><span aria-hidden="true"></span> Built for the orchard</p>
-<h2 class="orchard-editorial-title rv" id="orchard-heading">Made for a <em>real orchard.</em></h2>
-<div class="orchard-field-art rv" aria-hidden="true">
-<svg viewBox="0 0 480 270" role="presentation" xmlns="http://www.w3.org/2000/svg">
-<rect x="1" y="1" width="478" height="268" rx="18" fill="#164B4C" stroke="#376A67"/>
-<g fill="none" stroke="#6D9690" stroke-width="2" opacity=".7">
-<path d="M-18 63C75 14 157 17 242 64s162 53 258 3"/>
-<path d="M-18 92C75 43 157 46 242 93s162 53 258 3"/>
-<path d="M-18 121C75 72 157 75 242 122s162 53 258 3"/>
-<path d="M-18 150C75 101 157 104 242 151s162 53 258 3"/>
-<path d="M-18 179C75 130 157 133 242 180s162 53 258 3"/>
-<path d="M-18 208C75 159 157 162 242 209s162 53 258 3"/>
-</g>
-<g fill="#A8C9BC" opacity=".9">
-<circle cx="74" cy="51" r="5"/><circle cx="119" cy="38" r="5"/><circle cx="164" cy="42" r="5"/><circle cx="205" cy="60" r="5"/>
-<circle cx="42" cy="89" r="5"/><circle cx="92" cy="76" r="5"/><circle cx="143" cy="79" r="5"/><circle cx="191" cy="97" r="5"/>
-<circle cx="36" cy="147" r="5"/><circle cx="91" cy="137" r="5"/><circle cx="146" cy="145" r="5"/><circle cx="203" cy="165" r="5"/>
-<circle cx="290" cy="93" r="5"/><circle cx="340" cy="103" r="5"/><circle cx="389" cy="98" r="5"/><circle cx="435" cy="78" r="5"/>
-<circle cx="276" cy="151" r="5"/><circle cx="331" cy="166" r="5"/><circle cx="385" cy="163" r="5"/><circle cx="437" cy="143" r="5"/>
-<circle cx="270" cy="207" r="5"/><circle cx="322" cy="222" r="5"/><circle cx="375" cy="220" r="5"/><circle cx="430" cy="200" r="5"/>
-</g>
-<g transform="translate(332 63)">
-<circle r="27" fill="#FF6B2C" opacity=".14"/><circle r="16" fill="#FF6B2C"/><circle r="5" fill="#FFF3E9"/>
-<path d="M0 20v23" stroke="#FF6B2C" stroke-width="2" stroke-linecap="round"/>
-</g>
-<path d="M26 240h428" stroke="#6D9690" stroke-width="1" opacity=".65"/>
-<text x="27" y="257" fill="#B9D2C9" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">YOUR ORCHARD, CONNECTED</text>
-</svg>
-</div>
-</header>
-<div class="orchard-editorial-list">
-<article class="orchard-feature rv"><span class="orchard-feature-no">01</span><div class="orchard-feature-copy"><h3>Works with patchy signal</h3><p>Hortlog opens fast and keeps working when the signal drops. It catches up when you are back in range.</p></div><span class="orchard-feature-corner" aria-hidden="true">↗</span></article>
-<article class="orchard-feature rv"><span class="orchard-feature-no">02</span><div class="orchard-feature-copy"><h3>On your Home Screen</h3><p>No app store needed. Open it in your phone’s browser and add it to your Home Screen.</p></div><span class="orchard-feature-corner" aria-hidden="true">↗</span></article>
-<article class="orchard-feature rv"><span class="orchard-feature-no">03</span><div class="orchard-feature-copy"><h3>Your records are yours</h3><p>Only people in your orchard see your records. Built to follow the New Zealand Privacy Act 2020.</p></div><span class="orchard-feature-corner" aria-hidden="true">↗</span></article>
-<article class="orchard-feature rv"><span class="orchard-feature-no">04</span><div class="orchard-feature-copy"><h3>Alerts that matter</h3><p>The team is told when spraying is on, and the person who logged it is not pinged about their own entry.</p></div><span class="orchard-feature-corner" aria-hidden="true">↗</span></article>
-</div>
-</div>
+<section class="orchard-playground" aria-labelledby="orchard-heading">
+  <div class="wrap">
+    <div class="orchard-playground-head">
+      <div class="orchard-playground-intro">
+        <p class="orchard-playground-kicker"><span aria-hidden="true"></span> BUILT FOR THE ORCHARD</p>
+        <h2 id="orchard-heading">Made for a <em>real orchard.</em></h2>
+        <p class="orchard-playground-lead">Take a look around Hortlog. Switch between the screens, tap the orange plus and add a sample orchard note.</p>
+      </div>
+      <div class="orchard-playground-prompt" aria-label="Interactive Hortlog preview">
+        <span class="orchard-prompt-dot" aria-hidden="true"></span>
+        <div><b>YOUR TURN</b><span>Try the app preview</span></div>
+        <span class="orchard-prompt-arrow" aria-hidden="true">↘</span>
+      </div>
+    </div>
+
+    <div class="orchard-playground-grid">
+      <div class="orchard-playground-left">
+        <div class="orchard-playground-features">
+          <article class="orchard-play-feature" style="--feature:#FF6B2C">
+            <span class="orchard-play-feature-no">01</span>
+            <div><h3>Works with patchy signal</h3><p>Hortlog opens fast and keeps working when the signal drops. It catches up when you are back in range.</p></div>
+          </article>
+          <article class="orchard-play-feature" style="--feature:#0A9C82">
+            <span class="orchard-play-feature-no">02</span>
+            <div><h3>On your Home Screen</h3><p>No app store needed. Open it in your phone’s browser and add it to your Home Screen.</p></div>
+          </article>
+          <article class="orchard-play-feature" style="--feature:#7C4DFF">
+            <span class="orchard-play-feature-no">03</span>
+            <div><h3>Your records are yours</h3><p>Only people in your orchard see your records. Built to follow the New Zealand Privacy Act 2020.</p></div>
+          </article>
+          <article class="orchard-play-feature" style="--feature:#D9A900">
+            <span class="orchard-play-feature-no">04</span>
+            <div><h3>Alerts that matter</h3><p>The team is told when spraying is on, and the person who logged it is not pinged about their own entry.</p></div>
+          </article>
+        </div>
+        <div class="orchard-demo-disclaimer"><span aria-hidden="true"></span> Sample orchard only. Nothing you add here is sent or saved.</div>
+      </div>
+
+      <div class="orchard-demo-stage">
+        <div class="orchard-demo-orbit orchard-demo-orbit-one" aria-hidden="true"></div>
+        <div class="orchard-demo-orbit orchard-demo-orbit-two" aria-hidden="true"></div>
+        <div class="orchard-demo-phone" aria-label="Interactive Hortlog sample app">
+          <div class="orchard-demo-phone-screen">
+            <div class="orchard-demo-status"><span>9:41</span><span aria-hidden="true">●●● ▰</span></div>
+            <div class="orchard-demo-appbar"><div class="orchard-demo-wordmark">Hort<span>log</span></div><div class="orchard-demo-avatar" aria-label="Sample profile">G</div></div>
+
+            <main class="orchard-demo-pages" id="orchardDemoPages" aria-live="polite">
+              <section class="orchard-demo-page is-active" data-demo-page="home" aria-label="Home screen">
+                <p class="orchard-demo-date">WEDNESDAY 25 NOVEMBER</p>
+                <h3>Good afternoon,<br><em>grower.</em></h3>
+                <p class="orchard-demo-subtitle">Your orchard at a glance.</p>
+                <div class="orchard-demo-work-card">
+                  <div class="orchard-demo-card-head"><span>TODAY’S WORK</span><b>3 due</b></div>
+                  <div class="orchard-demo-task"><i class="task-orange"></i><span>Check Block 2 irrigation</span><b>›</b></div>
+                  <div class="orchard-demo-task"><i class="task-purple"></i><span>Review PSA note</span><b>›</b></div>
+                  <div class="orchard-demo-task"><i class="task-green"></i><span>Finish monitoring</span><b>›</b></div>
+                  <div class="orchard-demo-attention"><span>◆</span> 1 task needs attention</div>
+                </div>
+                <button class="orchard-demo-quicklink" type="button" data-demo-open>＋ <span>Log something from the orchard</span><b>→</b></button>
+                <div class="orchard-demo-recent-head">RECENTLY RECORDED</div>
+                <ul class="orchard-demo-record-list" id="orchardDemoHomeRecords">
+                  <li><span class="record-diamond"></span><div><b>Fruit set</b><small>Yesterday · Block 1</small></div></li>
+                  <li><span class="record-diamond"></span><div><b>Orchard observation</b><small>Tuesday · Block 3</small></div></li>
+                </ul>
+              </section>
+
+              <section class="orchard-demo-page" data-demo-page="calendar" aria-label="Calendar screen" hidden>
+                <p class="orchard-demo-date">YOUR ORCHARD PLAN</p>
+                <h3>Work <em>calendar.</em></h3>
+                <p class="orchard-demo-subtitle">A clear view of what’s coming up.</p>
+                <div class="orchard-demo-month-card">
+                  <div class="orchard-demo-month-head"><b>NOVEMBER 2026</b><span>‹ &nbsp; ›</span></div>
+                  <div class="orchard-demo-weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+                  <div class="orchard-demo-days"><span>23</span><span>24</span><span class="day-today">25</span><span>26</span><span>27</span><span>28</span><span>29</span></div>
+                  <div class="orchard-demo-calendar-dots"><i></i><i></i><i></i></div>
+                </div>
+                <div class="orchard-demo-section-label">UP NEXT</div>
+                <div class="orchard-demo-agenda"><b>Today · 25 Nov</b><span class="agenda-dot orange"></span><span>Check irrigation · Block 2</span></div>
+                <div class="orchard-demo-agenda"><b>Tomorrow · 26 Nov</b><span class="agenda-dot purple"></span><span>PSA monitoring · Block 3</span></div>
+                <div class="orchard-demo-agenda"><b>Friday · 27 Nov</b><span class="agenda-dot green"></span><span>Team orchard walk</span></div>
+              </section>
+
+              <section class="orchard-demo-page" data-demo-page="blocks" aria-label="Blocks screen" hidden>
+                <p class="orchard-demo-date">YOUR ORCHARD</p>
+                <h3>Four blocks.<br><em>One view.</em></h3>
+                <p class="orchard-demo-subtitle">Find the detail where it happened.</p>
+                <div class="orchard-demo-map" aria-label="Illustrative orchard block map">
+                  <div class="demo-map-row"><span class="map-block block-a">BLOCK 1</span><span class="map-block block-b">BLOCK 2</span></div>
+                  <div class="demo-map-row"><span class="map-block block-c">BLOCK 3</span><span class="map-block block-d">BLOCK 4</span></div>
+                  <span class="demo-map-pin pin-a">!</span><span class="demo-map-pin pin-b">✓</span>
+                </div>
+                <div class="orchard-demo-block-list">
+                  <div><i class="block-status green"></i><span><b>Block 1</b><small>Monitoring up to date</small></span><strong>›</strong></div>
+                  <div><i class="block-status orange"></i><span><b>Block 2</b><small>1 job due today</small></span><strong>›</strong></div>
+                  <div><i class="block-status purple"></i><span><b>Block 3</b><small>PSA observation logged</small></span><strong>›</strong></div>
+                  <div><i class="block-status green"></i><span><b>Block 4</b><small>No open items</small></span><strong>›</strong></div>
+                </div>
+              </section>
+
+              <section class="orchard-demo-page" data-demo-page="records" aria-label="Records screen" hidden>
+                <p class="orchard-demo-date">ORCHARD HISTORY</p>
+                <h3>Records, <em>sorted.</em></h3>
+                <p class="orchard-demo-subtitle">Your notes are filed as you go.</p>
+                <div class="orchard-demo-record-summary"><b>12</b><span>records this month</span><i>↑</i></div>
+                <div class="orchard-demo-section-label">RECENTLY RECORDED</div>
+                <ul class="orchard-demo-record-list orchard-demo-records-full" id="orchardDemoRecords">
+                  <li><span class="record-diamond"></span><div><b>Fruit set check</b><small>Yesterday · Block 1</small><em>Monitoring</em></div></li>
+                  <li><span class="record-diamond"></span><div><b>Spray diary</b><small>Monday · Block 2</small><em>Spray</em></div></li>
+                  <li><span class="record-diamond"></span><div><b>PSA observation</b><small>Friday · Block 3</small><em>Observation</em></div></li>
+                </ul>
+                <button class="orchard-demo-quicklink" type="button" data-demo-open>＋ <span>Add a sample record</span><b>→</b></button>
+              </section>
+            </main>
+
+            <nav class="orchard-demo-bottom-nav" aria-label="Preview app navigation">
+              <button type="button" class="is-active" data-demo-tab="home" aria-pressed="true"><span aria-hidden="true">⌂</span><small>Home</small></button>
+              <button type="button" data-demo-tab="calendar" aria-pressed="false"><span aria-hidden="true">▦</span><small>Calendar</small></button>
+              <button type="button" class="demo-plus" data-demo-open aria-label="Add a sample orchard note">＋</button>
+              <button type="button" data-demo-tab="blocks" aria-pressed="false"><span aria-hidden="true">⌑</span><small>Blocks</small></button>
+              <button type="button" data-demo-tab="records" aria-pressed="false"><span aria-hidden="true">▤</span><small>Records</small></button>
+            </nav>
+
+            <div class="orchard-demo-sheet" id="orchardDemoSheet" hidden>
+              <button class="orchard-demo-sheet-backdrop" type="button" data-demo-close aria-label="Close quick add"></button>
+              <div class="orchard-demo-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="orchardDemoSheetTitle">
+                <div class="orchard-demo-sheet-grabber"></div>
+                <div class="orchard-demo-sheet-head"><div><small>QUICK ADD</small><h4 id="orchardDemoSheetTitle">What’s happening?</h4></div><button type="button" data-demo-close aria-label="Close">×</button></div>
+                <div class="orchard-demo-type-row" aria-label="Choose record type">
+                  <button type="button" class="selected" data-demo-kind="Job" aria-pressed="true">Job</button>
+                  <button type="button" data-demo-kind="Note" aria-pressed="false">Note</button>
+                  <button type="button" data-demo-kind="PSA" aria-pressed="false">PSA</button>
+                  <button type="button" data-demo-kind="Spray" aria-pressed="false">Spray</button>
+                </div>
+                <label class="orchard-demo-label" for="orchardDemoText">Add a quick description</label>
+                <textarea id="orchardDemoText" rows="2" placeholder="E.g. Check irrigation line in Block 2"></textarea>
+                <div class="orchard-demo-sheet-actions"><button type="button" class="orchard-demo-voice-example" id="orchardDemoVoiceExample">Use a voice example</button><button type="button" class="orchard-demo-save" id="orchardDemoSave">Add to preview <span>→</span></button></div>
+                <p class="orchard-demo-feedback" id="orchardDemoFeedback" role="status" aria-live="polite">Demo only — this won’t create a real Hortlog record.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="orchard-demo-stage-caption"><span></span> A little look inside Hortlog <b>↗</b></div>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="desktop-section" id="desktop">
 <div class="wrap">
@@ -693,6 +928,71 @@ footer a{color:#fff}
       choices.forEach(function(other){var active=other===btn;other.classList.toggle('active',active);other.setAttribute('aria-pressed',active?'true':'false')});
     });
   });
+})();
+</script>
+<script id="hortlog-v89-interactive-demo">
+(function(){
+  var root=document.querySelector('.orchard-playground');
+  if(!root)return;
+  var pages=[].slice.call(root.querySelectorAll('[data-demo-page]'));
+  var tabs=[].slice.call(root.querySelectorAll('[data-demo-tab]'));
+  var sheet=root.querySelector('#orchardDemoSheet');
+  var text=root.querySelector('#orchardDemoText');
+  var feedback=root.querySelector('#orchardDemoFeedback');
+  var selectedKind='Job';
+  var entries=[];
+  var lastFocus=null;
+  function showPage(name){
+    pages.forEach(function(page){var active=page.getAttribute('data-demo-page')===name;page.hidden=!active;page.classList.toggle('is-active',active);});
+    tabs.forEach(function(tab){var active=tab.getAttribute('data-demo-tab')===name;tab.classList.toggle('is-active',active);tab.setAttribute('aria-pressed',active?'true':'false');});
+  }
+  function openSheet(){
+    if(!sheet)return;
+    lastFocus=document.activeElement;
+    sheet.hidden=false;
+    if(feedback)feedback.textContent='Demo only — this won’t create a real Hortlog record.';
+    window.setTimeout(function(){if(text)text.focus();},30);
+  }
+  function closeSheet(){
+    if(!sheet)return;
+    sheet.hidden=true;
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  function setKind(kind){
+    selectedKind=kind;
+    [].slice.call(root.querySelectorAll('[data-demo-kind]')).forEach(function(btn){var active=btn.getAttribute('data-demo-kind')===kind;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',active?'true':'false');});
+  }
+  function makeRecord(description,kind){
+    var li=document.createElement('li');
+    var diamond=document.createElement('span');diamond.className='record-diamond';diamond.setAttribute('aria-hidden','true');
+    var body=document.createElement('div');
+    var title=document.createElement('b');title.textContent=description;
+    var sub=document.createElement('small');sub.textContent='Just now · Demo entry';
+    var tag=document.createElement('em');tag.textContent=kind;
+    body.appendChild(title);body.appendChild(sub);body.appendChild(tag);li.appendChild(diamond);li.appendChild(body);
+    return li;
+  }
+  function saveDemo(){
+    var value=(text&&text.value||'').trim();
+    if(!value){if(feedback)feedback.textContent='Add a short description first, or use the voice example.';if(text)text.focus();return;}
+    entries.unshift({text:value,kind:selectedKind});
+    var homeList=root.querySelector('#orchardDemoHomeRecords');
+    var recordsList=root.querySelector('#orchardDemoRecords');
+    if(homeList)homeList.insertBefore(makeRecord(value,selectedKind),homeList.firstChild);
+    if(recordsList)recordsList.insertBefore(makeRecord(value,selectedKind),recordsList.firstChild);
+    if(text)text.value='';
+    closeSheet();
+    showPage('records');
+  }
+  tabs.forEach(function(tab){tab.addEventListener('click',function(){showPage(tab.getAttribute('data-demo-tab'));});});
+  [].slice.call(root.querySelectorAll('[data-demo-open]')).forEach(function(btn){btn.addEventListener('click',openSheet);});
+  [].slice.call(root.querySelectorAll('[data-demo-close]')).forEach(function(btn){btn.addEventListener('click',closeSheet);});
+  [].slice.call(root.querySelectorAll('[data-demo-kind]')).forEach(function(btn){btn.addEventListener('click',function(){setKind(btn.getAttribute('data-demo-kind'));});});
+  var save=root.querySelector('#orchardDemoSave');if(save)save.addEventListener('click',saveDemo);
+  var voice=root.querySelector('#orchardDemoVoiceExample');
+  if(voice)voice.addEventListener('click',function(){setKind('PSA');if(text){text.value='PSA found in Block 3 near row 8.';text.focus();}if(feedback)feedback.textContent='Sample voice note added. You can edit it before adding it to the preview.';});
+  if(text)text.addEventListener('keydown',function(event){if((event.ctrlKey||event.metaKey)&&event.key==='Enter')saveDemo();});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape'&&sheet&&!sheet.hidden)closeSheet();});
 })();
 </script>
 </body>
