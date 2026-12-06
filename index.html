@@ -3339,12 +3339,12 @@ return `<button class="back" data-blk="0">← All blocks</button>
 ${tip('blockpage')}
 <div class="bp block-detail-layout">
  ${summary}
+ <section class="block-spray-section">${card('var(--spray)',`<div class="block-section-kicker">APPLICATION HISTORY</div><h2>Spray diary <em>${sp.length}</em></h2>${sp.length?list(sp):'<div class="empty">No completed spray applications for this block yet.</div>'}`)}</section>
  ${imageHtml?`<section class="block-imagery">${imageHtml}</section>`:''}
  <section class="block-work-grid" aria-label="Block work">
   ${card('var(--hot)',`<div class="block-section-kicker">SCHEDULED</div><h2>Coming up <em>${dated.length}</em></h2>${dated.length?list(dated):'<div class="empty">No upcoming jobs for this block.</div>'}`)}
   ${card('var(--todo)',`<div class="block-section-kicker">NO DATE</div><h2>Open jobs <em>${und.length}</em></h2>${und.length?list(und):'<div class="empty">No undated jobs for this block.</div>'}`)}
  </section>
- <section class="block-spray-section">${card('var(--spray)',`<div class="block-section-kicker">APPLICATION HISTORY</div><h2>Spray diary <em>${sp.length}</em></h2>${sp.length?list(sp):'<div class="empty">No completed spray applications for this block yet.</div>'}`)}</section>
  ${settingsHtml}
  ${deleteHtml}
 </div>${strPrev===n&&B[n]&&B[n].img?adjPanel(n):''}`
