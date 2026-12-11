@@ -1765,6 +1765,167 @@ header::before,header::after{display:none!important;content:none!important}
  #edq .edit-action-row .ejph .btn{padding:8px 9px;font-size:12px}
 }
 </style>
+
+<style id="hortlog-ipad-app-onboarding-v2">
+/* iPad portrait app: remove the narrow phone-width column and let the white workspace fill the screen. */
+@media screen and (orientation:portrait) and (min-width:700px) and (max-width:899px){
+ html,body{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;background:var(--card)!important}
+ body{min-height:100vh;min-height:100dvh;overflow-x:hidden!important}
+ header{width:100%!important;max-width:none!important;padding-left:30px!important;padding-right:30px!important}
+ main{width:100%!important;max-width:none!important;margin:0!important;padding:28px 30px calc(132px + env(safe-area-inset-bottom,0px))!important;background:var(--card)!important;box-sizing:border-box!important}
+ main>.mobile-home{width:100%!important;max-width:none!important;gap:18px!important;padding:8px 0 30px!important}
+ .mh-welcome{padding:8px 4px 7px!important;margin-bottom:4px!important}
+ .mh-welcome h2{font-size:clamp(42px,5.6vw,54px)!important}
+ .mh-date{font-size:16px!important}
+ .mh-sub{font-size:18px!important}
+ .mh-panel{width:100%!important;box-sizing:border-box!important;padding:17px 22px 19px 26px!important;border-radius:0!important;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px))!important}
+ .mh-panel-title{font-size:29px!important;margin:5px 0 12px!important}
+ .mh-work-summary{min-height:56px!important;gap:24px!important}
+ .mh-due-count b{font-size:36px!important}.mh-due-count span{font-size:18px!important}
+ .mh-attention-link,.mh-ok{font-size:17px!important}
+ .mh-panel-link{font-size:17px!important;min-height:44px!important}
+ .mh-quick{width:100%!important;padding:2px 0!important}
+ .mh-quick-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+ .mh-quick-action{min-height:118px!important;font-size:17px!important;padding:14px!important}
+ .mh-quick-icon{width:48px!important;height:48px!important}
+ .mh-activity-row{padding:13px 0!important;font-size:17px!important}
+ .mh-empty-line{font-size:17px!important;padding:12px 0!important}
+ .mh-blocks{gap:20px!important}
+ .mh-block-total b{font-size:42px!important}
+
+ /* Calendar: use the iPad width as two useful columns, with the agenda below. */
+ main>.calpg{display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr)!important;gap:18px!important;min-height:0!important;width:100%!important}
+ .calpg .cl{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0!important;grid-column:1!important}
+ .calpg .cm{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0!important;grid-column:2!important}
+ .calpg .cr{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0!important;grid-column:1/-1!important}
+ .calpg .card{width:100%!important;box-sizing:border-box!important;padding:13px 18px 16px 22px!important}
+ .calpg .cm .mg{grid-auto-rows:minmax(42px,auto)!important}
+ .calpg .cm .mc{font-size:20px!important;min-height:42px!important}
+ .cal-switch{width:100%!important;max-width:none!important;margin-bottom:16px!important}
+
+ /* Block cards: keep two larger columns across the tablet rather than a narrow phone masonry. */
+ main>.tiles.mas{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;width:100%!important;min-height:0!important;grid-auto-rows:minmax(205px,auto)!important}
+ .tiles.mas .tcol{display:contents!important}
+ .tiles.mas .tw2{display:flex!important;min-width:0!important;min-height:205px!important}
+ .tiles.mas .tile{width:100%!important;min-height:205px!important;padding:20px!important;font-size:18px!important;box-sizing:border-box!important}
+ .tiles.mas .tile b{font-size:32px!important;margin-bottom:8px!important}
+ main>.block-tiles{width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+ main>.block-tiles .tile{min-height:205px!important;padding:20px!important}
+
+ /* Records: use a category rail and a broad records workspace. */
+ main>.rec{display:grid!important;grid-template-columns:minmax(190px,250px) minmax(0,1fr)!important;gap:18px!important;width:100%!important;min-height:0!important}
+ .rec .recl{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0!important}
+ .rec .recr{display:flex!important;flex-direction:column!important;gap:13px!important;min-width:0!important}
+ .rec .recl .chips{display:flex!important;flex-direction:column!important;gap:7px!important;overflow:visible!important;padding:0!important}
+ .rec .recl .chip{width:100%!important;justify-content:flex-start!important;min-height:42px!important}
+ .rec .recr .chips{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important;overflow:visible!important}
+ .rec .recr .chip{min-height:42px!important}
+ .rec .recr .card,.rec .recr .tw{width:100%!important;box-sizing:border-box!important}
+ .rec .card{padding:13px 18px 16px 22px!important}
+ .rec .rfhead{gap:10px!important;flex-wrap:wrap!important}
+
+ /* Other page panels stay full width within the white app workspace. */
+ main>.card,main>.bp,main>.setpg,main>.teampg,main>.lists,main>.hint{max-width:none!important;width:100%!important;box-sizing:border-box!important}
+ main>.bp{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)!important;gap:18px!important}
+ main>.bp>.imgcard{grid-column:1!important;grid-row:1/span 8!important}
+ main>.bp>*:not(.imgcard){grid-column:2!important}
+}
+
+/* Rotate tablet widths into the desktop home renderer without requiring a manual refresh. */
+@media screen and (orientation:landscape) and (min-width:900px) and (max-width:1200px){
+ main{padding-left:22px!important;padding-right:22px!important}
+}
+
+/* First-run success uses a growing orchard illustration rather than a kiwi-and-tick graphic. */
+#sux .sx-orchard-art{width:min(64vw,290px);height:auto;display:block;margin:0 auto 8px;overflow:visible}
+#sux .sxo-sun{fill:#FFD23F;transform-origin:190px 35px;animation:sxo-sunrise .9s cubic-bezier(.2,.8,.2,1) both}
+#sux .sxo-hill{fill:none;stroke:#8BC5A5;stroke-width:4;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:sxo-draw 1.1s .12s ease-out forwards}
+#sux .sxo-row{fill:none;stroke:#8BC5A5;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:sxo-draw 1s .25s ease-out forwards}
+#sux .sxo-row-two{stroke:#FFD23F;animation-delay:.4s}
+#sux .sxo-vines{fill:none;stroke:#FFD23F;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90;animation:sxo-draw .85s .45s ease-out forwards}
+#sux .sxo-leaves{fill:#FF6B2C;stroke:#FF6B2C;stroke-width:2;transform-origin:120px 90px;opacity:0;animation:sxo-leaf .5s .9s ease-out forwards}
+#sux .sxo-posts{fill:none;stroke:rgba(255,255,255,.48);stroke-width:3;stroke-linecap:round;stroke-dasharray:24;stroke-dashoffset:24;animation:sxo-draw .55s .6s ease-out forwards}
+@keyframes sxo-draw{to{stroke-dashoffset:0}}
+@keyframes sxo-sunrise{from{opacity:0;transform:translateY(12px) scale(.75)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sxo-leaf{from{opacity:0;transform:scale(.45) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@media(prefers-reduced-motion:reduce){#sux .sx-orchard-art *{animation:none!important;stroke-dashoffset:0!important;opacity:1!important}}
+
+/* Soften the welcome backdrop so the app underneath is still recognisable. */
+#fwq{background:rgba(5,20,20,.34)!important;backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important}
+#fwq .ob-welcome{max-width:620px!important;width:min(620px,calc(100vw - 36px))!important}
+
+/* First-log practice preview: visibly labelled and intentionally disconnected from save actions. */
+#first-log-demo{position:fixed;inset:0;z-index:100020;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(5,20,20,.48);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#first-log-demo .firstlog-card{width:min(560px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:var(--card);padding:26px 28px;clip-path:none;border-radius:18px;border:1px solid var(--map);box-shadow:0 22px 70px rgba(0,0,0,.24)}
+.firstlog-kicker{margin:0 0 9px!important;color:var(--crew);font:800 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.firstlog-card h2{font:800 clamp(32px,5vw,42px)/.98 'Barlow Condensed',Impact,sans-serif!important;color:var(--deep);margin:0 0 8px!important}
+.firstlog-card>p:not(.firstlog-kicker){font-size:16px;line-height:1.45;color:var(--soft);margin:0 0 16px}
+.firstlog-say{display:flex;align-items:center;gap:13px;padding:14px 15px;background:var(--bg);border-left:4px solid var(--hot);margin:0 0 13px}
+.firstlog-mic{width:42px;height:42px;display:grid;place-items:center;flex:none;background:var(--deep)}
+.firstlog-mic svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.firstlog-say small{display:block;color:var(--soft);font:800 10px/1 Barlow,system-ui,sans-serif;letter-spacing:.12em;margin-bottom:5px}
+.firstlog-say b{font:700 17px/1.25 Barlow,system-ui,sans-serif;color:var(--ink)}
+.firstlog-result{padding:13px 14px;border:1px solid var(--map);border-radius:10px;margin:0 0 13px;background:#fff}
+.firstlog-result-label{display:block;font:800 10px/1 Barlow,system-ui,sans-serif;color:var(--soft);letter-spacing:.12em;margin-bottom:10px}
+.firstlog-result-row{display:flex;align-items:center;gap:10px}
+.firstlog-result-row>i{width:10px;height:34px;background:var(--todo);display:block;flex:none}
+.firstlog-result-row>div{display:grid;gap:3px;flex:1}
+.firstlog-result-row>div b{font:800 19px/1 'Barlow Condensed',sans-serif;color:var(--ink)}
+.firstlog-result-row>div span{font:600 13px/1.2 Barlow,system-ui,sans-serif;color:var(--soft)}
+.firstlog-result-row>strong{font:800 10px/1 Barlow,system-ui,sans-serif;color:var(--crew);text-transform:uppercase;letter-spacing:.08em}
+.firstlog-result>p{margin:10px 0 0!important;color:var(--soft);font:500 12px/1.35 Barlow,system-ui,sans-serif!important}
+.firstlog-notice{background:#FFF4E8;border:1px solid rgba(255,107,44,.25);border-radius:8px;padding:11px 13px;color:#71401f;font:500 13px/1.4 Barlow,system-ui,sans-serif;margin:0 0 14px}
+.firstlog-notice b{font-weight:800}
+#first-log-demo .acts{padding:0!important}
+#first-log-demo .acts .btn{width:100%;min-height:48px}
+
+/* KPIN prompt now explains the job it does before asking for the number. */
+#kpin-setup .kpin-setup-card{max-width:540px!important;padding:24px 26px!important}
+#kpin-setup .kpin-setup-card>p{font-size:16px!important;line-height:1.45!important;margin:0 0 14px!important}
+
+/* iPad onboarding: bring role/crop/how choices together while keeping comfortable targets. */
+@media screen and (orientation:portrait) and (min-width:700px) and (max-width:940px){
+  #auth.ob-onboarding .ob3-top{padding-left:34px!important;padding-right:34px!important}
+  #auth.ob-onboarding .ob3-body{padding-left:34px!important;padding-right:34px!important}
+  #auth.ob-onboarding .ob3-foot{padding-left:34px!important;padding-right:34px!important}
+  #auth.ob-onboarding .ob3-step-name .ob3-body{padding-top:clamp(96px,13vh,156px)!important}
+  #auth.ob-onboarding .ob3-step-role .ob3-body,
+  #auth.ob-onboarding .ob3-step-goals .ob3-body,
+  #auth.ob-onboarding .ob3-step-how .ob3-body,
+  #auth.ob-onboarding .ob3-step-crop .ob3-body{
+    justify-content:flex-start!important;gap:9px!important;padding-top:16px!important;padding-bottom:14px!important;
+  }
+  #auth.ob-onboarding .ob3-step-role .surole{min-height:clamp(66px,7.2vh,78px)!important;padding:9px 16px!important;gap:14px!important;margin:0!important}
+  #auth.ob-onboarding .ob3-step-role .surole .em{width:44px!important;font-size:38px!important}
+  #auth.ob-onboarding .ob3-step-role .surole .em svg{width:41px!important;height:41px!important}
+  #auth.ob-onboarding .ob3-step-role .surole b{font-size:24px!important}
+  #auth.ob-onboarding .ob3-step-role .surole-copy small{font-size:15px!important}
+  #auth.ob-onboarding .ob3-step-goals .ob2-goal,
+  #auth.ob-onboarding .ob3-step-how .ob2-goal,
+  #auth.ob-onboarding .ob3-step-crop .ob2-goal{min-height:clamp(62px,6.8vh,76px)!important;padding:10px 16px!important;gap:13px!important;font-size:19px!important;margin:0!important}
+  #auth.ob-onboarding .ob3-step-goals .ob2-goal .ck,
+  #auth.ob-onboarding .ob3-step-how .ob2-goal .ck,
+  #auth.ob-onboarding .ob3-step-crop .ob2-goal .ck{width:25px!important;height:25px!important}
+  #auth.ob-onboarding .ob3-step-crop .ob3-p{margin-bottom:8px!important}
+  #auth.ob-onboarding .ob3-step-role .ob3-p{margin-bottom:9px!important}
+  #auth.ob-onboarding .ob-block-grid:has(>.ob-block-detail:only-child){grid-template-columns:minmax(0,1fr)!important}
+  #auth.ob-onboarding .ob-block-detail{width:100%!important;max-width:none!important}
+}
+
+/* Landscape onboarding: move the content a little higher without changing its desktop proportions. */
+@media screen and (orientation:landscape) and (min-width:900px) and (max-height:950px){
+  #auth.ob-onboarding .ob3-top{padding-top:18px!important}
+  #auth.ob-onboarding .ob3-body{padding-top:4vh!important}
+  #auth.ob-onboarding .ob3-hero{padding-top:2vh!important}
+}
+
+/* Role artwork uses Hortlog orange for the shirt and the contractor's hammer-heading marks. */
+#auth.ob-onboarding .surole .em svg.hd .shirt{fill:#FFD23F!important;stroke:#0F3D3E!important;stroke-width:1.55!important;opacity:1!important}
+#auth.ob-onboarding .surole .em svg.hd .accent{fill:#FF6B2C!important;stroke:#FF6B2C!important}
+#auth.ob-onboarding .surole .em svg.hd .gold{stroke:#FF6B2C!important;stroke-width:2.7!important;opacity:1!important}
+#auth.ob-onboarding .surole .em svg.hd .ac{stroke:#FF6B2C!important}
+</style>
+
 </head><body><div class="top"><div class="in"><span class="lg">Hort<i>log</i></span></div></div><main id="m"><p class="s">Loading…</p></main>`;var F=function page(T,U){var $=function(s){return document.querySelector(s)},m=$('#m');
 function say(t,h){m.innerHTML='<div class="card"><h1>'+h+'</h1><p>'+t+'</p></div>'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -1897,6 +2058,7 @@ function starter(){const t=new Date();t.setDate(t.getDate()+1);return [{id:1,c:'
 let items=[],B={},seen=rd(SK,{}),U=null,synced={},syncedB={},pending=false,syncMsg='',view='home',filter='all',sel=null,last=null,blk=null,drawing=null,pts=[],day=iso(new Date()),AI=null,DL=null,canImg=false,tt,popId=null,imgSet=false,dropN=null,imgOpen=false,loaded=false,dmode='poly',recF={from:'',to:'',b:'',q:''},recFiltOpen=false,calM=iso(new Date()).slice(0,7),calMode='scheduled',calSwitchFrom=null,calSwitchTimer=0,recCat='sf',recFolder='all',recForm=false,recPhoto=null,recDraft={},recBulkSelected=new Set(),signRecordCache={},strPrev=null,moodPend=null,moodTimer=null,apSel={compliance:1,monitoring:1,induction:1,biodiversity:1},apFrom=iso(new Date(Date.now()-365*864e5)),apTo=iso(new Date());
 
 // ---- roles and orchards (active only after the Supabase migration has been run) ----
+let deferSetupDuringOnboarding=false;
 let teamShown=false,openCounted=false,PREV='',ROLES=false,OID=null,ORCH=[],ROLE='',MEMBERS=[],ALERTS=[],PROF={},AUTH={},newOrchardName='',joinedMsg='',toasted={};
 let alertSeen=(()=>{try{return JSON.parse(localStorage.getItem('hortlog.alertseen')||'{}')}catch(e){return {}}})();
 const alertDismissKey=a=>'orch:'+String(OID||'none')+':day:'+iso(new Date())+':'+String(a&&a.kind||'spray')+':'+(a&&a.block?String(a.block):'all');
@@ -2070,9 +2232,9 @@ items=a.data.map(r=>r.data);items.forEach(migrate);B={};b.data.forEach(r=>B[r.bl
 synced={};items.forEach(i=>synced[i.id]=JSON.stringify(i));syncedB={};Object.keys(B).forEach(k=>syncedB[k]=JSON.stringify(B[k]));
 try{localStorage.setItem(KEY+'.'+scope(),JSON.stringify(items));localStorage.setItem(BK+'.'+scope(),JSON.stringify(B))}catch(e){}
 setSync('Saved ✓');if(ROLES)await rolesRefresh();loaded=true;render();checkAssigned();maybeSetup();checkSprays()}
-async function enter(u){U=u;const st=await rolesInit(u);if(st==='wait')return;items=rd(KEY+'.'+scope(),rd(KEY+'.'+u.id,[]));B=rd(BK+'.'+scope(),rd(BK+'.'+u.id,{}));items.forEach(migrate);prevUse=seen.lu||0;seen.lu=Date.now();if(!openCounted){openCounted=true;seen.opens=(seen.opens||0)+1}wr(SK,seen);pending=rd(PK(),false)===true;synced={};syncedB={};loaded=false;
+async function enter(u){U=u;const st=await rolesInit(u);if(st==='wait')return;deferSetupDuringOnboarding=!!newOrchardName;items=rd(KEY+'.'+scope(),rd(KEY+'.'+u.id,[]));B=rd(BK+'.'+scope(),rd(BK+'.'+u.id,{}));items.forEach(migrate);prevUse=seen.lu||0;seen.lu=Date.now();if(!openCounted){openCounted=true;seen.opens=(seen.opens||0)+1}wr(SK,seen);pending=rd(PK(),false)===true;synced={};syncedB={};loaded=false;
 const a=$('#auth');if(a)a.remove();view='home';blk=null;render();try{localStorage.setItem('hl.acct','1')}catch(e){}if(!seen.goals){try{const g=JSON.parse(localStorage.getItem('hl.goals')||'null');if(g){seen.goals=g;localStorage.removeItem('hl.goals');wr(SK,seen)}}catch(e){}}if(!seen.ob){const pb0=pendingOb(U);if(pb0&&(pb0.orch||pb0.role)){seen.ob=1;seen.micAsk=0;seen.notifAsk=0;try{localStorage.setItem('hortlog.ver',VER)}catch(e){}if(!(seen.goals&&seen.goals.length)&&pb0.goals)seen.goals=pb0.goals.slice();wr(SK,seen)}}if(seen.ob&&seen.micAsk===undefined){seen.micAsk=1;seen.notifAsk=1;wr(SK,seen)}let pv=null;try{pv=localStorage.getItem('hortlog.ver')}catch(e){}try{localStorage.setItem('hortlog.ver',VER)}catch(e){}/* The main What's New flow is handled by showNew(); do not stack the legacy update modal. */
-if(WK)WK.set('Fetching your records','Getting your orchard, blocks and jobs');await pull();const um=(U&&U.user_metadata)||{},tourPending=!!um.hortlog_tour_pending&&!um.hortlog_tour_complete,hadNewOrchard=!!newOrchardName;if(tourPending){seen.fw=0;wr(SK,seen)}if(!seen.ob){const known=(U.user_metadata&&U.user_metadata.onboarded)||(items.length>0&&!INVITED);if(known){seen.ob=1;seen.micAsk=1;seen.notifAsk=1;if(!tourPending)seen.fw=1;wr(SK,seen)}else afterSplash(openOb)}if(ROLES){if(newOrchardName){const B0=B[0]=B[0]||{};B0.biz=newOrchardName;newOrchardName='';const pb=pendingOb(U);if(pb){const nb=Math.min(40,Math.max(0,+pb.nb||0));B0.cropType=pb.cropType||'kiwifruit';for(let k=1;k<=nb;k++){if(!B[k])B[k]={rows:60,bays:30};const bd=pb.blockInfo&&pb.blockInfo[k]||{};if(bd.variety)B[k].zespriVariety=bd.variety;if(bd.growingMethod)B[k].zespriGrowingMethod=String(bd.growingMethod).toUpperCase();if(bd.hectares!==undefined&&String(bd.hectares).trim()!==''&&Number.isFinite(Number(bd.hectares))&&Number(bd.hectares)>=0)B[k].hectares=Number(bd.hectares)}seen.biz=1;wr(SK,seen);try{localStorage.removeItem(OB_KEY)}catch(e){}const fn0=(myFullName()||'').split(/\s+/)[0];afterSplash(()=>showSuccess({title:'Your orchard is ready.',sub:(fn0?fn0+', ':'')+(B0.biz||'your orchard')+' is set up and waiting. Say your first job out loud.',done:()=>setTimeout(showFirstWin,500)}))}saveB()}else if(OID&&pendingOb(U)){try{localStorage.removeItem(OB_KEY)}catch(e){}}if(joinedMsg){toast('You joined '+joinedMsg+'.');joinedMsg=''}if(INVITED&&!seen.pwset)showSetPw();else{maybeAskName();maybeInviteNudge()}}if(tourPending&&!hadNewOrchard&&!(INVITED&&!seen.pwset))afterSplash(()=>setTimeout(showFirstWin,700));afterSplash(()=>setTimeout(showKpinSetup,900))}
+if(WK)WK.set('Fetching your records','Getting your orchard, blocks and jobs');await pull();const um=(U&&U.user_metadata)||{},tourPending=!!um.hortlog_tour_pending&&!um.hortlog_tour_complete,hadNewOrchard=!!newOrchardName;if(tourPending){seen.fw=0;wr(SK,seen)}if(!seen.ob){const known=(U.user_metadata&&U.user_metadata.onboarded)||(items.length>0&&!INVITED);if(known){seen.ob=1;seen.micAsk=1;seen.notifAsk=1;if(!tourPending)seen.fw=1;wr(SK,seen)}else afterSplash(openOb)}if(ROLES){if(newOrchardName){const B0=B[0]=B[0]||{};B0.biz=newOrchardName;newOrchardName='';const pb=pendingOb(U);if(pb){const nb=Math.min(40,Math.max(0,+pb.nb||0));B0.cropType=pb.cropType||'kiwifruit';for(let k=1;k<=nb;k++){if(!B[k])B[k]={rows:60,bays:30};const bd=pb.blockInfo&&pb.blockInfo[k]||{};if(bd.variety)B[k].zespriVariety=bd.variety;if(bd.growingMethod)B[k].zespriGrowingMethod=String(bd.growingMethod).toUpperCase();if(bd.hectares!==undefined&&String(bd.hectares).trim()!==''&&Number.isFinite(Number(bd.hectares))&&Number(bd.hectares)>=0)B[k].hectares=Number(bd.hectares)}seen.biz=1;wr(SK,seen);try{localStorage.removeItem(OB_KEY)}catch(e){}const fn0=(myFullName()||'').split(/\s+/)[0];deferSetupDuringOnboarding=false;afterSplash(()=>showSuccess({title:'Your orchard is ready.',sub:(fn0?fn0+', ':'')+(B0.biz||'your orchard')+' is set up and waiting. Try a practice log next.',done:()=>setTimeout(showFirstWin,500)}))}else{deferSetupDuringOnboarding=false;afterSplash(()=>setTimeout(maybeSetup,500))}saveB()}else if(OID&&pendingOb(U)){try{localStorage.removeItem(OB_KEY)}catch(e){}}if(joinedMsg){toast('You joined '+joinedMsg+'.');joinedMsg=''}if(INVITED&&!seen.pwset)showSetPw();else{maybeAskName();maybeInviteNudge()}}if(tourPending&&!hadNewOrchard&&!(INVITED&&!seen.pwset))afterSplash(()=>setTimeout(showFirstWin,700));else if(!tourPending&&!hadNewOrchard&&seen.fw&&!items.length&&!um.hortlog_firstlog_demo_seen&&!seen.firstLogDemo&&!(INVITED&&!seen.pwset))afterSplash(()=>setTimeout(showFirstLogDemo,700))}
 function coach(n,t){const tile=document.querySelector('.tw2 .tile[data-blk="'+n+'"]');if(!tile)return;const w=tile.closest('.tw2'),o=document.body.appendChild(Object.assign(document.createElement('div'),{id:'coach'}));
 o.innerHTML=`<div class="cbox cut"><b>${esc(t)}</b><div class="acts"><button class="btn alt" id="cok">Got it</button></div></div>`;w.classList.add('spot');if(w.scrollIntoView)w.scrollIntoView({block:'center'});
 const done=()=>{o.remove();w.classList.remove('spot')};$('#cok').onclick=done;o.onclick=e=>{if(e.target===o)done()};tile.addEventListener('click',done,{once:true})}
@@ -2482,19 +2644,23 @@ e.innerHTML=`<div class="box cut"><h2>What’s new in ${APP_VER}</h2><ul style="
 $('#wnok').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove()};if($('#wnt'))$('#wnt').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove();openTour()}}
 let kpinPromptSkipped=false,kpinPromptQueued=false;
 function showKpinSetup(){
- if(!U||String((B[0]||{}).kpin||'').trim()||kpinPromptSkipped||$('#kpin-setup'))return;
- if(document.querySelector('#auth,#ob,#setup,#bizq,#upd,#wnq,#perm,#recintro,#delq,#edq,#coach,#instq')){if(!kpinPromptQueued){kpinPromptQueued=true;setTimeout(()=>{kpinPromptQueued=false;showKpinSetup()},1100)}return}
+ const meta=(U&&U.user_metadata)||{};
+ if(!U||String((B[0]||{}).kpin||'').trim()||kpinPromptSkipped||seen.kpinPrompt||meta.hortlog_kpin_prompt_seen||$('#kpin-setup'))return;
+ if(ROLES&&!isMgr())return;
+ if(document.querySelector('#auth,#ob,#setup,#bizq,#upd,#wnq,#perm,#recintro,#delq,#edq,#coach,#instq,#first-log-demo')){if(!kpinPromptQueued){kpinPromptQueued=true;setTimeout(()=>{kpinPromptQueued=false;showKpinSetup()},1100)}return}
  const e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'kpin-setup',className:'ov'}));
- e.innerHTML=`<div class="box cut kpin-setup-card" role="dialog" aria-modal="true" aria-labelledby="kpin-title"><div class="kpin-orchard-art" aria-hidden="true"><svg viewBox="0 0 320 118"><path class="kpin-sun" d="M267 18a17 17 0 1 0 0 .1"/><path class="kpin-row" d="M14 103Q80 69 155 98T306 94"/><path class="kpin-row kpin-row2" d="M5 112Q87 80 164 109T315 105"/><g class="kpin-tree"><path d="M78 91V53"/><path d="M78 62L62 49M78 70L94 55"/><circle cx="78" cy="42" r="19"/><circle cx="62" cy="51" r="12"/><circle cx="94" cy="53" r="13"/></g><g class="kpin-tree tree2"><path d="M211 95V59"/><path d="M211 69L195 56M211 75L226 60"/><circle cx="211" cy="48" r="18"/><circle cx="195" cy="57" r="11"/><circle cx="226" cy="58" r="12"/></g><path class="kpin-leaf" d="M142 82q-12-16-25-7 5 15 25 7M150 88q13-16 25-7-5 15-25 7"/></svg></div><h2 id="kpin-title">Add your orchard KPIN</h2><p>Save it once and Hortlog can include it with your spray records.</p><label>Orchard Zespri KPIN<input id="kpin-first-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your KPIN" maxlength="30"></label><div class="acts"><button class="btn" id="kpin-first-save">Save KPIN</button><button class="btn alt" id="kpin-first-later">Later</button></div><p class="kpin-footnote">You can also change it later in Business settings.</p></div>`;
+ e.innerHTML=`<div class="box cut kpin-setup-card" role="dialog" aria-modal="true" aria-labelledby="kpin-title"><div class="kpin-orchard-art" aria-hidden="true"><svg viewBox="0 0 320 118"><path class="kpin-sun" d="M267 18a17 17 0 1 0 0 .1"/><path class="kpin-row" d="M14 103Q80 69 155 98T306 94"/><path class="kpin-row kpin-row2" d="M5 112Q87 80 164 109T315 105"/><g class="kpin-tree"><path d="M78 91V53"/><path d="M78 62L62 49M78 70L94 55"/><circle cx="78" cy="42" r="19"/><circle cx="62" cy="51" r="12"/><circle cx="94" cy="53" r="13"/></g><g class="kpin-tree tree2"><path d="M211 95V59"/><path d="M211 69L195 56M211 75L226 60"/><circle cx="211" cy="48" r="18"/><circle cx="195" cy="57" r="11"/><circle cx="226" cy="58" r="12"/></g><path class="kpin-leaf" d="M142 82q-12-16-25-7 5 15 25 7M150 88q13-16 25-7-5 15-25 7"/></svg></div><h2 id="kpin-title">Add your orchard KPIN</h2><p>Your KPIN is included in your orchard’s spray diary and spray records. Add it once and Hortlog can carry it into the records and exports that need it, so you don’t have to re-enter it each time.</p><label>Orchard KPIN<input id="kpin-first-input" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter your KPIN" maxlength="30"></label><div class="acts"><button class="btn" id="kpin-first-save">Save KPIN</button><button class="btn alt" id="kpin-first-later">Add it later</button></div><p class="kpin-footnote">You can add or change it later in Business settings.</p></div>`;
  const input=$('#kpin-first-input');setTimeout(()=>input&&input.focus(),120);
- const close=()=>{kpinPromptSkipped=true;e.remove()};
+ const remember=async()=>{kpinPromptSkipped=true;seen.kpinPrompt=1;wr(SK,seen);try{await sb.auth.updateUser({data:{hortlog_kpin_prompt_seen:true}})}catch(e){}};
+ const close=()=>{e.remove();remember()};
  $('#kpin-first-later').onclick=close;
- $('#kpin-first-save').onclick=()=>{const value=input.value.trim();if(!value){toast('Enter your orchard KPIN first.');input.focus();return}B[0]=B[0]||{};B[0].kpin=value;saveB();e.remove();toast('Orchard KPIN saved.')};
+ $('#kpin-first-save').onclick=async()=>{const value=input.value.trim();if(!value){toast('Enter your orchard KPIN first.');input.focus();return}B[0]=B[0]||{};B[0].kpin=value;saveB();await remember();e.remove();toast('Orchard KPIN saved.')};
  input.onkeydown=ev=>{if(ev.key==='Enter')$('#kpin-first-save').click()};
 }
+
 function afterSplash(fn){let n=0;const t=setInterval(()=>{n++;const sp=document.getElementById('splash');if(!sp||sp.classList.contains('out')||n>90){clearInterval(t);setTimeout(fn,500)}},150)}
 const splashUp=()=>{const sp=document.getElementById('splash');return !!sp&&!sp.classList.contains('out')};
-function maybeSetup(){if(splashUp()){afterSplash(maybeSetup);return}if(!U||!loaded||$('#ob')||$('#setup')||$('#bizq')||$('#perm')||$('#upd'))return;if(!seen.biz&&!(B[0]&&B[0].biz)&&(!ROLES||isMgr())){const saved=pendingOb(U),savedName=String((saved&&saved.orch)||(U.user_metadata&&U.user_metadata.ob_orch)||'').trim();if(savedName){B[0]=B[0]||{};B[0].biz=savedName;saveB();seen.biz=1;wr(SK,seen)}else{showBiz();return}}if(!seen.perm){seen.perm=1;if(!seen.ver)seen.ver=APP_VER;wr(SK,seen)}if(!bl().length&&canBlk()){showSetup();return}if(seen.ver!==APP_VER){showNew();return}maybeInstall()}
+function maybeSetup(){if(deferSetupDuringOnboarding)return;if(splashUp()){afterSplash(maybeSetup);return}if(!U||!loaded||$('#ob')||$('#setup')||$('#bizq')||$('#perm')||$('#upd'))return;if(!seen.biz&&!(B[0]&&B[0].biz)&&(!ROLES||isMgr())){const saved=pendingOb(U),savedName=String((saved&&saved.orch)||(U.user_metadata&&U.user_metadata.ob_orch)||'').trim();if(savedName){B[0]=B[0]||{};B[0].biz=savedName;saveB();seen.biz=1;wr(SK,seen)}else{showBiz();return}}if(!seen.perm){seen.perm=1;if(!seen.ver)seen.ver=APP_VER;wr(SK,seen)}if(!bl().length&&canBlk()){showSetup();return}if(seen.ver!==APP_VER){showNew();return}maybeInstall()}
 function showSetup(min){let n=Math.max(4,min||0);const e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'setup'}));
 const draw=()=>{e.innerHTML=`<div class="box cut"><h2>Set up your blocks</h2><p>How many blocks does your orchard have? A block is one section, like “Block 1”. You can add or remove blocks later.</p><div class="stp"><button class="btn" id="m1" aria-label="Fewer">−</button><b>${n}</b><button class="btn" id="p1" aria-label="More">+</button></div><div class="acts"><button class="btn" id="mk">Create ${n} block${n>1?'s':''}</button><button class="btn alt" id="lat">Later</button></div></div>`;
 $('#m1').onclick=()=>{n=Math.max(1,n-1);draw()};$('#p1').onclick=()=>{n=Math.min(40,n+1);draw()};$('#lat').onclick=()=>e.remove();
@@ -2508,7 +2674,7 @@ const seedOf=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%100003;return
 const rot=(pts,cx,cy,a)=>pts.map(p=>{const dx=p[0]-cx,dy=p[1]-cy,c=Math.cos(a*R),s=Math.sin(a*R);return[cx+dx*c-dy*s,cy+dx*s+dy*c]});
 const arc=(cx,cy,rx,ry,a0,a1,n)=>{const o=[];n=n||10;for(let j=0;j<=n;j++){const a=(a0+(a1-a0)*j/n)*R;o.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}return o};
 const circ=(cx,cy,r)=>arc(cx,cy,r,r,-90,270,12);
-const L=(...p)=>({p});const C=(p)=>({p,c:1});const A=o=>Object.assign(o,{a:1});const G=o=>Object.assign(o,{gold:1});const S=o=>Object.assign(o,{shirt:1});
+const L=(...p)=>({p});const C=(p)=>({p,c:1});const A=o=>Object.assign(o,{a:1});const G=o=>Object.assign(o,{gold:1});const S=o=>Object.assign(o,{shirt:1});const O=o=>Object.assign(o,{accent:1});
 const F={
  manager:i=>{const s=[C([[11,10],[37,10],[37,43],[11,43]]),C([[18,6],[30,6],[30,13],[18,13]]),L([22,21],[32,21]),L([22,28],[32,28]),L([22,35],[30,35])];
   [21,28,35].forEach((y,n)=>{if(i>n)s.push(A(L([15,y-.5],[17,y+1.8],[20.5,y-2.8])))});return s},
@@ -2526,7 +2692,7 @@ const F={
    S(C([[19,18],[29,18],[30,31],[18,31]])),
    L([19,20],[15+sway,25+arm],[13+sway,29+arm]),
    L([29,20],[33-sway,25-arm],[35-sway,29-arm]),
-   C([[22,22],[26,22],[26,26],[22,26]]),
+   O(C([[22,22],[26,22],[26,26],[22,26]])),
    L([21,31],[20+step,37.5],[17+step,43]),
    L([27,31],[28-step,37.5],[31-step,43]),
    L([14+step,43],[20+step,43]),
@@ -2535,7 +2701,7 @@ const F={
  },
  contractor:i=>{const a=[-28,-12,6,20][i],P=[22,43];
   const g=p=>rot(p,P[0],P[1],a),s=[L(...g([[22,43],[22,17]])),C(g([[11,8],[34,8],[34,17],[11,17]])),L(...g([[34,10],[40,10],[40,15],[34,15]]))];
-  s.push(L([5,46],[43,46]));if(i===3){s.push(G(L([40,10],[45,7])),G(L([42,16],[47,16])),G(L([40,22],[45,25])))}return s},
+  s.push(L([5,46],[43,46]));if(i===3){s.push(G(L([40,5],[45,2])),G(L([42,10],[47,10])),G(L([40,16],[45,19])))}return s},
  other:i=>{const k=[1,.6,.14,.6][i],pt=(x,y)=>[x,24+(y-24)*k];
   const e=[[5,24],[14,15],[24,11.5],[34,15],[43,24],[34,33],[24,36.5],[14,33]].map(p=>pt(p[0],p[1]));
   const s=[Object.assign(C(e),{sm:1})];if(i!==2)s.push(A(C(circ(24,24,i===0?5.2:3))));if(i===0)s.push(L([24,3],[24,6]),L([10,8],[12,10.5]),L([38,8],[36,10.5]));return s}
@@ -2559,16 +2725,19 @@ const seeds=Array.from({length:10},(_,k)=>{const a=k*36*Math.PI/180,x=(32+11*Mat
 e.innerHTML=`<div class="wk-box"><svg class="wk-sp" viewBox="0 0 64 64" aria-hidden="true"><circle class="wk-flesh" cx="32" cy="32" r="22"/><circle class="wk-arc" cx="32" cy="32" r="28"/><g class="wk-seeds">${seeds}</g><circle class="wk-core" cx="32" cy="32" r="5"/></svg><b id="wkt">${esc(t)}</b><span id="wks">${esc(sub||'')}</span><i class="wk-bar"></i></div>`;
 document.body.appendChild(e);const t0=Date.now(),h={set(a,b){const x=document.getElementById('wkt'),y=document.getElementById('wks');if(x&&a!=null)x.textContent=a;if(y&&b!=null)y.textContent=b},done(){if(WK===h)WK=null;const k=Math.max(0,450-(Date.now()-t0));setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),220)},k)}};
 setTimeout(()=>{if(document.body.contains(e))h.done()},90000);WK=h;return h}
-function showSuccess(o){o=o||{};const old=document.getElementById('sux');if(old)old.remove();const e=document.createElement('div');e.id='sux';e.setAttribute('role','status');
-let rs=11;const rn=()=>{rs=(rs*9301+49297)%233280;return rs/233280-.5};
-const pts=[];for(let j=0;j<=40;j++){const a=j/40*Math.PI*2-1.3,r=70+rn()*2.4;pts.push([100+r*Math.cos(a),100+r*Math.sin(a)])}
-const ring=pts.map((p,j)=>(j?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
-const seeds=Array.from({length:18},(_,k)=>{const a=k*20*Math.PI/180,x=(100+44*Math.cos(a)).toFixed(1),y=(100+44*Math.sin(a)).toFixed(1);return `<ellipse class="sx-seed" style="--k:${k}" cx="${x}" cy="${y}" rx="2.6" ry="5" transform="rotate(${k*20+90} ${x} ${y})"/>`}).join('');
-const rays=Array.from({length:18},(_,k)=>{const a=(k*20+10)*Math.PI/180;return `<line class="sx-ray" x1="${(100+24*Math.cos(a)).toFixed(1)}" y1="${(100+24*Math.sin(a)).toFixed(1)}" x2="${(100+36*Math.cos(a)).toFixed(1)}" y2="${(100+36*Math.sin(a)).toFixed(1)}"/>`}).join('');
-const sparks=Array.from({length:10},(_,k)=>{const a=(k*36+8)*Math.PI/180;return `<line class="sx-spark" style="--k:${k}" x1="${(100+86*Math.cos(a)).toFixed(1)}" y1="${(100+86*Math.sin(a)).toFixed(1)}" x2="${(100+100*Math.cos(a)).toFixed(1)}" y2="${(100+100*Math.sin(a)).toFixed(1)}"/>`}).join('');
-e.innerHTML=`<svg class="sx-art" viewBox="-10 -10 220 220" aria-hidden="true"><path class="sx-leaf" d="M100 170C82 150 56 154 50 176 72 182 92 178 100 170Z"/><path class="sx-leaf r" d="M100 170C118 150 144 154 150 176 128 182 108 178 100 170Z"/><circle class="sx-flesh" cx="100" cy="100" r="66"/><circle class="sx-core" cx="100" cy="100" r="22"/>${rays}${seeds}<path class="sx-ring" pathLength="1" d="${ring}"/><path class="sx-tickb" pathLength="1" d="M62 104L90 132 142 72"/><path class="sx-tick" pathLength="1" d="M62 104L90 132 142 72"/>${sparks}</svg><h2>${esc(o.title||'Done.')}</h2><p>${esc(o.sub||'')}</p><button class="btn" id="sxok">${esc(o.cta||'Let’s go')}</button>`;
+function showSuccess(o){
+o=o||{};const old=document.getElementById('sux');if(old)old.remove();const e=document.createElement('div');e.id='sux';e.setAttribute('role','status');
+e.innerHTML=`<svg class="sx-orchard-art" viewBox="0 0 240 170" aria-hidden="true">
+ <circle class="sxo-sun" cx="190" cy="35" r="17"/>
+ <path class="sxo-hill" d="M20 133Q69 102 120 125T220 120"/>
+ <path class="sxo-row" d="M18 145Q69 123 120 141T222 135"/>
+ <path class="sxo-row sxo-row-two" d="M10 157Q70 136 124 153T230 148"/>
+ <g class="sxo-vines"><path d="M55 128V82M55 101L40 89M55 108L71 93"/><path d="M116 132V70M116 91L96 78M116 102L135 83"/><path d="M178 128V83M178 101L162 88M178 108L195 94"/></g>
+ <g class="sxo-leaves"><path d="M40 89Q25 72 18 87Q24 101 40 89Z"/><path d="M71 93Q86 75 92 91Q84 105 71 93Z"/><path d="M96 78Q78 58 72 77Q81 91 96 78Z"/><path d="M135 83Q153 62 160 81Q150 96 135 83Z"/><path d="M162 88Q147 70 140 86Q148 100 162 88Z"/><path d="M195 94Q211 78 217 94Q207 107 195 94Z"/></g>
+ <g class="sxo-posts"><path d="M28 126V106M89 128V106M149 130V105M211 126V105"/></g>
+ </svg><h2>${esc(o.title||'Done.')}</h2><p>${esc(o.sub||'')}</p><button class="btn" id="sxok">${esc(o.cta||'Let’s go')}</button>`;
 document.body.appendChild(e);let gone=false;const close=()=>{if(gone)return;gone=true;e.classList.add('out');setTimeout(()=>{e.remove();if(o.done)o.done()},360)};
-const b=document.getElementById('sxok');if(b){b.onclick=close;setTimeout(()=>{try{b.focus()}catch(x){}},2300)}setTimeout(close,9000);return{close}}
+const b=document.getElementById('sxok');if(b){b.onclick=close;setTimeout(()=>{try{b.focus()}catch(x){}},1200)}setTimeout(close,9000);return{close}}
 /* ---- v70: milestones, recap, spray caution ---- */
 const MSN=[10,25,50,100,200,500,1000];
 const MSNT={10:['Ten logs in.','The habit has started.'],25:['Twenty-five logs.','Your orchard now has a memory.'],50:['Fifty logs.','Fifty things you will never have to remember.'],100:['One hundred logs.','This is a real record now.'],200:['Two hundred logs.','A serious record.'],500:['Five hundred logs.','Serious record keeping.'],1000:['One thousand logs.','A whole orchard on the record.']};
@@ -2791,9 +2960,34 @@ const e=modal('fwq',`<div class="box cut ob2-in ob-welcome"><p class="ob3-k">YOU
 const finish=async completed=>{
   seen.fw=1;wr(SK,seen);e.remove();
   try{await sb.auth.updateUser({data:{hortlog_tour_pending:false,hortlog_tour_complete:!!completed,hortlog_tour_skipped:!completed}})}catch(x){}
+  showFirstLogDemo();
 };
 $('#fwx').onclick=()=>finish(false);
-$('#fwt').onclick=()=>{e.remove();openOb()};
+$('#fwt').onclick=()=>{e.remove();openOb(()=>showFirstLogDemo())};
+}
+
+function showFirstLogDemo(n){
+ n=n||0;if(!U||!loaded)return;
+ const meta=(U&&U.user_metadata)||{};
+ if(meta.hortlog_firstlog_demo_seen||seen.firstLogDemo){showKpinSetup();return}
+ if(splashUp()){afterSplash(()=>showFirstLogDemo(n));return}
+ if(modalBusy()) {if(n<40)setTimeout(()=>showFirstLogDemo(n+1),900);return}
+ const e=modal('first-log-demo',`<div class="box cut firstlog-card" role="dialog" aria-modal="true" aria-labelledby="firstlog-title">
+  <p class="firstlog-kicker">A PRACTICE RUN · NOTHING IS SAVED</p>
+  <h2 id="firstlog-title">Try your first log.</h2>
+  <p>Here’s a quick example of how a voice note becomes a useful orchard record.</p>
+  <div class="firstlog-say"><span class="firstlog-mic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5v1a6.5 6.5 0 0 0 13 0v-1M12 19v3M8.5 22h7"/></svg></span><div><small>EXAMPLE VOICE NOTE</small><b>“Pruning underway in Block 2.”</b></div></div>
+  <div class="firstlog-result" id="firstlog-result"><span class="firstlog-result-label">WHAT HORTLOG FILES</span><div class="firstlog-result-row"><i aria-hidden="true"></i><div><b>Pruning underway</b><span>Job · Block 2 · To do</span></div><strong>Preview</strong></div><p>This is only a preview. It will not appear in your orchard.</p></div>
+  <div class="firstlog-notice"><b>Practice only.</b> This sample is not saved, does not count towards your records or totals, and does not alert your crew.</div>
+  <div class="acts"><button class="btn" id="firstlog-continue">Got it — continue</button></div>
+ </div>`);
+ const finish=async()=>{
+  seen.firstLogDemo=1;wr(SK,seen);e.remove();
+  try{await sb.auth.updateUser({data:{hortlog_firstlog_demo_seen:true}})}catch(x){}
+  showKpinSetup();
+ };
+ $('#firstlog-continue').onclick=finish;
+ e.addEventListener('click',ev=>{if(ev.target===e)finish()});
 }
 
 function showSignup(){const e=$('#auth')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'auth'}));
@@ -2843,7 +3037,7 @@ if(mode==='reset'){e.innerHTML=`<div class="box cut"><h2>New password</h2><p>Cho
 $('#nps').onclick=async()=>{const p=$('#np').value;if(p.length<6){$('#am').textContent='Use at least 6 characters.';return}$('#am').textContent='One moment…';
 try{const r=await sb.auth.updateUser({password:p});if(r.error){$('#am').textContent=r.error.message;return}mode='in';const a=$('#auth');if(a)a.remove();showSuccess({title:'Password changed.',sub:'You are logged in and ready to go.',cta:'Continue'});if(!U){const s=await sb.auth.getSession();if(s.data.session)await enter(s.data.session.user)}}catch(x){$('#am').textContent='Could not reach the server.'}};return}
 if(mode==='up'){showOnb();return}
-if(mode==='start'){e.innerHTML=`<div class="st"><div id="orchard-reel" class="st-art" aria-hidden="true">${stArt(4)}</div><div class="st-tx"><a class="st-logo lgl" href="home.html" aria-label="Hortlog home page">Hort<i>log</i></a><h2>Save hours <i>on orchard records.</i></h2><p>Say it once in the orchard. Hortlog files it, and your audit pack is ready when you need it.</p><button class="btn" id="a-up">Get started</button><button class="btn sec" id="a-cont">Login</button></div></div>`;
+if(mode==='start'){e.innerHTML=`<div class="st"><div id="orchard-reel" class="st-art" aria-hidden="true">${stArt(window.innerWidth<900?5:4)}</div><div class="st-tx"><a class="st-logo lgl" href="home.html" aria-label="Hortlog home page">Hort<i>log</i></a><h2>Save hours <i>on orchard records.</i></h2><p>Say it once in the orchard. Hortlog files it, and your audit pack is ready when you need it.</p><button class="btn" id="a-up">Get started</button><button class="btn sec" id="a-cont">Login</button></div></div>`;
 stBind(e);$('#a-cont').onclick=()=>{if(U){e.remove();render();return}mode='in';showAuth()};$('#a-up').onclick=()=>{mode='up';OBdir=1;showAuth()};return}
 e.innerHTML=`<div class="box cut"><h2><a class="lgl" href="home.html" aria-label="Hortlog home page">Hort<i>log</i></a></h2><p>${mode==='in'?'Log in to your orchard notebook.':'Create your account.'}</p><input id="em" type="email" placeholder="Email" autocomplete="email"><div style="height:10px"></div><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="${mode==='in'?'current-password':'new-password'}">${mode==='up'?'<div style="height:10px"></div><input id="fn" type="text" placeholder="Your name" autocomplete="name"><div style="height:10px"></div><select id="rl" style="width:100%" aria-label="Your role"><option value="">Your role…</option><option value="manager">Manager</option><option value="supervisor">Supervisor</option><option value="worker">Orchard worker</option><option value="contractor">Contractor</option><option value="other">Other</option></select><input id="rlo" type="text" placeholder="Your role (for example: packhouse)" style="display:none;margin-top:10px"><p class="hint" style="margin:6px 0 0">Owners and managers set up the orchard. Everyone else is invited by email.</p>':''}<div id="am" class="hint"></div><div class="acts"><button class="btn" id="ago">${mode==='in'?'Log in':'Sign up'}</button><button class="btn alt" id="asw">${mode==='in'?'Create account':'I have an account'}</button></div><button class="btn" id="agg" type="button" style="width:100%;margin-top:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>${mode==='in'?'<button class="btn alt fgp" id="afg" type="button">Forgot your password?</button>':''}</div>`;
 const msg=t=>{const m=$('#am');m.textContent=netMsg(t);m.classList.remove('warn')};const rlS=$('#rl');if(rlS)rlS.onchange=()=>{$('#rlo').style.display=rlS.value==='other'?'block':'none'};
@@ -3205,7 +3399,7 @@ const MAIN_TOUR=()=>[
  {v:'records',page:true,sel:['#main'],t:'Records are ready when you need them',p:'Spray applications and other saved records live here. Use the export options to prepare information for an audit or share it with the right people.'},
  {v:'settings',sel:['#tut'],t:'Your team, settings and help',p:'Open your profile to manage your account and preferences. Managers can also open Team to invite people and set their access. You can replay this tutorial from here any time.'}
 ].filter(st=>!st.when||st.when());
-function openOb(){tutorialActive=true;spotTour(MAIN_TOUR(),()=>{tutorialActive=false;setView('home');seen.fw=1;if(!seen.ob){seen.ob=1;maybeSetup();checkSprays()}wr(SK,seen);try{sb.auth.updateUser({data:{onboarded:true,hortlog_tour_pending:false,hortlog_tour_complete:true}}).catch(()=>{})}catch(e){}})}
+function openOb(onDone){tutorialActive=true;spotTour(MAIN_TOUR(),()=>{tutorialActive=false;setView('home');seen.fw=1;if(!seen.ob){seen.ob=1;maybeSetup();checkSprays()}wr(SK,seen);try{sb.auth.updateUser({data:{onboarded:true,hortlog_tour_pending:false,hortlog_tour_complete:true}}).catch(()=>{})}catch(e){}if(typeof onDone==='function')setTimeout(onDone,320)})}
 let SPOT=null;
 const spW=ms=>new Promise(r=>setTimeout(r,ms));
 function spotFind(st){for(const q of [].concat(st.sel||[])){const el=document.querySelector(q);if(el){const r=el.getBoundingClientRect();if(r.width>4&&r.height>4&&getComputedStyle(el).visibility!=='hidden')return st.card?(el.closest('.card,.nudge')||el):el}}return null}
@@ -4345,6 +4539,28 @@ main>.bp.block-detail-layout{grid-column:1/-1!important;display:grid!important;g
 @media(prefers-reduced-motion:reduce){.settings-group .smi{transition:none}}
 </style>
 
+
+<script id="hortlog-orientation-render-v2">
+(function(){
+  let lastWide=window.innerWidth>=900, queued=0;
+  function check(){
+    clearTimeout(queued);
+    queued=setTimeout(function(){
+      const nowWide=window.innerWidth>=900;
+      if(nowWide===lastWide)return;
+      lastWide=nowWide;
+      try{
+        const editing=document.activeElement&&document.activeElement.matches('input,textarea,select,[contenteditable="true"]');
+        const overlay=document.querySelector('#auth,#ob,#spot,#log.open,.ov,#first-log-demo,#record-add-overlay,#sg-modal,#edq,#setup');
+        if(typeof view!=='undefined'&&typeof render==='function'&&!editing&&!overlay)render();
+      }catch(e){}
+    },220);
+  }
+  window.addEventListener('resize',check,{passive:true});
+  window.addEventListener('orientationchange',function(){setTimeout(check,280)},{passive:true});
+})();
+</script>
+
 </body>
 </html>
 
@@ -4605,3 +4821,26 @@ input[type="checkbox"]:checked::after{border-left-color:var(--deep)!important;bo
 </style>
 
 <style id="hortlog-v98-audit-checkbox-optical-centre">.aud .ck{align-items:center}.aud .ck input[type=checkbox]{align-self:center}.aud .ck input[type=checkbox]:checked::after{top:50%!important;transform:translate(-50%,-80%) rotate(-45deg)!important}</style>
+
+
+<style id="hortlog-ipad-v2-final-overrides">
+/* Keep the onboarding role artwork in the approved Hortlog palette. */
+#auth.ob-onboarding .surole .em svg.hd .shirt{fill:#FFD23F!important;stroke:#0F3D3E!important;stroke-width:1.55!important;opacity:1!important}
+#auth.ob-onboarding .surole .em svg.hd .accent{fill:#FF6B2C!important;stroke:#FF6B2C!important;stroke-width:1.8!important}
+#auth.ob-onboarding .surole .em svg.hd .gold{stroke:#FF6B2C!important;stroke-width:2.9!important;opacity:1!important;transform:translateY(-1px)}
+#auth.ob-onboarding .surole .em svg.hd .ac{stroke:#FF6B2C!important}
+/* Keep role choices compact and crop/how choices visually grouped. */
+@media screen and (orientation:portrait) and (min-width:700px) and (max-width:940px){
+ #auth.ob-onboarding .ob3-step-role .ob3-body{gap:7px!important}
+ #auth.ob-onboarding .ob3-step-role .surole{min-height:68px!important}
+ #auth.ob-onboarding .ob3-step-crop .ob2-goal,#auth.ob-onboarding .ob3-step-how .ob2-goal{max-width:none!important;width:100%!important}
+ #auth.ob-onboarding .ob3-step-crop .ob3-p{margin-bottom:2px!important}
+ #auth.ob-onboarding .ob3-step-how .ob3-h{margin-bottom:2px!important}
+ #auth.ob-onboarding .ob3-step-crop .ob3-h{margin-bottom:2px!important}
+}
+@media screen and (orientation:landscape) and (min-width:900px) and (max-height:950px){
+ #auth.ob-onboarding .ob3-top{padding-top:12px!important}
+ #auth.ob-onboarding .ob3-body{padding-top:2vh!important}
+ #auth.ob-onboarding .ob3-hero{padding-top:1vh!important}
+}
+</style>
