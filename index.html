@@ -3486,7 +3486,7 @@ if(im&&b.w&&b.h){const[x0,y0,bw,bh]=blockVb(n);bg=`<svg class="tbg" viewBox="${x
 const t=`<button class="tile${bg?' ti':''}"${ar?` style="aspect-ratio:${ar.toFixed(3)}"`:''} data-blk="${n}">${bg}<span class="tx"><b>${esc(bn(n))} →</b>${counts(l)||'All clear'}${lastSpray(n)}${im?'':'<span style="display:block;opacity:.7;font-size:13px">Add imagery</span>'}</span></button>`;
 const c=col[1].h<col[0].h-1e-6?col[1]:col[0];c.a.push(`<div class="tw2">${t}</div>`);c.h+=(ar?1/ar:.7)+.08});
 return '<div class="tiles mas">'+col.map(c=>'<div class="tcol">'+c.a.join('')+'</div>').join('')+'</div>'};
-const tiles=edit=>{if(edit&&window.innerWidth<900&&bl().length)return tilesMas();return tilesFlat(edit)};
+const isTabletPortrait=()=>window.innerWidth>=700&&window.innerWidth<900&&window.matchMedia&&window.matchMedia('(orientation:portrait)').matches;const tiles=edit=>{if(edit&&window.innerWidth<900&&!isTabletPortrait()&&bl().length)return tilesMas();return tilesFlat(edit)};
 const tilesFlat=edit=>{const L=bl();if(!L.length)return '<p class="hint">No blocks yet. Add your first block on the Blocks tab.</p>';
 const layout=L.length===4?'four':L.length===5?'five':L.length===3?'three':L.length===2?'two':L.length===1?'one':'many';
 return `<div class="tiles block-tiles blocks-${layout}">`+L.map(n=>{const l=items.filter(i=>inBlk(i,n)&&!i.d),im=B[n].img,st=im?` style="background:linear-gradient(rgba(8,28,28,.06),rgba(8,28,28,.28)),url('${im}') center/cover;color:#fff"`:'';
@@ -3647,7 +3647,7 @@ return `<div class="mobile-home">
   <section class="mh-panel mh-orchard"><span class="mh-stripe"></span><h2 class="mh-panel-title">Your orchard</h2><div class="mh-blocks"><div class="mh-block-total"><b>${blockCount}</b><span>blocks</span></div><button class="mh-panel-link" type="button" data-home-nav="blocks">Access your orchard blocks →</button></div></section>
 </div>`;
 }
-function homeHtml(){return window.innerWidth<900?mobileHomeHtml():desktopHomeHtml()}
+function homeHtml(){return window.innerWidth<900&&!isTabletPortrait()?mobileHomeHtml():desktopHomeHtml()}
 function desktopHomeHtml(){const T=iso(new Date()),du=items.filter(i=>!i.d&&i.due===T),od=items.filter(i=>!i.d&&i.due&&i.due<T&&!(i.wk&&T<=i.wk)),m=T.slice(0,7);
 const STNAV={'Open jobs':'lists','Due today':'cal','Overdue':'cal','Open PSA':'blocks','Records this month':'records'};
 const st=[['Open jobs',items.filter(i=>!i.d&&i.c!=='rec'&&!vineNote(i)).length,'var(--hot)'],['Due today',du.length,'var(--sun)'],['Overdue',od.length,'var(--psa)'],['Open PSA',items.filter(i=>!i.d&&i.c==='psa').length,'var(--spray)'],['Records this month',recRows().filter(r=>r.date.slice(0,7)===m).length,'var(--dead)']];
@@ -4540,24 +4540,43 @@ main>.bp.block-detail-layout{grid-column:1/-1!important;display:grid!important;g
 </style>
 
 
-<script id="hortlog-orientation-render-v2">
+<script id="hortlog-orientation-render-v3">
 (function(){
-  let lastWide=window.innerWidth>=900, queued=0;
+  let lastMode=layoutMode(), queued=0;
+  function layoutMode(){
+    const wide=window.matchMedia?window.matchMedia('(min-width:900px)').matches:window.innerWidth>=900;
+    const portrait=window.matchMedia?window.matchMedia('(orientation:portrait)').matches:window.innerHeight>=window.innerWidth;
+    return (wide?'desktop':'compact')+'-'+(portrait?'portrait':'landscape');
+  }
+  function blocked(){
+    const a=document.activeElement;
+    const editing=!!(a&&a.matches&&a.matches('input,textarea,select,[contenteditable="true"]'));
+    const selectors='#auth,#ob,#spot,#log.open,.ov,#first-log-demo,#record-add-overlay,#sg-modal,#edq,#setup';
+    const overlayOpen=[...document.querySelectorAll(selectors)].some(el=>{
+      if(!el||el.hidden||el.getAttribute('aria-hidden')==='true')return false;
+      const cs=window.getComputedStyle(el);
+      return cs.display!=='none'&&cs.visibility!=='hidden'&&Number(cs.opacity||1)>0&&el.getClientRects().length>0;
+    });
+    return editing||overlayOpen;
+  }
   function check(){
     clearTimeout(queued);
     queued=setTimeout(function(){
-      const nowWide=window.innerWidth>=900;
-      if(nowWide===lastWide)return;
-      lastWide=nowWide;
-      try{
-        const editing=document.activeElement&&document.activeElement.matches('input,textarea,select,[contenteditable="true"]');
-        const overlay=document.querySelector('#auth,#ob,#spot,#log.open,.ov,#first-log-demo,#record-add-overlay,#sg-modal,#edq,#setup');
-        if(typeof view!=='undefined'&&typeof render==='function'&&!editing&&!overlay)render();
-      }catch(e){}
-    },220);
+      const next=layoutMode();
+      if(next===lastMode||blocked())return;
+      lastMode=next;
+      if(typeof view!=='undefined'&&typeof render==='function'){
+        const y=window.scrollY||0;
+        try{render();requestAnimationFrame(()=>window.scrollTo(0,y));}catch(e){}
+      }
+    },380);
   }
   window.addEventListener('resize',check,{passive:true});
-  window.addEventListener('orientationchange',function(){setTimeout(check,280)},{passive:true});
+  window.addEventListener('orientationchange',function(){setTimeout(check,120);setTimeout(check,420);setTimeout(check,750);},{passive:true});
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',check,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+  document.addEventListener('focusout',check,true);
+  try{new MutationObserver(()=>{if(layoutMode()!==lastMode)check()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 })();
 </script>
 
@@ -4842,5 +4861,111 @@ input[type="checkbox"]:checked::after{border-left-color:var(--deep)!important;bo
  #auth.ob-onboarding .ob3-top{padding-top:12px!important}
  #auth.ob-onboarding .ob3-body{padding-top:2vh!important}
  #auth.ob-onboarding .ob3-hero{padding-top:1vh!important}
+}
+</style>
+
+
+<style id="hortlog-ipad-portrait-fullwidth-v3">
+/* iPad portrait is a full tablet workspace, not a phone-width page centred on green. */
+@media screen and (orientation:portrait) and (min-width:700px) and (max-width:899px){
+  html{width:100%!important;min-width:0!important;background:var(--card)!important;}
+  body{width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;min-height:100vh!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important;overflow-x:hidden!important;background:var(--card)!important;}
+  body>header{width:100%!important;max-width:none!important;flex:0 0 auto!important;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(24px,3.2vw,36px) 12px!important;}
+  body>header::before,body>header::after{display:none!important;}
+  main#main{display:block!important;flex:1 0 auto!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:clamp(22px,3vw,34px) clamp(24px,3.2vw,38px) calc(126px + env(safe-area-inset-bottom,0px))!important;background:var(--card)!important;box-sizing:border-box!important;}
+  main#main>*{max-width:none!important;min-width:0!important;box-sizing:border-box!important;}
+
+  /* Use the same Home content as landscape/desktop, just reflowed for portrait. */
+  main#main>.desktop-home{display:flex!important;flex-direction:column!important;gap:16px!important;width:100%!important;max-width:1480px!important;margin:0 auto!important;min-height:calc(100dvh - 190px)!important;}
+  main#main>.mobile-home{display:none!important;}
+  .desktop-home .hero{display:block!important;width:100%!important;padding:2px 2px 10px!important;}
+  .desktop-home .hero-copy>b{font-size:clamp(36px,4.8vw,46px)!important;line-height:1.02!important;}
+  .desktop-home .hero-copy>span{font-size:16px!important;margin-top:6px!important;}
+  .desktop-home .hero .dkonly{display:block!important;}
+  .desktop-home .hero .mbonly{display:none!important;}
+  .desktop-home .desk-quick-actions{display:flex!important;align-items:center!important;gap:16px!important;width:100%!important;margin:0!important;padding:14px 16px!important;}
+  .desktop-home .desk-quick-heading{flex:0 0 155px!important;min-width:0!important;}
+  .desktop-home .desk-quick-heading b{font-size:21px!important;}
+  .desktop-home .desk-quick-heading span{font-size:12px!important;}
+  .desktop-home .desk-quick-buttons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;flex:1 1 0!important;min-width:0!important;}
+  .desktop-home .desk-quick-buttons>button{min-width:0!important;min-height:68px!important;padding:9px 10px!important;gap:8px!important;}
+  .desktop-home .stats{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important;width:100%!important;margin:0!important;}
+  .desktop-home .stat{min-width:0!important;min-height:82px!important;padding:12px 10px 10px!important;font-size:13px!important;overflow-wrap:anywhere!important;}
+  .desktop-home .stat b{font-size:clamp(27px,3.6vw,36px)!important;}
+  .desktop-home .home-slideshow{display:block!important;width:100%!important;min-width:0!important;margin:0!important;}
+  .desktop-home .home-slideshow .cta-wrap{width:100%!important;min-height:220px!important;}
+  .desktop-home .home-slideshow .cta-s{min-height:220px!important;}
+
+  /* Today's work and the month view use two broad columns on the calendar. */
+  main#main>.calpg{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr)!important;gap:18px!important;width:100%!important;max-width:none!important;min-height:0!important;align-items:stretch!important;}
+  main#main>.calpg .cl{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0!important;grid-column:1!important;}
+  main#main>.calpg .cm{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0!important;grid-column:2!important;}
+  main#main>.calpg .cr{display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important;grid-column:1/-1!important;}
+  main#main>.calpg .card{width:100%!important;max-width:none!important;box-sizing:border-box!important;padding:15px 18px 17px 22px!important;}
+  main#main>.calpg .cm .mg{grid-auto-rows:minmax(42px,auto)!important;}
+  main#main>.calpg .cm .mc{min-height:42px!important;font-size:19px!important;}
+  main#main>.cal-switch{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important;max-width:none!important;margin:0 0 16px!important;}
+
+  /* Block overview cards use tablet-sized tiles and the full content width. */
+  main#main>.block-tiles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;width:100%!important;max-width:none!important;margin:0!important;}
+  main#main>.block-tiles .tile{width:100%!important;min-width:0!important;min-height:210px!important;padding:20px!important;font-size:17px!important;}
+  main#main>.block-tiles .tile b{font-size:clamp(29px,3.4vw,36px)!important;}
+  main#main>.block-tiles.blocks-one{grid-template-columns:minmax(0,1fr)!important;}
+  main#main>.block-tiles.blocks-one .tile{min-height:190px!important;}
+  main#main>.tiles.mas{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;width:100%!important;min-height:0!important;}
+  main#main>.tiles.mas .tcol{display:contents!important;}
+  main#main>.tiles.mas .tw2{display:flex!important;min-width:0!important;}
+  main#main>.tiles.mas .tile{width:100%!important;min-height:205px!important;padding:20px!important;}
+
+  /* Block detail content sits on broad, full-width rows. */
+  main#main>.bp{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;width:100%!important;max-width:none!important;}
+  main#main>.bp>.block-stat-row,main#main>.bp>.block-spray-section,main#main>.bp>.block-work-grid,
+  main#main>.bp>.block-imagery,main#main>.bp>.block-settings-panel{grid-column:1/-1!important;width:100%!important;max-width:none!important;min-width:0!important;}
+  main#main>.bp>.block-work-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;}
+  main#main>.bp .block-settings-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+
+  /* Records: category navigation stays readable, with the records workspace using the rest. */
+  main#main>.rec{display:grid!important;grid-template-columns:minmax(180px,210px) minmax(0,1fr)!important;gap:20px!important;width:100%!important;max-width:none!important;min-height:0!important;align-items:start!important;}
+  main#main>.rec>.recl{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0!important;}
+  main#main>.rec>.recr{display:flex!important;flex-direction:column!important;gap:13px!important;min-width:0!important;}
+  main#main>.rec .recl .chips{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:7px!important;overflow:visible!important;padding:0!important;}
+  main#main>.rec .recl .chip{width:100%!important;min-height:42px!important;justify-content:flex-start!important;}
+  main#main>.rec .recr .chips{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important;overflow:visible!important;}
+  main#main>.rec .recr .card,main#main>.rec .recr .tw{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;}
+  main#main>.rec .rfilt{display:none;}
+  main#main>.rec .rfilt.open{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+  main#main>.rec .rfilt>*{min-width:0!important;}
+  main#main>.rec .rfhead{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;flex-wrap:wrap!important;}
+  main#main>.rec .rfhead>#addr{display:inline-flex!important;align-self:center!important;margin:0 0 0 auto!important;order:initial!important;}
+
+  /* Other pages stay full width rather than inheriting phone-sized cards. */
+  main#main>.card,main#main>.setpg,main#main>.teampg,main#main>.lists,
+  main#main>.hint,main#main>.next,main#main>.tiles,main#main>.bp{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;}
+  main#main>.setpg{columns:1!important;}
+
+  /* Keep the central quick-log dock, but let it use the tablet width. */
+  #mobileNav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:calc(100% - 48px)!important;max-width:880px!important;height:82px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;padding:7px 9px!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px minmax(0,1fr) minmax(0,1fr)!important;gap:7px!important;}
+  #mobileNav::before{left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;height:auto!important;border-radius:27px!important;}
+  .mnav-item{height:66px!important;min-height:60px!important;font-size:12px!important;gap:4px!important;}
+  .mnav-item svg{width:25px!important;height:25px!important;}
+  #mobilePlus{width:62px!important;height:62px!important;}
+  #mobilePlus svg{width:29px!important;height:29px!important;}
+  #log{left:24px!important;right:24px!important;bottom:calc(104px + env(safe-area-inset-bottom,0px))!important;width:auto!important;max-width:none!important;margin:0!important;}
+  #toast{left:24px!important;right:24px!important;max-width:none!important;width:auto!important;margin:0!important;}
+}
+</style>
+
+
+<style id="hortlog-ipad-portrait-home-action-surface-v3b">
+@media screen and (orientation:portrait) and (min-width:700px) and (max-width:899px){
+  .desktop-home .desk-quick-actions{background:var(--card)!important;border:1px solid var(--map)!important;border-left:5px solid var(--hot)!important;box-shadow:0 3px 12px rgba(15,61,62,.05)!important;}
+  .desktop-home .desk-quick-heading{display:flex!important;flex-direction:column!important;gap:4px!important;}
+  .desktop-home .desk-quick-heading b{font:800 21px/1.05 'Barlow Condensed',Impact,sans-serif!important;color:var(--ink)!important;}
+  .desktop-home .desk-quick-heading span{font:500 12px/1.3 Barlow,system-ui,sans-serif!important;color:var(--soft)!important;}
+  .desktop-home .desk-quick-buttons>button{display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;min-height:68px!important;padding:9px 10px!important;border:1px solid var(--map)!important;background:var(--bg)!important;color:var(--ink)!important;text-align:left!important;font:600 13px/1.2 Barlow,system-ui,sans-serif!important;}
+  .desktop-home .desk-quick-buttons>button>i{display:grid!important;place-items:center!important;flex:none!important;width:34px!important;height:34px!important;background:var(--hot)!important;color:#fff!important;font:800 22px/1 'Barlow Condensed',sans-serif!important;font-style:normal!important;}
+  .desktop-home .desk-quick-buttons>button>span{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;}
+  .desktop-home .desk-quick-buttons>button b{font:700 13px/1.12 Barlow,system-ui,sans-serif!important;white-space:normal!important;}
+  .desktop-home .desk-quick-buttons>button small{font:500 10px/1.25 Barlow,system-ui,sans-serif!important;color:var(--soft)!important;white-space:normal!important;}
 }
 </style>
