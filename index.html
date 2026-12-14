@@ -2105,7 +2105,7 @@ const sb=window.supabase.createClient(SB_URL,SB_KEY);
 const VAPID_PUBLIC='BCfJDZtvSsJ70BqWbqitJ3C53ctfzCnZgPQHzvDroznZcFsiRa8GzSWxWrq4IMN32cPhaLeThuO83wyI2c4jgNw';
 const KEY='hortlog.v1',BK='hortlog.blocks',SK='hortlog.seen';
 const CATS={psa:['PSA','--psa'],dead:['Dead vine','--dead'],buy:['To buy','--buy'],todo:['To do','--todo'],crew:['Crew jobs','--crew'],meet:['Meetings','--bio'],spray:['Spray','--spray'],rec:['Record','--note'],note:['Note','--note']};
-const VER='v116',NEWS=['Orchard switching is clearer across the app.','Settings now group tutorial, contact, privacy and data controls more simply.'];
+const VER='v117',NEWS=['You can now create another orchard from Settings.','Privacy and disclaimer pages have been refined.'];
 const NUM={one:1,two:2,three:3,four:4};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -3574,7 +3574,37 @@ const t=`<button class="tile${im?' ti':''}"${st} data-blk="${n}"><b>${esc(bn(n))
 return edit?`<div class="tw2">${t}</div>`:t}).join('')+'</div>'};
 const recs=()=>items.filter(i=>i.c==='spray'&&i.d).sort((a,b)=>new Date(b.sprayAt||b.due||b.doneAt||b.id).getTime()-new Date(a.sprayAt||a.due||a.doneAt||a.id).getTime());
 const acct=()=>`<p class="hint"><span id="sy">${syncMsg}</span></p>`;
-const orchardDetailsCard=()=>{const me=MEMBERS.find(m=>m.user_id===U?.id)||{},o=ORCH.find(x=>x.orchard_id===OID)||{};return ROLES?card('var(--soft)',`<h2>Your details & orchard access</h2><div class="settings-current-orchard"><span><small>CURRENT ORCHARD</small><b>${esc(o.name||'This orchard')}</b><em>Your role: ${esc(RLAB[R()]||'Member')}</em></span>${ORCH.length>1?'<button class="settings-switch-orchard" type="button" data-orchard-switch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3M17 4l3 3-3 3M7 14l-3 3 3 3"/></svg>Switch orchard</button>':''}</div><div class="settings-field"><label>Your name<input id="tmy" type="text" value="${esc(me.full_name||'')}" placeholder="Your name" autocomplete="name"></label><small id="tmy-save-status" class="settings-helptext" role="status" aria-live="polite">Changes save automatically.</small></div><div class="settings-access-row"><div><b>${esc(o.name||'This orchard')}</b><small>Your role: ${esc(RLAB[R()]||'Member')}</small></div><div class="acts"><button class="btn alt" id="tleave">Leave orchard</button>${R()==='owner'?'<button class="btn alt danger-outline" id="tdel">Delete orchard…</button>':''}</div></div>`):''};
+const orchardDetailsCard=()=>{const me=MEMBERS.find(m=>m.user_id===U?.id)||{},o=ORCH.find(x=>x.orchard_id===OID)||{};return ROLES?card('var(--soft)',`<h2>Your details & orchard access</h2><div class="settings-current-orchard"><span><small>CURRENT ORCHARD</small><b>${esc(o.name||'This orchard')}</b><em>Your role: ${esc(RLAB[R()]||'Member')}</em></span>${ORCH.length>1?'<button class="settings-switch-orchard" type="button" data-orchard-switch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3M17 4l3 3-3 3M7 14l-3 3 3 3"/></svg>Switch orchard</button>':''}</div>${isMgr()?'<div class="settings-add-orchard-row"><div><b>Another orchard?</b><small>Create a separate orchard with its own blocks, records and team.</small></div><button class="btn alt" id="add-orchard" type="button">+ Add another orchard</button></div>':''}<div class="settings-field"><label>Your name<input id="tmy" type="text" value="${esc(me.full_name||'')}" placeholder="Your name" autocomplete="name"></label><small id="tmy-save-status" class="settings-helptext" role="status" aria-live="polite">Changes save automatically.</small></div><div class="settings-access-row"><div><b>${esc(o.name||'This orchard')}</b><small>Your role: ${esc(RLAB[R()]||'Member')}</small></div><div class="acts"><button class="btn alt" id="tleave">Leave orchard</button>${R()==='owner'?'<button class="btn alt danger-outline" id="tdel">Delete orchard…</button>':''}</div></div>`):''};
+function openAddOrchard(){
+ if(!U||!ROLES||!isMgr()){toast('Only orchard owners and managers can create another orchard.');return}
+ const e=modal('addorchard',`<div class="box cut settings-modal" role="dialog" aria-modal="true" aria-labelledby="addorchard-title"><div class="settings-modal-head"><div><span class="settings-eyebrow">YOUR ORCHARDS</span><h2 id="addorchard-title">Add another orchard</h2></div><button class="settings-close" id="addorchard-close" type="button" aria-label="Close">×</button></div><p>Create a separate orchard. It will have its own blocks, records, settings and team.</p><label>Orchard name<input id="addorchard-name" type="text" maxlength="100" autocomplete="organization" placeholder="e.g. Minick Orchard"></label><p class="settings-modal-status" id="addorchard-status" role="status" aria-live="polite"></p><div class="acts"><button class="btn alt" id="addorchard-cancel" type="button">Cancel</button><button class="btn" id="addorchard-create" type="button">Create orchard</button></div></div>`);
+ const close=()=>e.remove(),name=e.querySelector('#addorchard-name'),status=e.querySelector('#addorchard-status'),create=e.querySelector('#addorchard-create');
+ e.querySelector('#addorchard-close').onclick=close;e.querySelector('#addorchard-cancel').onclick=close;
+ e.addEventListener('click',ev=>{if(ev.target===e)close()});
+ const onKey=ev=>{if(ev.key==='Escape'&&document.getElementById('addorchard')===e){document.removeEventListener('keydown',onKey);close()}};document.addEventListener('keydown',onKey);
+ create.onclick=async()=>{
+  const nm=(name.value||'').trim();if(!nm){status.textContent='Enter an orchard name first.';name.focus();return}
+  create.disabled=true;status.textContent='Creating orchard…';
+  const beforeIds=new Set((ORCH||[]).map(x=>String(x.orchard_id)));
+  try{
+   const cr=await sb.rpc('create_orchard',{p_name:nm,p_full_name:myFullName()||''});
+   if(cr.error)throw cr.error;
+   const mr=await sb.rpc('my_orchards');if(mr.error)throw mr.error;
+   const updated=mr.data||[];
+   const added=updated.filter(x=>!beforeIds.has(String(x.orchard_id)));
+   const payload=Array.isArray(cr.data)?cr.data[0]:cr.data;
+   const returnedId=typeof payload==='string'?payload:(payload&&(payload.orchard_id||payload.id||payload.o))||null;
+   let created=returnedId?updated.find(x=>String(x.orchard_id)===String(returnedId)):null;
+   if(!created&&added.length===1)created=added[0];
+   if(!created){const named=added.filter(x=>String(x.name||'').trim().toLowerCase()===nm.toLowerCase());if(named.length===1)created=named[0]}
+   if(!created){ORCH=updated;status.textContent='The request completed, but Hortlog could not identify the new orchard in your membership list. Refresh Settings and check your orchard list before trying again.';create.disabled=false;return}
+   ORCH=updated;OID=created.orchard_id;ROLE=created.role||'owner';
+   try{localStorage.setItem('hortlog.oid',OID);localStorage.setItem('hortlog.rolesc.'+U.id,JSON.stringify({on:true,orch:ORCH,oid:OID}))}catch(x){}
+   markOrchardActivity(U.id);document.removeEventListener('keydown',onKey);close();await enter(U);toast('Created '+(created.name||nm)+'. You are now working in this orchard.');
+  }catch(err){status.textContent=(err&&err.message)||'Could not create the orchard. Check your connection and try again.';create.disabled=false}
+ };
+ setTimeout(()=>name.focus(),40);
+}
 const bizCard=()=>{const b=B[0]||{},people=growSafePeople(),sources=orchardWaterSources();return card('var(--hot)',`<div class="settings-card-intro"><h2>Orchard details</h2></div><section class="settings-form-section"><h3>Business name</h3><label>Orchard or business name<input id="biz" type="text" placeholder="e.g. Green Acres Kiwifruit" value="${esc(b.biz||'')}" autocomplete="organization"></label></section><details class="settings-disclosure" open><summary><span><b>Audit & export details</b><small>KPIN, workplace address and harvest year</small></span><i>+</i></summary><div class="settings-disclosure-content"><div class="settings-fields"><label class="settings-kpin-field">Zespri KPIN<input id="bizkpin" type="text" inputmode="text" autocomplete="off" maxlength="4" placeholder="e.g. A123" value="${esc(b.kpin||'')}"></label><label class="settings-address-field">Orchard / workplace address<input id="bizaddress" type="text" autocomplete="street-address" maxlength="240" placeholder="Address used for spray records" value="${esc(b.workplaceAddress||'')}"></label><label>Year of harvest<input id="bizharvest" type="number" min="2020" max="2100" step="1" value="${esc(getBusinessHarvestYear(b))}"></label></div></div></details><details class="settings-disclosure"><summary><span><b>Water sources</b><small>${sources.length?sources.length+' bore name'+(sources.length===1?'':'s')+' saved':'Name the bores used by your orchard'}</small></span><i>+</i></summary><div class="settings-disclosure-content"><label>Bore names<input id="bizwaters" type="text" value="${esc((sources.length?sources:['Bore 1']).join(', '))}" placeholder="e.g. Bore 1, Bore 2"><small class="settings-helptext">Separate multiple bores with commas. Choose the bore used for each spray record.</small></label></div></details><details class="settings-disclosure"><summary><span><b>GrowSafe applicators</b><small>${people.length?people.length+' person'+(people.length===1?'':'s')+' saved':'Add the people and their GrowSafe numbers'}</small></span><i>+</i></summary><div class="settings-disclosure-content"><div id="biz-gs-people">${growSafeRowsMarkup(people.length?people:[{name:currentApplicatorName(),number:''}])}</div><button class="btn alt" id="biz-gs-add" type="button">+ Add another person</button></div></details><div class="settings-save-row"><span id="biz-save-status" class="settings-helptext" role="status" aria-live="polite">Changes save automatically.</span></div>`) };
 const prodCard=()=>{const P=(B[0]&&B[0].products)||[];return card('var(--spray)',`<h2 id="hprod">Products &amp; rates</h2><p style="margin:2px 0 6px;font-size:15px;color:var(--soft)">Add the sprays and fertilisers you use. When you log one by name, its rate and water rate are filled in for you.</p>`+P.map((p,k)=>`<div class="fi"><span style="flex:1"><b>${esc(p.n)}</b>${p.r?' · '+esc(p.r):''}${p.w?' · water '+esc(p.w):''}</span><button class="x" data-pe="${k}" aria-label="Edit product">✎</button><button class="x" data-pr="${k}" aria-label="Remove product">✕</button></div>`).join('')+`<div class="acts"><input id="pnm" type="text" placeholder="Product name" style="max-width:190px"><input id="prt" type="text" placeholder="Rate, e.g. 2 kg/ha" style="max-width:190px"><input id="pwt" type="text" placeholder="Water rate, e.g. 1000 L/ha" style="max-width:210px"><button class="btn" id="padd">Add product</button></div>`)};
 const installCard=()=>card('var(--bio)','<h2>Hortlog app</h2>'+(standalone?'<p style="margin:4px 0 10px">You are using the app. ✓</p>':'<p style="margin:4px 0 10px">Install for one-tap voice notes, spray alerts and records that work with no signal.</p><div class="acts"><button class="btn" id="insnow">'+(dp?'Install app':isIOS?'Add to Home Screen':'Show me how')+'</button></div>'));
@@ -4086,6 +4116,7 @@ ${tip('blockpage')}
 function blockPage(n){return blockPage0(n)}
 function bind(){const A=(s,f)=>document.querySelectorAll(s).forEach(f);
 A('[data-orchard-switch]',b=>b.onclick=()=>switchOrchard());
+const addOrchardButton=$('#add-orchard');if(addOrchardButton)addOrchardButton.onclick=()=>openAddOrchard();
 const rGrowth=$('#rgrowthStage');if(rGrowth)rGrowth.addEventListener('input',()=>{rGrowth.dataset.autoSuggested='0'});
 const refreshGrowthSuggestion=()=>{const field=$('#rgrowthStage');if(!field||(field.value.trim()&&field.dataset.autoSuggested!=='1'))return;const block=$('#rb')?.value,date=$('#rd')?.value,suggestion=suggestedZespriGrowthStage({rd:date,rb:block},block);const note=$('#rgrowthNote');if(suggestion){field.value=suggestion;field.dataset.autoSuggested='1';if(note)note.textContent='Suggested from a recent Vine Development entry for this block. Check it matches the spray date. Choose the observed Zespri stage.'}else if(field.dataset.autoSuggested==='1'){field.value='';field.dataset.autoSuggested='0';if(note)note.textContent='Choose the observed Zespri stage. The suggestions use Zespri phenology names.'}};
 const rBlock=$('#rb'),rDate=$('#rd');if(rBlock)rBlock.addEventListener('change',refreshGrowthSuggestion);if(rDate)rDate.addEventListener('change',refreshGrowthSuggestion);
@@ -4835,6 +4866,19 @@ main>.bp.block-detail-layout{grid-column:1/-1!important;display:grid!important;g
 .settings-delete-account{border:2px solid var(--psa)!important;background:var(--card)!important}
 .settings-usage-toggle{border-radius:0!important;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))!important}
 .settings-close{border-radius:0!important}
+</style>
+
+<style id="hortlog-v117-add-orchard">
+.settings-add-orchard-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;margin:0 0 14px;border-top:1px solid var(--map);border-bottom:1px solid var(--map)}
+.settings-add-orchard-row>div{display:grid;gap:3px;min-width:0}
+.settings-add-orchard-row b{font:700 15px Barlow,system-ui,sans-serif;color:var(--ink)}
+.settings-add-orchard-row small{font:500 12px/1.35 Barlow,system-ui,sans-serif;color:var(--soft)}
+.settings-add-orchard-row .btn{flex:none;white-space:nowrap;border-radius:0;box-shadow:none}
+#addorchard .settings-modal{border-radius:0}
+#addorchard .settings-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+#addorchard .settings-close{border-radius:0}
+#addorchard .settings-modal-status{min-height:1.4em;color:var(--soft);font-size:13px}
+@media(max-width:560px){.settings-add-orchard-row{align-items:flex-start;flex-direction:column}.settings-add-orchard-row .btn{width:100%}}
 </style>
 </body>
 </html>
