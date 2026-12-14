@@ -2105,7 +2105,7 @@ const sb=window.supabase.createClient(SB_URL,SB_KEY);
 const VAPID_PUBLIC='BCfJDZtvSsJ70BqWbqitJ3C53ctfzCnZgPQHzvDroznZcFsiRa8GzSWxWrq4IMN32cPhaLeThuO83wyI2c4jgNw';
 const KEY='hortlog.v1',BK='hortlog.blocks',SK='hortlog.seen';
 const CATS={psa:['PSA','--psa'],dead:['Dead vine','--dead'],buy:['To buy','--buy'],todo:['To do','--todo'],crew:['Crew jobs','--crew'],meet:['Meetings','--bio'],spray:['Spray','--spray'],rec:['Record','--note'],note:['Note','--note']};
-const VER='v117',NEWS=['You can now create another orchard from Settings.','Privacy and disclaimer pages have been refined.'];
+const VER='v118',NEWS=['The four Home dashboard totals now fill the full row evenly.','Switching orchards now has a full-screen transition and confirmation.','The Home switch control is clearer and better aligned.','Privacy and disclaimer pages have been tidied.'];
 const NUM={one:1,two:2,three:3,four:4};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2124,7 +2124,32 @@ function orchardActivityKey(uid){return 'hortlog.orchard-active.'+uid}
 function markOrchardActivity(uid){try{localStorage.setItem(orchardActivityKey(uid),String(Date.now()))}catch(e){}}
 function watchOrchardActivity(uid){window.__hortlogOrchardActivityUid=uid;if(window.__hortlogOrchardActivityWatch)return;window.__hortlogOrchardActivityWatch=true;const mark=()=>{const activeUid=window.__hortlogOrchardActivityUid;if(activeUid)markOrchardActivity(activeUid)};['pointerdown','keydown','touchstart','input'].forEach(ev=>document.addEventListener(ev,mark,{capture:true,passive:true}));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')mark()});window.addEventListener('pagehide',mark)}
 function chooseOrchardForToday(u,orchards,allowCancel=false,currentId=null){const meta=(u&&u.user_metadata)||{},raw=(meta.full_name||meta.name||'').trim(),name=raw?raw.split(/\s+/)[0]:(u&&u.email?u.email.split('@')[0]:'there'),first=name.charAt(0).toUpperCase()+name.slice(1),switchMode=!!(allowCancel&&currentId);return new Promise(resolve=>{const rows=orchards.map((o,i)=>{const nm=esc(o.name||'Orchard '+(i+1));if(switchMode&&o.orchard_id===currentId)return `<div class="orchard-pick-option is-current" aria-current="true"><span class="orchard-pick-name">${nm}</span><span class="orchard-pick-current-label">CURRENTLY IN</span></div>`;return `<button type="button" class="btn orchard-pick-option" data-orchard-pick="${esc(o.orchard_id)}"><span class="orchard-pick-name">${nm}</span><span class="orchard-pick-arrow" aria-hidden="true">→</span></button>`}).join('');const e=modal('orchpick',`<div class="box settings-modal orchard-pick-modal" role="dialog" aria-modal="true" aria-labelledby="orchpick-title"><div class="settings-modal-head"><div><span class="settings-eyebrow">${switchMode?'YOUR ORCHARDS':'ORCHARD SETUP'}</span><h2 id="orchpick-title">${switchMode?'Switch orchard':`Hi ${esc(first)}, which orchard are you working in today?`}</h2></div>${allowCancel?'<button class="settings-close" id="orchpick-close" type="button" aria-label="Close">×</button>':''}</div><p>${switchMode?'Choose another orchard to work in.':'Choose where today’s jobs and records should be saved.'}</p><div class="orchard-pick-list">${rows}</div>${allowCancel?'<div class="orchard-pick-cancel-row"><button type="button" class="btn alt" id="orchpick-stay">Close</button></div>':''}</div>`);let closed=false;const finish=value=>{if(closed)return;closed=true;document.removeEventListener('keydown',onKey);e.remove();resolve(value)};const onKey=ev=>{if(ev.key==='Escape'&&allowCancel){ev.preventDefault();finish(null)}};if(allowCancel){document.addEventListener('keydown',onKey);e.addEventListener('click',ev=>{if(ev.target===e)finish(null)});const close=e.querySelector('#orchpick-close');if(close)close.onclick=()=>finish(null)}e.querySelectorAll('[data-orchard-pick]').forEach(b=>b.addEventListener('click',()=>{const chosen=orchards.find(o=>o.orchard_id===b.dataset.orchardPick);if(chosen){try{localStorage.setItem('hortlog.oid',chosen.orchard_id)}catch(x){}markOrchardActivity(u.id);finish(chosen)}}));const stay=e.querySelector('#orchpick-stay');if(stay)stay.onclick=()=>finish(null)})}
-async function switchOrchard(){if(!U||ORCH.length<2)return;const previous=OID;if(ORCH.length===2){const chosen=ORCH.find(o=>o.orchard_id!==previous);if(!chosen)return;try{localStorage.setItem('hortlog.oid',chosen.orchard_id)}catch(e){}markOrchardActivity(U.id);await enter(U);toast('You are now working in '+(chosen.name||'the other orchard')+'.');return}const chosen=await chooseOrchardForToday(U,ORCH,true,previous);if(!chosen)return;if(chosen.orchard_id!==previous){await enter(U);toast('You are now working in '+(chosen.name||'your selected orchard')+'.')}else{markOrchardActivity(U.id);render()}}
+async function runOrchardSwitch(chosen){
+ if(!chosen||!U)return;
+ const target=String(chosen.name||'your orchard');
+ const overlay=document.createElement('div');overlay.id='orchard-switch-transition';overlay.setAttribute('role','status');overlay.setAttribute('aria-live','polite');
+ overlay.innerHTML=`<div class="orchard-transition-content"><div class="orchard-transition-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 10h20l-5-5M27 22H7l5 5M25 5l5 5-5 5M7 17l-5 5 5 5"/></svg></div><p class="orchard-transition-kicker">ORCHARD SWITCH</p><h2 class="orchard-transition-title">Switching to</h2><p class="orchard-transition-name">${esc(target)}</p><p class="orchard-transition-note">Loading your orchard…</p></div>`;
+ document.body.appendChild(overlay);requestAnimationFrame(()=>overlay.classList.add('is-visible'));
+ await new Promise(resolve=>setTimeout(resolve,720));
+ try{localStorage.setItem('hortlog.oid',chosen.orchard_id)}catch(e){}
+ markOrchardActivity(U.id);
+ await enter(U);
+ const title=overlay.querySelector('.orchard-transition-title'),note=overlay.querySelector('.orchard-transition-note'),mark=overlay.querySelector('.orchard-transition-mark');
+ if(title)title.textContent='You’re now in';
+ if(note)note.textContent='Your records are ready.';
+ if(mark)mark.classList.add('is-confirmed');
+ overlay.classList.add('is-arrived');
+ await new Promise(resolve=>setTimeout(resolve,1050));overlay.classList.add('is-leaving');
+ setTimeout(()=>overlay.remove(),420);
+}
+async function switchOrchard(){
+ if(!U||ORCH.length<2)return;
+ const previous=OID;
+ if(ORCH.length===2){const chosen=ORCH.find(o=>o.orchard_id!==previous);if(chosen)await runOrchardSwitch(chosen);return}
+ const chosen=await chooseOrchardForToday(U,ORCH,true,previous);
+ if(!chosen)return;
+ if(chosen.orchard_id!==previous)await runOrchardSwitch(chosen);else{markOrchardActivity(U.id);render()}
+}
 let alertSeen=(()=>{try{return JSON.parse(localStorage.getItem('hortlog.alertseen')||'{}')}catch(e){return {}}})();
 const alertDismissKey=a=>'orch:'+String(OID||'none')+':day:'+iso(new Date())+':'+String(a&&a.kind||'spray')+':'+(a&&a.block?String(a.block):'all');
 const alertDismissed=a=>!!(a&&(alertSeen[String(a.id)]||alertSeen[alertDismissKey(a)]));
@@ -2708,7 +2733,7 @@ syncThemeColor();
 try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeNow()==='auto')syncThemeColor()})}catch(e){}
 function setTheme(t){try{if(t==='auto'){localStorage.removeItem('hortlog.theme');document.documentElement.removeAttribute('data-theme')}else{localStorage.setItem('hortlog.theme',t);document.documentElement.setAttribute('data-theme',t)}}catch(e){}syncThemeColor()}
 const themeCard=()=>{const t=themeNow();return card('var(--note)',`<h2>Appearance</h2><div class="acts">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(x=>`<button class="btn ${t===x[0]?'':'alt'}" data-th="${x[0]}">${x[1]}</button>`).join('')}</div><p class="hint" style="margin:6px 0 0">Auto follows this device.</p>`)};
-const APP_VER='v116',WHATS_NEW=['Switch orchards directly from the home screen.','Settings and orchard labels are clearer.'],TOUR=[{v:'settings',page:true,sel:['.smi[data-sm="team"]','#main'],t:'Team has been redesigned',p:'Open Team to see one clean list of people with Invite at the top. Completed sign-ons now appear directly in Compliance records.'},{v:'records',page:true,sel:['#tm-sign','#main'],t:'Signing lives here',p:'Completed sign-ons appear as Compliance records. Preview or download the signed PDF, or select it with other records for one combined export.'}];
+const APP_VER='v118',WHATS_NEW=['The four Home totals — Open jobs, Due today, Overdue and Records this month — now spread evenly across the page.','Switching orchards from Home now uses a full-screen transition, shows which orchard is loading, then confirms the orchard you are now working in.','The Switch button has clearer text and a properly aligned icon.','The orchard name on Team and Blocks is easier to read.','The Privacy policy no longer has the extra Features, Privacy and Open the app links.','The Disclaimer now has the corrected dark background and matching teal top banner.'],TOUR=[];
 function showNew(){if($('#wnq'))return;seen.ver=APP_VER;wr(SK,seen);const e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'wnq',className:'ov'}));
 e.innerHTML=`<div class="box cut"><h2>What’s new in ${APP_VER}</h2><ul style="margin:6px 0 10px;padding-left:20px;font-weight:600">${WHATS_NEW.map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ul><div class="acts">${TOUR.length?'<button class="btn" id="wnt">Show me how</button>':''}<button class="btn${TOUR.length?' alt':''}" id="wnok">Got it</button></div></div>`;
 $('#wnok').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove()};if($('#wnt'))$('#wnt').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove();openTour()}}
@@ -4879,6 +4904,41 @@ main>.bp.block-detail-layout{grid-column:1/-1!important;display:grid!important;g
 #addorchard .settings-close{border-radius:0}
 #addorchard .settings-modal-status{min-height:1.4em;color:var(--soft);font-size:13px}
 @media(max-width:560px){.settings-add-orchard-row{align-items:flex-start;flex-direction:column}.settings-add-orchard-row .btn{width:100%}}
+</style>
+
+<style id="hortlog-v118-home-switch-and-layout">
+/* v118: evenly distribute all four Home dashboard metrics. */
+.desktop-home .stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;width:100%!important;box-sizing:border-box!important}
+.desktop-home .stats .stat{min-width:0!important;width:auto!important;font-size:15px!important;line-height:1.25!important;padding:14px 12px 12px!important}
+.desktop-home .stats .stat b{display:block;font-size:clamp(30px,3.8vw,39px)!important;line-height:1.05!important;margin-bottom:4px!important}
+@media(max-width:620px){.desktop-home .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* The switch icon and label share one centred alignment and use high-contrast white. */
+.orchard-switch-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;line-height:1!important;color:#fff!important;font-size:18px!important;padding:10px 15px!important;margin-top:0!important;vertical-align:middle!important}
+.orchard-switch-button span{display:inline-block!important;color:#fff!important;line-height:1!important;transform:none!important;position:static!important}
+.orchard-switch-button svg{display:block!important;width:19px!important;height:19px!important;flex:0 0 19px!important;margin:0!important;align-self:center!important;stroke:#fff!important;transform:none!important}
+.mh-welcome-head .orchard-switch-button{margin-top:0!important;align-self:center!important}
+.hero-person .orchard-switch-button{margin-top:0!important;align-self:center!important}
+/* Slightly stronger orchard labels and text hierarchy on Team and Blocks. */
+.thead .orchard-context-inline{font-size:.64em!important;line-height:1.15!important;font-weight:700!important}
+.orchard-page-heading .orchard-context-inline{font-size:.68em!important;line-height:1.15!important;font-weight:700!important}
+.thead p{font-size:16px!important}
+/* Full-screen orchard changeover. */
+#orchard-switch-transition{position:fixed;inset:0;z-index:12050;display:grid;place-items:center;padding:28px;background:#0B1F20;color:#FBFDFC;opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease;overflow:hidden}
+#orchard-switch-transition.is-visible{opacity:1;visibility:visible}
+#orchard-switch-transition .orchard-transition-content{width:min(560px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(12px) scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#orchard-switch-transition.is-visible .orchard-transition-content{transform:translateY(0) scale(1)}
+#orchard-switch-transition .orchard-transition-mark{width:82px;height:82px;display:grid;place-items:center;background:#FF6B2C;color:#fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));animation:hortlog-orchard-turn 1.15s cubic-bezier(.35,.05,.2,1) infinite;transform-style:preserve-3d;margin-bottom:8px}
+#orchard-switch-transition .orchard-transition-mark svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#orchard-switch-transition .orchard-transition-mark.is-confirmed{animation:none;background:#0A9C82;transform:scale(1.08)}
+#orchard-switch-transition .orchard-transition-kicker{margin:0;color:#FFD23F;font:800 13px/1 Barlow,sans-serif;letter-spacing:.16em}
+#orchard-switch-transition .orchard-transition-title{margin:4px 0 0;color:#FBFDFC;font:800 clamp(34px,7vw,48px)/1 'Barlow Condensed',Impact,sans-serif}
+#orchard-switch-transition .orchard-transition-name{margin:0;color:#FBFDFC;font:800 clamp(30px,6vw,44px)/1.05 'Barlow Condensed',Impact,sans-serif;overflow-wrap:anywhere}
+#orchard-switch-transition .orchard-transition-note{margin:8px 0 0;color:#B8CFCA;font:500 16px/1.4 Barlow,sans-serif}
+#orchard-switch-transition.is-arrived .orchard-transition-mark{animation:none}
+#orchard-switch-transition.is-leaving{opacity:0;visibility:hidden}
+#orchard-switch-transition.is-leaving .orchard-transition-content{transform:scale(.42);opacity:0;transition:transform .38s cubic-bezier(.6,0,.9,.4),opacity .32s ease}
+@keyframes hortlog-orchard-turn{0%{transform:perspective(400px) rotateY(0) rotateZ(0)}48%{transform:perspective(400px) rotateY(180deg) rotateZ(5deg)}100%{transform:perspective(400px) rotateY(360deg) rotateZ(0)}}
+@media(prefers-reduced-motion:reduce){#orchard-switch-transition .orchard-transition-mark{animation:none!important}#orchard-switch-transition,#orchard-switch-transition *{transition-duration:.01ms!important}}
 </style>
 </body>
 </html>
