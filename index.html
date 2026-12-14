@@ -2119,6 +2119,11 @@ let items=[],B={},seen=rd(SK,{}),U=null,synced={},syncedB={},pending=false,syncM
 // ---- roles and orchards (active only after the Supabase migration has been run) ----
 let deferSetupDuringOnboarding=false;
 let teamShown=false,openCounted=false,PREV='',ROLES=false,OID=null,ORCH=[],ROLE='',MEMBERS=[],ALERTS=[],PROF={},AUTH={},newOrchardName='',joinedMsg='',toasted={};
+const ORCHARD_RETURN_WINDOW=10*60*1000;
+function orchardActivityKey(uid){return 'hortlog.orchard-active.'+uid}
+function markOrchardActivity(uid){try{localStorage.setItem(orchardActivityKey(uid),String(Date.now()))}catch(e){}}
+function watchOrchardActivity(uid){window.__hortlogOrchardActivityUid=uid;if(window.__hortlogOrchardActivityWatch)return;window.__hortlogOrchardActivityWatch=true;const mark=()=>{const activeUid=window.__hortlogOrchardActivityUid;if(activeUid)markOrchardActivity(activeUid)};['pointerdown','keydown','touchstart','input'].forEach(ev=>document.addEventListener(ev,mark,{capture:true,passive:true}));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')mark()});window.addEventListener('pagehide',mark)}
+function chooseOrchardForToday(u,orchards){const meta=(u&&u.user_metadata)||{},raw=(meta.full_name||meta.name||'').trim(),name=raw?raw.split(/\s+/)[0]:(u&&u.email?u.email.split('@')[0]:'there'),first=name.charAt(0).toUpperCase()+name.slice(1);return new Promise(resolve=>{const e=modal('orchpick',`<div class="box settings-modal orchard-pick-modal" role="dialog" aria-modal="true" aria-labelledby="orchpick-title"><div class="settings-modal-head"><div><span class="settings-eyebrow">YOUR ORCHARDS</span><h2 id="orchpick-title">Hi ${esc(first)}, which orchard are you working in today?</h2></div></div><p>Choose where today’s jobs and records should be saved.</p><div class="orchard-pick-list">${orchards.map((o,i)=>`<button type="button" class="btn orchard-pick-option" data-orchard-pick="${esc(o.orchard_id)}"><span class="orchard-pick-name">${esc(o.name||'Orchard '+(i+1))}</span><span class="orchard-pick-arrow" aria-hidden="true">→</span></button>`).join('')}</div></div>`);e.querySelectorAll('[data-orchard-pick]').forEach(b=>b.addEventListener('click',()=>{const chosen=orchards.find(o=>o.orchard_id===b.dataset.orchardPick);if(chosen){try{localStorage.setItem('hortlog.oid',chosen.orchard_id)}catch(x){}markOrchardActivity(u.id);e.remove();resolve(chosen)}}))})}
 let alertSeen=(()=>{try{return JSON.parse(localStorage.getItem('hortlog.alertseen')||'{}')}catch(e){return {}}})();
 const alertDismissKey=a=>'orch:'+String(OID||'none')+':day:'+iso(new Date())+':'+String(a&&a.kind||'spray')+':'+(a&&a.block?String(a.block):'all');
 const alertDismissed=a=>!!(a&&(alertSeen[String(a.id)]||alertSeen[alertDismissKey(a)]));
@@ -2166,9 +2171,12 @@ try{const ac=await sb.rpc('accept_invites');if(ac&&ac.data&&ac.data.length){cons
 if(!ORCH.length&&!pendingOb(u)&&!(u.user_metadata&&u.user_metadata.onboarded)){await new Promise(res=>obAuthed(u,res))}
 if(!ORCH.length){const p=pendingOb(u);if(p&&p.orch&&(p.role==='owner'||p.role==='manager')){try{const cr=await sb.rpc('create_orchard',{p_name:p.orch,p_full_name:p.fn||''});if(!cr.error){newOrchardName=p.orch;const r3=await sb.rpc('my_orchards');ORCH=r3.data||[]}}catch(e){}}}
 if(!ORCH.length){const a=$('#auth');if(a)a.remove();showJoin();return 'wait'}
-let o=null;try{o=localStorage.getItem('hortlog.oid')}catch(e){}
-const mine=ORCH.find(x=>x.orchard_id===o)||ORCH[0];OID=mine.orchard_id;ROLE=mine.role;
+let o=null,lastActive=0;try{o=localStorage.getItem('hortlog.oid');lastActive=Number(localStorage.getItem(orchardActivityKey(u.id))||0)}catch(e){}
+let mine=ORCH.find(x=>x.orchard_id===o)||null;
+if(ORCH.length>1&&(!mine||!lastActive||Date.now()-lastActive>=ORCHARD_RETURN_WINDOW)){mine=await chooseOrchardForToday(u,ORCH)}
+if(!mine)mine=ORCH[0];OID=mine.orchard_id;ROLE=mine.role;
 try{localStorage.setItem('hortlog.oid',OID);localStorage.setItem(ck,JSON.stringify({on:true,orch:ORCH,oid:OID}))}catch(e){}
+markOrchardActivity(u.id);watchOrchardActivity(u.id);
 if(!seesSpray()&&recCat==='sf')recCat='compliance';
 return 'ok'}
 function rolesReset(){PREV='';ROLES=false;OID=null;ORCH=[];ROLE='';MEMBERS=[];ALERTS=[];PROF={};AUTH={}}
