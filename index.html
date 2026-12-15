@@ -2059,6 +2059,55 @@ header::before,header::after{display:none!important;content:none!important}
 #auth.ob-onboarding .surole .em svg.hd .ac{stroke:#FF6B2C!important}
 </style>
 
+
+<style id="hortlog-v122-orchard-setup-refinement">
+.add-orchard-wizard .aow-step-meta{display:none!important}
+.add-orchard-wizard .aow-progress span.done{background:var(--hot)!important}
+.add-orchard-wizard .aow-progress span{height:6px!important}
+.add-orchard-wizard .aow-choice-title{margin-top:16px!important;padding:9px 12px!important;border-left:4px solid var(--hot)!important;background:var(--bg)!important;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,0 100%)!important}
+.add-orchard-wizard .aow-radio-row label{border:1px solid var(--map)!important;background:var(--card)!important;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))!important}
+.add-orchard-wizard .aow-radio-row label:has(input:checked){border-color:var(--hot)!important;background:color-mix(in srgb,var(--hot) 9%,var(--card))!important}
+.add-orchard-wizard .aow-radio-row input{accent-color:var(--hot)!important}
+/* The block cards use the same dimensions, spacing and field layout as original onboarding. */
+.add-orchard-wizard .ob-block-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:14px 0!important}
+.add-orchard-wizard .ob-block-detail{display:grid!important;gap:10px!important;min-width:0!important;padding:14px!important;background:var(--card)!important;border:1px solid var(--map)!important;border-radius:12px!important;box-shadow:none!important;clip-path:none!important}
+.add-orchard-wizard .ob-block-detail>b{font:800 22px/1 'Barlow Condensed',Impact,sans-serif!important;color:var(--hot)!important}
+.add-orchard-wizard .ob-block-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;align-items:end!important}
+.add-orchard-wizard .ob-block-fields label{display:grid!important;gap:5px!important;min-width:0!important;font-size:14px!important;font-weight:700!important}
+.add-orchard-wizard .ob-block-fields input,.add-orchard-wizard .ob-block-fields select{width:100%!important;min-height:46px!important;margin:0!important;padding:9px 10px!important;box-sizing:border-box!important;font-size:16px!important}
+.add-orchard-wizard .aow-block-step{margin:6px 0 14px!important}
+.add-orchard-wizard .aow-block-tiles{margin:0 0 18px!important}
+.add-orchard-wizard .aow-block-count{margin:8px 0 14px!important}
+@media(max-width:600px){.add-orchard-wizard .ob-block-grid{grid-template-columns:1fr!important}.add-orchard-wizard .ob-block-fields{grid-template-columns:minmax(0,1fr)!important}}
+.desktop-orchard-switch{display:none!important}
+@media(min-width:900px){.desktop-orchard-switch{display:inline-flex!important;align-items:center!important;gap:8px!important;flex:none!important;margin:0 0 0 auto!important;background:var(--deep)!important;color:#fff!important;border-color:var(--deep)!important;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))!important;border-radius:0!important;box-shadow:none!important}}
+.settings-orchard-directory{margin:18px 0 20px;padding-top:15px;border-top:1px solid var(--map)}
+.settings-orchard-directory h3{margin:0 0 10px;color:var(--deep);font:800 22px/1 'Barlow Condensed',Impact,sans-serif}
+.settings-orchard-list{display:grid;gap:8px}
+.settings-orchard-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-width:0;padding:12px 14px;text-align:left;border:1px solid var(--map);border-left:4px solid var(--soft);background:var(--card);color:var(--ink);cursor:pointer;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+.settings-orchard-row.is-current{border-left-color:var(--hot);background:var(--bg);cursor:default}
+.settings-orchard-row-main{display:grid;gap:3px;min-width:0}
+.settings-orchard-row-main>b{font:800 20px/1.05 'Barlow Condensed',Impact,sans-serif;color:var(--deep);overflow-wrap:anywhere}
+.settings-orchard-row-main small{color:var(--soft);font:500 12px/1.35 Barlow,system-ui,sans-serif}
+.settings-orchard-row-state{flex:none;color:var(--hot);font:800 11px/1 Barlow,system-ui,sans-serif;letter-spacing:.08em}
+.settings-orchard-row:not(:disabled):hover{border-left-color:var(--hot);background:var(--bg)}
+.settings-orchard-row:focus-visible{outline:3px solid rgba(255,107,44,.4);outline-offset:3px}
+#orchard-created-transition{position:fixed;inset:0;z-index:12060;display:grid;place-items:center;padding:26px;background:#0B1F20;color:#FBFDFC;opacity:0;visibility:hidden;transition:opacity .35s ease,background-color .75s ease,visibility .35s ease}
+#orchard-created-transition.is-visible{opacity:1;visibility:visible}
+#orchard-created-transition.is-ready{background:#0F3D3E}
+.orchard-created-content{width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.orchard-created-mark{width:88px;height:88px;display:grid;place-items:center;background:#FF6B2C;color:#fff;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px));filter:brightness(1.65) saturate(1.35);transform-style:preserve-3d;animation:hortlog-created-spin 1.12s cubic-bezier(.12,.72,.18,1) both}
+.orchard-created-mark svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.orchard-created-mark.is-stopped{animation:none;filter:none;transform:scale(1);transition:filter .75s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes hortlog-created-spin{0%{transform:perspective(520px) rotateY(0) rotateZ(0) scale(.82);filter:brightness(1.9) saturate(1.55)}42%{transform:perspective(520px) rotateY(1080deg) rotateZ(150deg) scale(1.1);filter:brightness(1.5) saturate(1.4)}78%{transform:perspective(520px) rotateY(1800deg) rotateZ(250deg) scale(1.03);filter:brightness(1.2) saturate(1.2)}100%{transform:perspective(520px) rotateY(2160deg) rotateZ(360deg) scale(1);filter:brightness(1) saturate(1)}}
+.orchard-created-copy{opacity:0;transform:translateY(12px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#orchard-created-transition.is-ready .orchard-created-copy{opacity:1;transform:translateY(0);pointer-events:auto}
+.orchard-created-copy h2{margin:0 0 18px;color:#FBFDFC;font:800 clamp(38px,7vw,54px)/.98 'Barlow Condensed',Impact,sans-serif}
+.orchard-created-cta{min-height:48px;padding:11px 22px;border:0;background:#FF6B2C;color:#0B1F20;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));font:800 16px/1 Barlow,system-ui,sans-serif;cursor:pointer}
+.orchard-created-cta:focus-visible{outline:3px solid #FFD23F;outline-offset:4px}
+#orchard-created-transition.is-leaving{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){.orchard-created-mark{animation:none!important;filter:none!important}.orchard-created-copy{transition:none!important}#orchard-created-transition,#orchard-created-transition *{transition-duration:.01ms!important}}
+</style>
 </head><body><div class="top"><div class="in"><span class="lg">Hort<i>log</i></span></div></div><main id="m"><p class="s">Loading…</p></main>`;var F=function page(T,U){var $=function(s){return document.querySelector(s)},m=$('#m');
 function say(t,h){m.innerHTML='<div class="card"><h1>'+h+'</h1><p>'+t+'</p></div>'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -2178,7 +2227,7 @@ const sb=window.supabase.createClient(SB_URL,SB_KEY);
 const VAPID_PUBLIC='BCfJDZtvSsJ70BqWbqitJ3C53ctfzCnZgPQHzvDroznZcFsiRa8GzSWxWrq4IMN32cPhaLeThuO83wyI2c4jgNw';
 const KEY='hortlog.v1',BK='hortlog.blocks',SK='hortlog.seen';
 const CATS={psa:['PSA','--psa'],dead:['Dead vine','--dead'],buy:['To buy','--buy'],todo:['To do','--todo'],crew:['Crew jobs','--crew'],meet:['Meetings','--bio'],spray:['Spray','--spray'],rec:['Record','--note'],note:['Note','--note']};
-const VER='v121',NEWS=['The new-orchard setup is shorter and clearer, with no heading text above the progress bar on later steps.','Workplace address stays visible in orchard setup.','Set up each block’s variety, hectares and growing method as you create the orchard.','The new orchard gets a full-screen ready-to-go welcome.','The first-entry reminder waits until you have visited this orchard a few times.'];
+const VER='v122',NEWS=['The new-orchard setup has been simplified.','Block cards now match the original onboarding style.','The orchard-ready animation has been refined.','Settings now shows your orchards, your role and who created each one.','The first-entry reminder appears later.'];
 const NUM={one:1,two:2,three:3,four:4};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2728,7 +2777,7 @@ if(mg){S.push({id:'blk',t:'Add your blocks',d:bl().length>0},{id:'img',t:'Add ae
 else if(sup)S.push({id:'img',t:'Add aerial imagery to a block',d:bl().some(n=>B[n]&&B[n].img)});
 if('Notification' in window)S.push({id:'not',t:'Turn on notifications',d:Notification.permission==='granted'});
 if(ROLES&&isMgr())S.push({id:'inv',t:'Invite your team',d:MEMBERS.length>1});
-const orchardVisits=OID?+((seen.orchardVisits||{})[String(OID)]||0):0;if(items.length||orchardVisits>=3)S.push({id:'ent',t:'Log your first entry',d:items.length>0});
+const orchardVisits=OID?+((seen.orchardVisits||{})[String(OID)]||0):0;if(items.length||orchardVisits>=7)S.push({id:'ent',t:'Log your first entry',d:items.length>0});
 {const gl=seen.goals||[];if(gl.length){const pr=[];if(gl.includes('psa'))pr.push('blk','img');if(gl.includes('spray')||gl.includes('audit'))pr.push('prod');if(gl.includes('crew')||gl.includes('sign'))pr.push('inv');const rk=x=>x.id==='nm'?-2:pr.indexOf(x.id)<0?9:pr.indexOf(x.id);S.sort((a,b)=>rk(a)-rk(b))}}
 return S}
 function setupNear(){try{const S=setupSteps();return !S.length||S.filter(x=>x.d).length/S.length>=.75}catch(e){return true}}
@@ -2806,7 +2855,7 @@ syncThemeColor();
 try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeNow()==='auto')syncThemeColor()})}catch(e){}
 function setTheme(t){try{if(t==='auto'){localStorage.removeItem('hortlog.theme');document.documentElement.removeAttribute('data-theme')}else{localStorage.setItem('hortlog.theme',t);document.documentElement.setAttribute('data-theme',t)}}catch(e){}syncThemeColor()}
 const themeCard=()=>{const t=themeNow();return card('var(--note)',`<h2>Appearance</h2><div class="acts">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(x=>`<button class="btn ${t===x[0]?'':'alt'}" data-th="${x[0]}">${x[1]}</button>`).join('')}</div><p class="hint" style="margin:6px 0 0">Auto follows this device.</p>`)};
-const APP_VER='v121',WHATS_NEW=['The new-orchard setup is shorter and clearer, with no heading text above the progress bar on later steps.','Workplace address stays visible in orchard setup.','Set up each block’s variety, hectares and growing method as you create the orchard.','The new orchard gets a full-screen ready-to-go welcome.','The first-entry reminder waits until you have visited this orchard a few times.'],TOUR=[];
+const APP_VER='v122',WHATS_NEW=['The new-orchard setup has less repeated text.','Block cards now match original onboarding.','A refined full-screen orchard-ready animation.','Settings lists all your orchards, your role and creator information.','The first-entry reminder appears later.'],TOUR=[];
 function showNew(){if($('#wnq'))return;seen.ver=APP_VER;wr(SK,seen);const e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'wnq',className:'ov'}));
 e.innerHTML=`<div class="box cut"><h2>What’s new in ${APP_VER}</h2><ul style="margin:6px 0 10px;padding-left:20px;font-weight:600">${WHATS_NEW.map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ul><div class="acts">${TOUR.length?'<button class="btn" id="wnt">Show me how</button>':''}<button class="btn${TOUR.length?' alt':''}" id="wnok">Got it</button></div></div>`;
 $('#wnok').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove()};if($('#wnt'))$('#wnt').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove();openTour()}}
@@ -2906,6 +2955,18 @@ e.innerHTML=`<svg class="sx-orchard-art" viewBox="0 0 240 170" aria-hidden="true
  </svg><h2>${esc(o.title||'Done.')}</h2><p>${esc(o.sub||'')}</p><button class="btn" id="sxok">${esc(o.cta||'Let’s go')}</button>`;
 document.body.appendChild(e);let gone=false;const close=()=>{if(gone)return;gone=true;e.classList.add('out');setTimeout(()=>{e.remove();if(o.done)o.done()},360)};
 const b=document.getElementById('sxok');if(b){b.onclick=close;setTimeout(()=>{try{b.focus()}catch(x){}},1200)}setTimeout(close,9000);return{close}}
+function showOrchardCreated(name){
+ const prior=document.getElementById('orchard-created-transition');if(prior)prior.remove();
+ const e=document.createElement('div');e.id='orchard-created-transition';e.setAttribute('role','status');e.setAttribute('aria-live','polite');
+ e.innerHTML=`<div class="orchard-created-content"><div class="orchard-created-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 10h20l-5-5M27 22H7l5 5M25 5l5 5-5 5M7 17l-5 5 5 5"/></svg></div><div class="orchard-created-copy"><h2>${esc(name||'Your orchard')} is ready.</h2><button class="orchard-created-cta" type="button">Let’s get to work</button></div></div>`;
+ document.body.appendChild(e);requestAnimationFrame(()=>e.classList.add('is-visible'));
+ const mark=e.querySelector('.orchard-created-mark'),cta=e.querySelector('.orchard-created-cta'),reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reveal=()=>{if(mark)mark.classList.add('is-stopped');e.classList.add('is-ready')};
+ setTimeout(reveal,reduced?30:1120);
+ const close=()=>{if(!document.body.contains(e))return;e.classList.add('is-leaving');setTimeout(()=>e.remove(),430)};
+ if(cta){cta.onclick=close;setTimeout(()=>{try{cta.focus()}catch(x){}},reduced?80:1450)}
+ return{close};
+}
 /* ---- v70: milestones, recap, spray caution ---- */
 const MSN=[10,25,50,100,200,500,1000];
 const MSNT={10:['Ten logs in.','The habit has started.'],25:['Twenty-five logs.','Your orchard now has a memory.'],50:['Fifty logs.','Fifty things you will never have to remember.'],100:['One hundred logs.','This is a real record now.'],200:['Two hundred logs.','A serious record.'],500:['Five hundred logs.','Serious record keeping.'],1000:['One thousand logs.','A whole orchard on the record.']};
@@ -3672,15 +3733,23 @@ const t=`<button class="tile${im?' ti':''}"${st} data-blk="${n}"><b>${esc(bn(n))
 return edit?`<div class="tw2">${t}</div>`:t}).join('')+'</div>'};
 const recs=()=>items.filter(i=>i.c==='spray'&&i.d).sort((a,b)=>new Date(b.sprayAt||b.due||b.doneAt||b.id).getTime()-new Date(a.sprayAt||a.due||a.doneAt||a.id).getTime());
 const acct=()=>`<p class="hint"><span id="sy">${syncMsg}</span></p>`;
-const orchardDetailsCard=()=>{const me=MEMBERS.find(m=>m.user_id===U?.id)||{},o=ORCH.find(x=>x.orchard_id===OID)||{};return ROLES?card('var(--soft)',`<h2>Your details & orchard access</h2><div class="settings-current-orchard"><span><small>CURRENT ORCHARD</small><b>${esc(o.name||'This orchard')}</b><em>Your role: ${esc(RLAB[R()]||'Member')}</em></span>${ORCH.length>1?'<button class="settings-switch-orchard" type="button" data-orchard-switch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3M17 4l3 3-3 3M7 14l-3 3 3 3"/></svg>Switch orchard</button>':''}</div>${isMgr()?'<div class="settings-add-orchard-row"><div><b>Another orchard?</b><small>Create a separate orchard with its own blocks, records and team.</small></div><button class="btn alt" id="add-orchard" type="button">+ Add another orchard</button></div>':''}<div class="settings-field"><label>Your name<input id="tmy" type="text" value="${esc(me.full_name||'')}" placeholder="Your name" autocomplete="name"></label><small id="tmy-save-status" class="settings-helptext" role="status" aria-live="polite">Changes save automatically.</small></div><div class="settings-access-row"><div><b>${esc(o.name||'This orchard')}</b><small>Your role: ${esc(RLAB[R()]||'Member')}</small></div><div class="acts"><button class="btn alt" id="tleave">Leave orchard</button>${R()==='owner'?'<button class="btn alt danger-outline" id="tdel">Delete orchard…</button>':''}</div></div>`):''};
+const orchardDetailsCard=()=>{
+ const me=MEMBERS.find(m=>m.user_id===U?.id)||{},o=ORCH.find(x=>String(x.orchard_id)===String(OID))||{};
+ const orchardRows=ORCH.map(x=>{
+  const active=String(x.orchard_id)===String(OID);
+  const role=x.role==='owner'?'Manager (owner)':(RLAB[x.role]||'Member');
+  const creatorMember=MEMBERS.find(m=>m.user_id===(x.created_by||x.created_by_user_id||x.owner_id||x.creator_id));
+  const creator=String(x.created_by_name||x.creator_name||(creatorMember&&creatorMember.full_name)||x.full_name||'').trim()||'Not recorded';
+  return `<button class="settings-orchard-row${active?' is-current':''}" type="button" data-orchard-switch-id="${esc(String(x.orchard_id))}" ${active?'aria-current="page" disabled':''}><span class="settings-orchard-row-main"><b>${esc(x.name||'Untitled orchard')}</b><small>Your role: ${esc(role)}</small><small>Created by: ${esc(creator)}</small></span><span class="settings-orchard-row-state">${active?'CURRENT':'OPEN →'}</span></button>`;
+ }).join('');
+ return ROLES?card('var(--soft)',`<h2>Your details & orchard access</h2><div class="settings-current-orchard"><span><small>CURRENT ORCHARD</small><b>${esc(o.name||'This orchard')}</b><em>Your role: ${esc(RLAB[R()]||'Member')}</em></span>${ORCH.length>1?'<button class="settings-switch-orchard" type="button" data-orchard-switch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3M17 4l3 3-3 3M7 14l-3 3 3 3"/></svg>Switch orchard</button>':''}</div>${isMgr()?'<div class="settings-add-orchard-row"><div><b>Another orchard?</b><small>Create a separate orchard with its own blocks, records and team.</small></div><button class="btn alt" id="add-orchard" type="button">+ Add another orchard</button></div>':''}<section class="settings-orchard-directory" aria-label="Your orchards"><h3>Your orchards</h3><div class="settings-orchard-list">${orchardRows}</div></section><div class="settings-field"><label>Your name<input id="tmy" type="text" value="${esc(me.full_name||'')}" placeholder="Your name" autocomplete="name"></label><small id="tmy-save-status" class="settings-helptext" role="status" aria-live="polite">Changes save automatically.</small></div><div class="settings-access-row"><div><b>${esc(o.name||'This orchard')}</b><small>Your role: ${esc(RLAB[R()]||'Member')}</small></div><div class="acts"><button class="btn alt" id="tleave">Leave orchard</button>${R()==='owner'?'<button class="btn alt danger-outline" id="tdel">Delete orchard…</button>':''}</div></div>`):'';
+};
 function openAddOrchard(){
  if(!U||!ROLES||!isMgr()){toast('Only orchard owners and managers can create another orchard.');return}
  const state={step:0,name:'',kpin:'',growSafeChoice:'no',people:[{name:currentApplicatorName()||myFullName()||'',number:''}],waterSources:'Bore 1',workplaceAddress:'',blocks:1,blockInfo:{},created:null,updated:null};
- const labels=['Orchard','Record details','Blocks'];
  const e=modal('addorchard',`<div class="box cut settings-modal add-orchard-wizard" role="dialog" aria-modal="true" aria-labelledby="aow-title">
   <div class="aow-head" id="aow-head"><div class="aow-head-copy"><h2 id="aow-title">Set up a new orchard</h2></div></div>
   <div class="aow-progress-row"><div class="aow-progress" id="aow-progress" aria-hidden="true"></div><button class="aow-close" id="aow-close" type="button" aria-label="Close">×</button></div>
-  <div class="aow-step-meta"><span id="aow-step-number"></span><b id="aow-step-label"></b></div>
   <div class="aow-content" id="aow-content"></div>
   <p class="aow-status" id="aow-status" role="status" aria-live="polite"></p>
   <div class="aow-footer"><button class="aow-back" id="aow-back" type="button">Back</button><div class="acts"><button class="btn" id="aow-next" type="button">Continue</button></div></div>
@@ -3705,15 +3774,14 @@ function openAddOrchard(){
   if(state.step===2)collectBlockInfo();
  };
  const personMarkup=()=>`<div class="aow-people" id="aow-people">${(state.people.length?state.people:[{name:currentApplicatorName()||myFullName()||'',number:''}]).map((p,i)=>`<div class="aow-person-row" data-aow-person><label>Person applying sprays<input data-aow-person-name type="text" value="${esc(p.name||'')}" autocomplete="name" placeholder="Person’s name"></label><label>GrowSafe number<input data-aow-person-number type="text" value="${esc(p.number||'')}" autocomplete="off" placeholder="GrowSafe number"></label><button class="aow-remove" type="button" data-aow-person-remove="${i}" aria-label="Remove person">×</button></div>`).join('')}</div>`;
- const blockMarkup=()=>`<div class="ob-block-grid aow-block-grid">${Array.from({length:state.blocks},(_,ix)=>{const n=ix+1,v=state.blockInfo[n]||{};return `<section class="ob-block-detail aow-block-detail"><b>Block ${n}</b><div class="ob-block-fields"><label>Variety<select data-aow-variety="${n}"><option value="">Choose variety</option>${ZESPRI_VARIETIES.map(q=>`<option value="${q.code}" ${v.variety===q.code?'selected':''}>${esc(q.name+' — '+q.brand)}</option>`).join('')}</select></label><label>Hectares<input type="number" min="0" step="0.01" data-aow-hectares="${n}" value="${esc(v.hectares??'')}" placeholder="e.g. 2.4"></label><label>Growing method<select data-aow-method="${n}"><option value="">Choose method</option>${ZESPRI_GROWING_METHODS.map(q=>`<option value="${q.code}" ${v.growingMethod===q.code?'selected':''}>${esc(q.code+' — '+q.name)}</option>`).join('')}</select></label></div></section>`}).join('')}</div>`;
+ const blockMarkup=()=>`<div class="ob-block-grid">${Array.from({length:state.blocks},(_,ix)=>{const n=ix+1,v=state.blockInfo[n]||{};return `<section class="ob-block-detail"><b>Block ${n}</b><div class="ob-block-fields"><label>Variety<select data-aow-variety="${n}"><option value="">Choose variety</option>${ZESPRI_VARIETIES.map(q=>`<option value="${q.code}" ${v.variety===q.code?'selected':''}>${esc(q.name+' — '+q.brand)}</option>`).join('')}</select></label><label>Hectares<input type="number" min="0" step="0.01" data-aow-hectares="${n}" value="${esc(v.hectares??'')}" placeholder="e.g. 2.4"></label><label>Growing method<select data-aow-method="${n}"><option value="">Choose method</option>${ZESPRI_GROWING_METHODS.map(q=>`<option value="${q.code}" ${v.growingMethod===q.code?'selected':''}>${esc(q.code+' — '+q.name)}</option>`).join('')}</select></label></div><small class="ob-block-error" hidden>Choose a variety, hectares and growing method.</small></section>`}).join('')}</div>`;
  const draw=()=>{
   $w('aow-head').hidden=state.step!==0;$w('aow-head').style.display=state.step===0?'flex':'none';
-  $w('aow-progress').innerHTML=labels.map((_,i)=>`<span class="${i<=state.step?'done':''}"></span>`).join('');
-  $w('aow-step-number').textContent=`STEP ${state.step+1} OF ${labels.length}`;$w('aow-step-label').textContent=labels[state.step];
+  $w('aow-progress').innerHTML=[0,1,2].map(i=>`<span class="${i<=state.step?'done':''}"></span>`).join('');
   if(state.step===0){
-   $w('aow-content').innerHTML=`<p class="aow-intro">Use the name you want to see on the block map, records, audits and exports. You only need to enter it once.</p><label>Orchard or business name<input id="aow-name" type="text" maxlength="100" autocomplete="organization" value="${esc(state.name)}" placeholder="e.g. Minick Orchard"></label><div class="aow-note">This creates a completely separate orchard from your current orchard.</div>`;
+   $w('aow-content').innerHTML=`<p class="aow-intro">This name appears on your block map, records, audits and exports.</p><label>Orchard or business name<input id="aow-name" type="text" maxlength="100" autocomplete="organization" value="${esc(state.name)}" placeholder="e.g. Test Orchard"></label>`;
   }else if(state.step===1){
-   $w('aow-content').innerHTML=`<h3>Record details</h3><p class="aow-intro">Add details used in spray records and audit exports. Leave anything you don’t have yet.</p>
+   $w('aow-content').innerHTML=`<h3>Record details</h3>
     <label>Orchard KPIN <input id="aow-kpin" type="text" maxlength="30" autocomplete="off" value="${esc(state.kpin)}" placeholder="Enter KPIN"><small>Used on the orchard’s spray diary and records.</small></label>
     <div class="aow-choice-title">Do people applying sprays have GrowSafe numbers?</div><div class="aow-radio-row"><label><input id="aow-gs-yes" type="radio" name="aow-grow-safe" value="yes" ${state.growSafeChoice==='yes'?'checked':''}> Yes</label><label><input id="aow-gs-no" type="radio" name="aow-grow-safe" value="no" ${state.growSafeChoice!=='yes'?'checked':''}> No / not yet</label></div>
     <div id="aow-gs-panel" ${state.growSafeChoice==='yes'?'':'hidden'}><p class="aow-intro" style="margin-bottom:8px">Your account name is filled in where available. Add a GrowSafe number for each person who applies sprays.</p>${personMarkup()}<button class="aow-inline-add" id="aow-person-add" type="button">+ Add another person</button></div>
@@ -3723,12 +3791,12 @@ function openAddOrchard(){
    $w('aow-person-add').onclick=()=>{collect();state.people.push({name:'',number:''});draw()};
    e.querySelectorAll('[data-aow-person-remove]').forEach(b=>b.onclick=()=>{collect();state.people.splice(+b.dataset.aowPersonRemove,1);if(!state.people.length)state.people=[{name:currentApplicatorName()||myFullName()||'',number:''}];draw()});
   }else{
-   $w('aow-content').innerHTML=`<h3>Set up your blocks</h3><p class="aow-intro">Choose how many blocks you have, then add each block’s variety, area and growing method — just like setting up your orchard map.</p><div class="aow-block-count"><div class="aow-block-count-copy"><b>${state.blocks} block${state.blocks===1?'':'s'}</b><small>Change the number to match this orchard.</small></div><div class="aow-count-actions"><button id="aow-block-minus" type="button" aria-label="Remove a block" ${state.blocks<=1?'disabled':''}>−</button><button id="aow-block-plus" type="button" aria-label="Add a block" ${state.blocks>=40?'disabled':''}>+</button></div></div>${blockMarkup()}<p class="aow-block-note">Add what you know now. You can finish or change block details later in Blocks.</p>`;
+   $w('aow-content').innerHTML=`<h2 class="ob3-h">A little about <i>each block.</i></h2><div class="ob3-step aow-block-step"><button id="aow-block-minus" type="button" aria-label="Fewer blocks" ${state.blocks<=1?'disabled':''}>−</button><b>${state.blocks}</b><button id="aow-block-plus" type="button" aria-label="More blocks" ${state.blocks>=40?'disabled':''}>+</button></div><div class="ob3-tiles aow-block-tiles">${Array.from({length:state.blocks},(_,i)=>`<span class="ob3-tile" style="animation-delay:${Math.min(i,12)*40}ms">Block ${i+1}</span>`).join('')}</div>${blockMarkup()}`;
    $w('aow-block-minus').onclick=()=>{collectBlockInfo();state.blocks=Math.max(1,state.blocks-1);draw()};
    $w('aow-block-plus').onclick=()=>{collectBlockInfo();state.blocks=Math.min(40,state.blocks+1);draw()};
   }
   $w('aow-back').style.visibility=state.step===0?'hidden':'visible';
-  $w('aow-next').textContent=state.step===labels.length-1?(state.created?'Finish setup':'Create orchard'):'Continue';
+  $w('aow-next').textContent=state.step===2?(state.created?'Finish setup':'Create orchard'):'Continue';
   $w('aow-status').textContent='';
  };
  const createOrchard=async()=>{
@@ -3757,7 +3825,7 @@ function openAddOrchard(){
    saveB();await pq;
    const notSaved=Object.keys(B).some(k=>syncedB[k]!==JSON.stringify(B[k]));
    if(notSaved)throw new Error('Your orchard has been created, but its setup details have not synced yet. Check your connection and select “Retry setup” to finish safely.');
-   const orchardName=state.created.name||state.name;try{localStorage.removeItem(OB_KEY)}catch(x){}newOrchardName=state.name;skipPendingObForNewOrchard=true;teamShown=true;markOrchardActivity(U.id);document.removeEventListener('keydown',onKey);e.remove();await enter(U);showSuccess({title:orchardName+' is ready!',sub:'Your new orchard is set up. Let’s get to work.',cta:'Let’s get to work'});
+   const orchardName=state.created.name||state.name;try{localStorage.removeItem(OB_KEY)}catch(x){}newOrchardName=state.name;skipPendingObForNewOrchard=true;teamShown=true;markOrchardActivity(U.id);document.removeEventListener('keydown',onKey);e.remove();await enter(U);showOrchardCreated(orchardName);
   }catch(err){status.textContent=(err&&err.message)||'Could not finish setting up this orchard. Check your connection and try again.';button.disabled=false;button.textContent=state.created?'Retry setup':'Create orchard'}
  };
  $w('aow-back').onclick=()=>{collect();state.step=Math.max(0,state.step-1);draw()};
@@ -3905,7 +3973,7 @@ let last='';try{last=localStorage.getItem('hl.mind')||''}catch(e){}const p2=pool
 const profileAvatar=()=>meP().avatarRemoved?'':(meP().avatar||(U&&U.user_metadata&&(U.user_metadata.avatar_url||U.user_metadata.picture||U.user_metadata.photo_url||U.user_metadata.image))||'');
 const profileInitials=()=>{const p=(myFullName()||(U&&U.email)||'Hortlog').replace(/@.*/,'').trim().split(/\s+/).filter(Boolean);return (p.length>1?p[0][0]+p[1][0]:(p[0]||'HL').slice(0,2)).toUpperCase()};
 const heroHtml=()=>{const d=new Date(),mind=MD(),g=mind.g,T=iso(d),du=items.filter(i=>!i.d&&i.due&&i.due<=T).length;
-const full=myFullName(),fn=full.split(/\s+/)[0],orch=currentOrchardName();return `<div class="hero"><div class="hero-person"><span class="hero-copy"><b>${g}${fn?', '+esc(fn):''}</b><span class="dkonly">${d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})} · ${du?du+' job'+(du>1?'s':'')+' due today':'nothing due today'}${orch?' · Working in '+esc(orch)+orchardSwitchButton():''}</span><span class="mbonly">${esc(mind.l)}</span></span></div></div>`};
+const full=myFullName(),fn=full.split(/\s+/)[0],orch=currentOrchardName(),switchAction=ROLES&&ORCH.length>1?'<button class="orchard-switch-button desktop-orchard-switch" type="button" data-orchard-switch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3M17 4l3 3-3 3M7 14l-3 3 3 3"/></svg><span>Switch orchard</span></button>':'';return `<div class="hero"><div class="hero-person"><span class="hero-copy"><b>${g}${fn?', '+esc(fn):''}</b><span class="dkonly">${d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})} · ${du?du+' job'+(du>1?'s':'')+' due today':'nothing due today'}${orch?' · Working in '+esc(orch):''}</span><span class="mbonly">${esc(mind.l)}</span></span>${switchAction}</div></div>`};
 function mobileHomeHtml(){
 const T=iso(new Date()),d=new Date();
 const due=items.filter(i=>!i.d&&i.due===T).sort((a,b)=>a.id-b.id);
@@ -4285,6 +4353,7 @@ ${tip('blockpage')}
 function blockPage(n){return blockPage0(n)}
 function bind(){const A=(s,f)=>document.querySelectorAll(s).forEach(f);
 A('[data-orchard-switch]',b=>b.onclick=()=>switchOrchard());
+A('[data-orchard-switch-id]',b=>b.onclick=()=>{const chosen=ORCH.find(x=>String(x.orchard_id)===String(b.dataset.orchardSwitchId));if(chosen&&String(chosen.orchard_id)!==String(OID))runOrchardSwitch(chosen)});
 const addOrchardButton=$('#add-orchard');if(addOrchardButton)addOrchardButton.onclick=()=>openAddOrchard();
 const rGrowth=$('#rgrowthStage');if(rGrowth)rGrowth.addEventListener('input',()=>{rGrowth.dataset.autoSuggested='0'});
 const refreshGrowthSuggestion=()=>{const field=$('#rgrowthStage');if(!field||(field.value.trim()&&field.dataset.autoSuggested!=='1'))return;const block=$('#rb')?.value,date=$('#rd')?.value,suggestion=suggestedZespriGrowthStage({rd:date,rb:block},block);const note=$('#rgrowthNote');if(suggestion){field.value=suggestion;field.dataset.autoSuggested='1';if(note)note.textContent='Suggested from a recent Vine Development entry for this block. Check it matches the spray date. Choose the observed Zespri stage.'}else if(field.dataset.autoSuggested==='1'){field.value='';field.dataset.autoSuggested='0';if(note)note.textContent='Choose the observed Zespri stage. The suggestions use Zespri phenology names.'}};
