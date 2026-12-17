@@ -759,7 +759,7 @@ footer a{color:#fff}
 
 <section id="features" style="padding-top:0">
 <div class="featband"><div class="wrap">
-<h2 class="h2 rv feat-h">Everything the orchard needs.<br/><span>Nothing it doesn’t.</span></h2>
+<h2 class="h2 rv feat-h">Less time on paperwork.<br/><span>More time in the orchard.</span></h2>
 </div></div>
 <div class="wrap">
 <div class="row">
@@ -987,7 +987,7 @@ footer a{color:#fff}
 <details><summary>Does it work without signal?</summary><p>It opens and keeps working with patchy signal. Voice logging uses your phone’s speech recognition, so that part needs a connection on most phones.</p></details>
 <details><summary>Who can see my records?</summary><p>Only people you invite to your orchard, and each person only sees what their role allows. A contractor, for example, sees only the blocks they were given and no spray records.</p></details>
 <details><summary>Will it help with audits?</summary><p>Yes. Records are filed into the usual folders as you go, and the audit pack gives you Excel files and your signed documents in one zip.</p></details>
-<details><summary>Can I get my records out?</summary><p>Any time. Export to Excel or PDF, and you can delete your account yourself from Settings.</p></details>
+<details><summary>How can I get my records out?</summary><p>Any time. Export to Excel or PDF, and you can delete your account yourself from Settings.</p></details>
 <details><summary>Does it work on iPhone?</summary><p>Hortlog is built for Android first and tested most on Android. It runs in iPhone browsers too, and we are testing that now. Tell us how it goes.</p></details>
 </div>
 </div>
@@ -1122,4 +1122,20 @@ footer a{color:#fff}
 .audit-real-shot{width:min(100%,820px);margin:0 auto;background:#0A1718;border:1px solid rgba(255,255,255,.18);padding:8px;box-shadow:0 24px 55px rgba(2,17,18,.28);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%)}
 .audit-real-shot img{display:block;width:100%;height:auto;object-fit:contain;border:0}
 @media(max-width:720px){.audit-real-shot{padding:4px;margin-top:14px}}
+</style>
+
+
+<style id="hortlog-v126-landing-refinements">
+/* Restore the earlier CTA layout: a full, crisp phone mock-up beside the copy. */
+.cta .wrap{display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(180px,.8fr)!important;gap:30px!important;align-items:center!important;position:relative!important;min-height:0!important;padding-right:0!important}
+.cta .wrap>.rv{position:relative!important;z-index:2!important;max-width:none!important;padding-right:0!important}
+.cta .qr{display:block!important;position:relative!important;inset:auto!important;right:auto!important;top:auto!important;transform:none!important;opacity:1!important;pointer-events:none!important;width:auto!important;justify-self:end!important}
+.cta .qr .phone{position:relative!important;width:230px!important;bottom:auto!important;left:auto!important;right:auto!important;margin-bottom:-170px!important;transform:rotate(4deg)!important;border-radius:40px!important;overflow:visible!important;clip-path:none!important;box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 0 0 2px #1c3a3b!important}
+.cta .qr .phone img{display:block!important;width:100%!important;height:auto!important;border-radius:32px!important}
+@media(max-width:860px){.cta .wrap{grid-template-columns:minmax(0,1fr)!important;min-height:0!important}.cta .qr{display:none!important}}
+
+/* Improve contrast inside the green audit-pack visual. */
+.audit-folder{background:#164E4D!important;color:#fff!important}
+.audit-folder b{color:#fff!important}
+.audit-folder small{color:#D5E6E1!important}
 </style>
