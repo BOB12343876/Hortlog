@@ -1709,7 +1709,7 @@ header::before,header::after{display:none!important;content:none!important}
 }
 
 /* Role artwork accents: yellow shirt for the orchard worker, yellow impact marks by the hammer. */
-#auth.ob-onboarding .surole .em svg.hd .shirt{fill:#FFD23F!important;stroke:#0F3D3E!important;stroke-width:1.55!important;opacity:1!important}
+#auth.ob-onboarding .surole .em svg.hd .shirt{fill:#FF6B2C!important;stroke:#0F3D3E!important;stroke-width:1.55!important;opacity:1!important}
 #auth.ob-onboarding .surole .em svg.hd .gold{stroke:#FFD23F!important;stroke-width:2.5!important;opacity:1!important}
 </style>
 
@@ -1773,6 +1773,58 @@ header::before,header::after{display:none!important;content:none!important}
   .home-slideshow .cta-s{transition:none!important}
 }
 </style>
+
+<style id="hortlog-v125-interface-refinements">
+/* v125: the new-orchard progress uses Hortlog orange, not the crew-status green. */
+.add-orchard-wizard .aow-progress span.done{background:var(--hot)!important}
+.add-orchard-wizard .aow-progress span{transition:background .28s ease}
+
+/* v125: orchard directory sits with the leave/delete controls and uses the full membership list. */
+.settings-orchard-directory{margin:18px 0 2px!important;padding:17px 0 0!important;border-top:1px solid var(--map)!important}
+.settings-orchard-directory h3{margin:0 0 4px!important;color:var(--deep)!important;font:800 25px/1 'Barlow Condensed',Impact,sans-serif!important}
+.settings-orchard-intro{margin:0 0 12px!important;color:var(--soft)!important;font:500 13px/1.45 Barlow,system-ui,sans-serif!important}
+.settings-orchard-list{display:grid!important;gap:9px!important}
+.settings-orchard-row{min-height:68px!important;padding:13px 15px!important;border:1px solid var(--map)!important;border-left:4px solid var(--soft)!important;background:var(--card)!important;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px))!important;transition:background .18s ease,border-color .18s ease,transform .18s ease!important}
+.settings-orchard-row.is-current{border-left-color:var(--hot)!important;background:color-mix(in srgb,var(--hot) 7%,var(--card))!important}
+.settings-orchard-row-main>b{font:800 21px/1.05 'Barlow Condensed',Impact,sans-serif!important}
+.settings-orchard-row-main small{font:500 12px/1.35 Barlow,system-ui,sans-serif!important}
+.settings-orchard-row-state{color:var(--hot)!important;font:800 10px/1 Barlow,system-ui,sans-serif!important;letter-spacing:.1em!important}
+.settings-orchard-row:not(:disabled):hover{border-color:var(--hot)!important;background:var(--bg)!important;transform:translateX(2px)}
+
+/* v125: the worker's jacket uses the Hortlog orange accent. */
+#auth.ob-onboarding .surole .em svg.hd .shirt{fill:#FF6B2C!important;stroke:#0F3D3E!important;stroke-width:1.55!important;opacity:1!important}
+
+/* v125: give the first real log a distinct, cut-corner moment rather than another plain form panel. */
+#auth.ob-onboarding .ob3-step-firstjob .ob3-body{display:flex!important;align-items:center!important;padding-top:14px!important;padding-bottom:14px!important}
+#auth.ob-onboarding .ob3-first-job-card{position:relative;isolation:isolate;width:100%;box-sizing:border-box;overflow:hidden;padding:clamp(20px,5.4vw,30px);background:linear-gradient(145deg,#0F3D3E 0%,#164E4D 100%);color:#FBFDFC;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));box-shadow:0 14px 34px rgba(11,31,32,.15)}
+#auth.ob-onboarding .ob3-first-job-card:before{content:"";position:absolute;z-index:-1;top:0;right:0;width:92px;height:7px;background:#FF6B2C;transform:skewX(-42deg);transform-origin:top right}
+#auth.ob-onboarding .ob3-first-job-mark{width:46px;height:46px;display:grid;place-items:center;margin:0 0 18px;background:#FF6B2C;color:#fff;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+#auth.ob-onboarding .ob3-first-job-mark svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#auth.ob-onboarding .ob3-first-job-card .ob3-k{color:#FFD23F;margin-bottom:10px;font-weight:800}
+#auth.ob-onboarding .ob3-first-job-card .ob3-k:before{background:#FF6B2C}
+#auth.ob-onboarding .ob3-first-job-card .ob3-h{max-width:540px;margin:0 0 12px;color:#FBFDFC;font-size:clamp(36px,8vw,49px);line-height:.96}
+#auth.ob-onboarding .ob3-first-job-card .ob3-h i{color:#FFD23F}
+#auth.ob-onboarding .ob3-first-job-card .ob3-p{margin:0 0 22px;color:#D5E6E1;font-size:15px;line-height:1.48;max-width:560px}
+#auth.ob-onboarding .ob3-first-job-card .ob3-first-job-label{display:block;margin:0 0 7px;color:#FBFDFC;font:800 13px/1.2 Barlow,system-ui,sans-serif}
+#auth.ob-onboarding .ob3-first-job-card input#obfirstjob{display:block;width:100%;box-sizing:border-box;min-height:54px;padding:13px 14px;border:2px solid #D4E3DE;border-radius:0;outline-offset:3px;background:#FBFDFC;color:#0B1F20;font:600 16px/1.3 Barlow,system-ui,sans-serif;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+#auth.ob-onboarding .ob3-first-job-card input#obfirstjob:focus{border-color:#FF6B2C;outline:2px solid rgba(255,107,44,.36)}
+#auth.ob-onboarding .ob3-first-job-card input#obfirstjob::placeholder{color:#718683;opacity:1}
+#auth.ob-onboarding .ob3-first-job-help{margin:10px 0 0;color:#C5DAD4;font:500 12px/1.45 Barlow,system-ui,sans-serif}
+#auth.ob-onboarding .ob3-step-firstjob .ob3-foot #obnext{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));border-radius:0!important}
+@media(min-width:900px){
+ #auth.ob-onboarding .ob3-step-firstjob .ob3-body{max-width:700px!important;padding-top:24px!important;padding-bottom:24px!important}
+ #auth.ob-onboarding .ob3-first-job-card{padding:32px 36px}
+ #auth.ob-onboarding .ob3-first-job-mark{width:54px;height:54px;margin-bottom:22px}
+}
+@media(max-height:720px){
+ #auth.ob-onboarding .ob3-step-firstjob .ob3-body{align-items:flex-start!important}
+ #auth.ob-onboarding .ob3-first-job-card{padding:17px 20px}
+ #auth.ob-onboarding .ob3-first-job-mark{width:38px;height:38px;margin-bottom:12px}
+ #auth.ob-onboarding .ob3-first-job-card .ob3-p{margin-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){.settings-orchard-row{transition:none!important}}
+</style>
+
 </head>
 <body class="boot">
 <script>(function(){var T=new URLSearchParams(location.search).get('sign');if(T===null)return;T=String(T);var U='https://hqarztbbnayyjlpzyufp.supabase.co/functions/v1/sign-doc';var H=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><title>Hortlog: sign a document</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Condensed:wght@800&display=swap"><style>*{box-sizing:border-box}:root{--bg:#E6EFEC;--card:#FBFDFC;--ink:#0B1F20;--soft:#4D6665;--line:#D4E3DE}@media(prefers-color-scheme:dark){:root{--bg:#0A1718;--card:#122A2B;--ink:#E6F2EF;--soft:#9DB8B3;--line:#1D6B6C}}html,body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif}.top{background:#0F3D3E;padding:12px 20px;padding-top:calc(12px + env(safe-area-inset-top,0px));min-height:72px}.top .in{max-width:880px;min-height:48px;margin:0 auto;display:flex;align-items:center;justify-content:flex-start}.lg{display:inline-block;font:800 38px/1 \'Barlow Condensed\',sans-serif;color:#fff;letter-spacing:.5px;text-decoration:none}.lg i{font-style:normal;color:#FFD23F}main{max-width:880px;margin:0 auto;padding:18px 16px 40px}h1,p,b,a,label,small{overflow-wrap:anywhere;word-break:break-word}.card{background:var(--card);border:1px solid var(--line);padding:18px}h1{font:800 30px/1.1 \'Barlow Condensed\',sans-serif;margin:0 0 8px}label{display:block;font-weight:600;color:var(--soft);margin:14px 0 4px}input[type=text],textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}canvas{display:block;width:100%;background:#fff;border:1px solid var(--line);touch-action:none}.doc{max-width:100%;display:block;margin:10px 0}.btn{display:inline-block;font:600 17px Barlow,sans-serif;background:#FF6B2C;color:#fff;border:0;padding:12px 20px;margin-top:12px;text-decoration:none;cursor:pointer}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-right:8px}.btn:disabled{opacity:.6}.ck{display:flex;gap:8px;align-items:center;color:var(--ink)}.err{color:#E03131;font-weight:600;min-height:1em}.s{text-align:center;color:var(--soft)}#go{display:block;width:100%;text-align:center;margin-top:18px;font-size:19px}.pitch .btn{display:block;text-align:center}.pitch{margin-top:14px;border-top:6px solid #FFD23F}.pitch h2{font:800 26px/1.1 Barlow Condensed,sans-serif;margin:0 0 6px}</style>
@@ -2053,7 +2105,7 @@ header::before,header::after{display:none!important;content:none!important}
 }
 
 /* Role artwork uses Hortlog orange for the shirt and the contractor's hammer-heading marks. */
-#auth.ob-onboarding .surole .em svg.hd .shirt{fill:#FFD23F!important;stroke:#0F3D3E!important;stroke-width:1.55!important;opacity:1!important}
+#auth.ob-onboarding .surole .em svg.hd .shirt{fill:#FF6B2C!important;stroke:#0F3D3E!important;stroke-width:1.55!important;opacity:1!important}
 #auth.ob-onboarding .surole .em svg.hd .accent{fill:#FF6B2C!important;stroke:#FF6B2C!important}
 #auth.ob-onboarding .surole .em svg.hd .gold{stroke:#FF6B2C!important;stroke-width:2.7!important;opacity:1!important}
 #auth.ob-onboarding .surole .em svg.hd .ac{stroke:#FF6B2C!important}
@@ -2213,7 +2265,7 @@ const sb=window.supabase.createClient(SB_URL,SB_KEY);
 const VAPID_PUBLIC='BCfJDZtvSsJ70BqWbqitJ3C53ctfzCnZgPQHzvDroznZcFsiRa8GzSWxWrq4IMN32cPhaLeThuO83wyI2c4jgNw';
 const KEY='hortlog.v1',BK='hortlog.blocks',SK='hortlog.seen';
 const CATS={psa:['PSA','--psa'],dead:['Dead vine','--dead'],buy:['To buy','--buy'],todo:['To do','--todo'],crew:['Crew jobs','--crew'],meet:['Meetings','--bio'],spray:['Spray','--spray'],rec:['Record','--note'],note:['Note','--note']};
-const VER='v124',NEWS=['Onboarding now helps you add a real first orchard entry.','Your first entry is based on the goal you selected.','The simulated practice log has been replaced with a real record.','The new-orchard setup and orchard list refinements remain in place.'];
+const VER='v125',NEWS=['Settings back now returns to the Settings overview.','Orchard switching finishes in one smooth turn, changing to green as it stops.','Your orchard list now sits with orchard access and shows every orchard you belong to.','The first-log and setup steps have been refined.'];
 const NUM={one:1,two:2,three:3,four:4};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2232,6 +2284,25 @@ function orchardActivityKey(uid){return 'hortlog.orchard-active.'+uid}
 function markOrchardActivity(uid){try{localStorage.setItem(orchardActivityKey(uid),String(Date.now()))}catch(e){}}
 function watchOrchardActivity(uid){window.__hortlogOrchardActivityUid=uid;if(window.__hortlogOrchardActivityWatch)return;window.__hortlogOrchardActivityWatch=true;const mark=()=>{const activeUid=window.__hortlogOrchardActivityUid;if(activeUid)markOrchardActivity(activeUid)};['pointerdown','keydown','touchstart','input'].forEach(ev=>document.addEventListener(ev,mark,{capture:true,passive:true}));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')mark()});window.addEventListener('pagehide',mark)}
 function chooseOrchardForToday(u,orchards,allowCancel=false,currentId=null){const meta=(u&&u.user_metadata)||{},raw=(meta.full_name||meta.name||'').trim(),name=raw?raw.split(/\s+/)[0]:(u&&u.email?u.email.split('@')[0]:'there'),first=name.charAt(0).toUpperCase()+name.slice(1),switchMode=!!(allowCancel&&currentId);return new Promise(resolve=>{const rows=orchards.map((o,i)=>{const nm=esc(o.name||'Orchard '+(i+1));if(switchMode&&o.orchard_id===currentId)return `<div class="orchard-pick-option is-current" aria-current="true"><span class="orchard-pick-name">${nm}</span><span class="orchard-pick-current-label">CURRENTLY IN</span></div>`;return `<button type="button" class="btn orchard-pick-option" data-orchard-pick="${esc(o.orchard_id)}"><span class="orchard-pick-name">${nm}</span><span class="orchard-pick-arrow" aria-hidden="true">→</span></button>`}).join('');const e=modal('orchpick',`<div class="box settings-modal orchard-pick-modal" role="dialog" aria-modal="true" aria-labelledby="orchpick-title"><div class="settings-modal-head"><div><span class="settings-eyebrow">${switchMode?'YOUR ORCHARDS':'ORCHARD SETUP'}</span><h2 id="orchpick-title">${switchMode?'Switch orchard':`Hi ${esc(first)}, which orchard are you working in today?`}</h2></div>${allowCancel?'<button class="settings-close" id="orchpick-close" type="button" aria-label="Close">×</button>':''}</div><p>${switchMode?'Choose another orchard to work in.':'Choose where today’s jobs and records should be saved.'}</p><div class="orchard-pick-list">${rows}</div>${allowCancel?'<div class="orchard-pick-cancel-row"><button type="button" class="btn alt" id="orchpick-stay">Close</button></div>':''}</div>`);let closed=false;const finish=value=>{if(closed)return;closed=true;document.removeEventListener('keydown',onKey);e.remove();resolve(value)};const onKey=ev=>{if(ev.key==='Escape'&&allowCancel){ev.preventDefault();finish(null)}};if(allowCancel){document.addEventListener('keydown',onKey);e.addEventListener('click',ev=>{if(ev.target===e)finish(null)});const close=e.querySelector('#orchpick-close');if(close)close.onclick=()=>finish(null)}e.querySelectorAll('[data-orchard-pick]').forEach(b=>b.addEventListener('click',()=>{const chosen=orchards.find(o=>o.orchard_id===b.dataset.orchardPick);if(chosen){try{localStorage.setItem('hortlog.oid',chosen.orchard_id)}catch(x){}markOrchardActivity(u.id);finish(chosen)}}));const stay=e.querySelector('#orchpick-stay');if(stay)stay.onclick=()=>finish(null)})}
+function finishOrchardSwitchMark(mark){
+ if(!mark)return Promise.resolve();
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){mark.style.animation='none';mark.style.transform='none';mark.style.backgroundColor='#0A9C82';mark.classList.add('is-confirmed');return Promise.resolve()}
+ const spin=mark.getAnimations?mark.getAnimations().find(a=>a.animationName==='hortlog-orchard-turn'):null;
+ const duration=1150,elapsed=spin&&Number.isFinite(Number(spin.currentTime))?Number(spin.currentTime):0;
+ const phase=((elapsed%duration)+duration)%duration/duration;
+ const angle=phase*360;
+ const tilt=phase<=.48?(phase/.48)*5:((1-phase)/.52)*5;
+ if(spin)spin.cancel();
+ const from=`perspective(400px) rotateY(${angle}deg) rotateZ(${tilt}deg)`;
+ const to=`perspective(400px) rotateY(${angle+360}deg) rotateZ(0deg)`;
+ mark.style.animation='none';mark.style.transform=from;mark.style.backgroundColor='#FF6B2C';
+ if(!mark.animate){mark.style.transform=to;mark.style.backgroundColor='#0A9C82';mark.classList.add('is-confirmed');return Promise.resolve()}
+ const finish=mark.animate([
+  {transform:from,backgroundColor:'#FF6B2C'},
+  {transform:to,backgroundColor:'#0A9C82'}
+ ],{duration:900,easing:'cubic-bezier(.22,.8,.25,1)',fill:'forwards'});
+ return new Promise(resolve=>{finish.onfinish=()=>{mark.style.transform=to;mark.style.backgroundColor='#0A9C82';mark.classList.add('is-confirmed');finish.cancel();resolve()};finish.oncancel=resolve});
+}
 async function runOrchardSwitch(chosen){
  if(!chosen||!U)return;
  const target=String(chosen.name||'your orchard');
@@ -2245,9 +2316,9 @@ async function runOrchardSwitch(chosen){
  const title=overlay.querySelector('.orchard-transition-title'),note=overlay.querySelector('.orchard-transition-note'),mark=overlay.querySelector('.orchard-transition-mark');
  if(title)title.textContent='You’re now in';
  if(note)note.textContent='Your records are ready.';
- if(mark)mark.classList.add('is-confirmed');
+ await finishOrchardSwitchMark(mark);
  overlay.classList.add('is-arrived');
- await new Promise(resolve=>setTimeout(resolve,1050));overlay.classList.add('is-leaving');
+ await new Promise(resolve=>setTimeout(resolve,750));overlay.classList.add('is-leaving');
  setTimeout(()=>overlay.remove(),420);
 }
 async function switchOrchard(){
@@ -2832,8 +2903,9 @@ const deep=getComputedStyle(document.documentElement).getPropertyValue('--deep')
    and the active app background surface on all other pages (including dark mode). */
 if(window.matchMedia&&window.matchMedia('(max-width:899px)').matches){
   const onHome=document.body.classList.contains('mobile-home-view');
+  const onWelcome=!!document.querySelector('.st');
   const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#E6EFEC';
-  m.setAttribute('content',onHome?deep:bg);return
+  m.setAttribute('content',(onHome||onWelcome)?deep:bg);return
 }
 const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('out')){m.setAttribute('content',deep);return}
 const t=themeNow(),dark=t==='dark'||(t==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);m.setAttribute('content',dark?'#0a1718':'#e6efec')};
@@ -2841,7 +2913,7 @@ syncThemeColor();
 try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeNow()==='auto')syncThemeColor()})}catch(e){}
 function setTheme(t){try{if(t==='auto'){localStorage.removeItem('hortlog.theme');document.documentElement.removeAttribute('data-theme')}else{localStorage.setItem('hortlog.theme',t);document.documentElement.setAttribute('data-theme',t)}}catch(e){}syncThemeColor()}
 const themeCard=()=>{const t=themeNow();return card('var(--note)',`<h2>Appearance</h2><div class="acts">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(x=>`<button class="btn ${t===x[0]?'':'alt'}" data-th="${x[0]}">${x[1]}</button>`).join('')}</div><p class="hint" style="margin:6px 0 0">Auto follows this device.</p>`)};
-const APP_VER='v124',WHATS_NEW=['Onboarding now helps you add a real first orchard entry.','Your first entry is based on the goal you selected.','The simulated practice log has been replaced with a real record.','The new-orchard setup and orchard list refinements remain in place.'],TOUR=[];
+const APP_VER='v125',WHATS_NEW=['Settings back now returns to the Settings overview.','Orchard switching finishes in one smooth turn, changing to green as it stops.','Your orchard list now sits with orchard access and shows every orchard you belong to.','The first-log and setup steps have been refined.'],TOUR=[];
 function showNew(){if($('#wnq'))return;seen.ver=APP_VER;wr(SK,seen);const e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'wnq',className:'ov'}));
 e.innerHTML=`<div class="box cut"><h2>What’s new in ${APP_VER}</h2><ul style="margin:6px 0 10px;padding-left:20px;font-weight:600">${WHATS_NEW.map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ul><div class="acts">${TOUR.length?'<button class="btn" id="wnt">Show me how</button>':''}<button class="btn${TOUR.length?' alt':''}" id="wnok">Got it</button></div></div>`;
 $('#wnok').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove()};if($('#wnt'))$('#wnt').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove();openTour()}}
@@ -3112,8 +3184,8 @@ else if(OBW.s==='orch'){h=`<h2 class="ob3-h">What is your orchard <i>called?</i>
 else if(OBW.s==='blocks'){const tiles=n=>Array.from({length:n},(_,k)=>`<span class="ob3-tile" style="animation-delay:${Math.min(k,12)*40}ms">Block ${k+1}</span>`).join('');h=`<h2 class="ob3-h">How many <i>blocks</i> do you have?</h2><p class="ob3-p">You can add or rename them any time.</p><div class="ob3-step"><button id="obm1" aria-label="Fewer blocks">−</button><b id="obn">${OBW.nb}</b><button id="obp1" aria-label="More blocks">+</button></div><div class="ob3-tiles" id="obt">${tiles(OBW.nb)}</div>`;after=()=>{const set=n=>{OBW.nb=Math.max(1,Math.min(30,n));obSave();$('#obn').textContent=OBW.nb;$('#obt').innerHTML=tiles(OBW.nb)};$('#obm1').onclick=()=>set(OBW.nb-1);$('#obp1').onclick=()=>set(OBW.nb+1)}}
 else if(OBW.s==='blockDetails'){const count=Math.max(1,Math.min(30,+OBW.nb||1));let blockValidationAttempted=false;h=`<div class="ob-block-top"><h2 class="ob3-h">A little about <i>${count===1?'the block':'each block'}.</i></h2><button type="button" class="lnk" id="obblockskip">Skip for now</button></div><p class="ob3-p">Choose the variety, planted area and growing method for each block.</p><p id="obm" class="hint ob-block-msg"></p><div class="ob-block-grid">${Array.from({length:count},(_,ix)=>{const n=ix+1,v=OBW.blockInfo[n]||{};return `<section class="ob-block-detail"><b>Block ${n}</b><div class="ob-block-fields"><label>Variety<select data-obvar="${n}"><option value="">Choose variety</option>${ZESPRI_VARIETIES.map(q=>`<option value="${q.code}" ${v.variety===q.code?'selected':''}>${esc(q.name+' — '+q.brand)}</option>`).join('')}</select></label><label>Hectares<input type="number" min="0" step="0.01" data-obha="${n}" value="${esc(v.hectares??'')}" placeholder="e.g. 2.4"></label><label>Growing method<select data-obgm="${n}"><option value="">Choose method</option>${ZESPRI_GROWING_METHODS.map(q=>`<option value="${q.code}" ${v.growingMethod===q.code?'selected':''}>${esc(q.code+' — '+q.name)}</option>`).join('')}</select></label></div><small class="ob-block-error" hidden>Choose a variety, hectares and growing method.</small></section>`}).join('')}</div>`;const saveBlockInputs=()=>{document.querySelectorAll('#auth [data-obvar]').forEach(el=>{const n=el.dataset.obvar;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{variety:el.value})});document.querySelectorAll('#auth [data-obha]').forEach(el=>{const n=el.dataset.obha;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{hectares:el.value})});document.querySelectorAll('#auth [data-obgm]').forEach(el=>{const n=el.dataset.obgm;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{growingMethod:el.value})});obSave()};const validateBlockCard=card=>{if(!card)return true;const fields=[{el:card.querySelector('[data-obvar]'),valid:el=>!!el.value.trim()},{el:card.querySelector('[data-obha]'),valid:el=>el.value.trim()!==''&&Number(el.value)>0},{el:card.querySelector('[data-obgm]'),valid:el=>!!el.value.trim()}];const missing=fields.filter(f=>!f.el||!f.valid(f.el));const anyEntered=fields.some(f=>f.el&&String(f.el.value||'').trim()!=='');card.classList.toggle('invalid',missing.length>0&&!anyEntered);card.classList.toggle('incomplete',missing.length>0&&anyEntered);fields.forEach(f=>{const label=f.el&&f.el.closest('label');if(label)label.classList.toggle('field-invalid',!f.el||!f.valid(f.el))});const er=card.querySelector('.ob-block-error');if(er){er.hidden=missing.length===0;er.textContent=anyEntered?(missing.length===1?'Complete the highlighted field.':'Complete the highlighted fields.'):'Add the block details, or use Skip for now.'}return missing.length===0};chk=()=>{saveBlockInputs();blockValidationAttempted=true;let ok=true;document.querySelectorAll('#auth .ob-block-detail').forEach(card=>{if(!validateBlockCard(card))ok=false});if(!ok)nm('Complete the highlighted fields, or use Skip for now.');else nm('');return ok};after=()=>{const vars=[...document.querySelectorAll('#auth [data-obvar]')],areas=[...document.querySelectorAll('#auth [data-obha]')],methods=[...document.querySelectorAll('#auth [data-obgm]')],refreshCard=card=>{if(blockValidationAttempted)validateBlockCard(card)};vars.forEach(el=>el.onchange=()=>{const n=el.dataset.obvar;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{variety:el.value});obSave();refreshCard(el.closest('.ob-block-detail'));nm('')});areas.forEach(el=>el.oninput=()=>{const n=el.dataset.obha;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{hectares:el.value});obSave();refreshCard(el.closest('.ob-block-detail'));nm('')});methods.forEach(el=>el.onchange=()=>{const n=el.dataset.obgm;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{growingMethod:el.value});obSave();refreshCard(el.closest('.ob-block-detail'));nm('')});const sk=$('#obblockskip');if(sk)sk.onclick=()=>{saveBlockInputs();OBW.blockDetailsSkipped=true;go(1)}}}
 else if(OBW.s==='firstjob'){
- const goal=obFirstGoal(),example=obFirstExample();
- h=`<div class="ob3-first-job"><p class="ob3-k">YOUR FIRST REAL LOG</p><h2 class="ob3-h">Make your <i>first minute count.</i></h2><p class="ob3-p">You said you want to ${esc(goal)}. Let’s put one real job or observation into Hortlog.</p><label class="ob3-first-job-label" for="obfirstjob">What needs doing or recording?</label><input id="obfirstjob" type="text" maxlength="240" autocomplete="off" placeholder="${esc(example)}" value="${esc(OBW.firstJob||'')}"><p id="obm" class="hint">Use your own words. We’ll add this as your first record after setup. You can skip it for now.</p></div>`;
+ const example=obFirstExample();
+ h=`<section class="ob3-first-job-card"><div class="ob3-first-job-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 4 28 16 16 28 4 16 16 4Z"/><path d="M10 16h12M16 10v12"/></svg></div><p class="ob3-k">YOUR FIRST LOG</p><h2 class="ob3-h">Let’s add your <i>first record.</i></h2><p class="ob3-p">Start with a real job or observation you want to keep track of. We’ll save it in your orchard so it’s there when you need it.</p><label class="ob3-first-job-label" for="obfirstjob">What would you like to record?</label><input id="obfirstjob" type="text" maxlength="240" autocomplete="off" placeholder="${esc(example)}" value="${esc(OBW.firstJob||'')}"><p id="obm" class="ob3-first-job-help">This becomes a real orchard record, not a demo. You can skip it and add one later.</p></section>`;
  cta=String(OBW.firstJob||'').trim()?'Use this as my first log':'Skip for now';
  chk=()=>{OBW.firstJob=($('#obfirstjob')&&$('#obfirstjob').value||'').trim();obSave();return true};
  after=()=>{const f=$('#obfirstjob'),b=$('#obnext');if(f){f.oninput=()=>{OBW.firstJob=f.value.trim();obSave();if(b)b.textContent=OBW.firstJob?'Use this as my first log':'Skip for now'};f.onkeydown=ev=>{if(ev.key==='Enter')$('#obnext').click()}}};
@@ -3131,7 +3203,7 @@ else if(OBW.s==='build'){
   if(complete){setProgress(100);if(next){next.disabled=false;next.textContent='Continue'}return}
   if(next){next.disabled=true;next.textContent='Setting up…'}
   let pc=0;
-  const tick=()=>{if(OBW.s!=='build')return;pc=Math.min(100,pc+Math.round(1+Math.random()*13));setProgress(pc);if(pc>=100){OBW.seedlingDone=true;obSave();queueAnalyticsMilestone('onboarding_step_completed','build');obLater(()=>{if(OBW.s==='build')showOnb()},220);return}obLater(tick,Math.random()<.25?450+Math.random()*500:70+Math.random()*340)};
+  const tick=()=>{if(OBW.s!=='build')return;pc=Math.min(100,pc+Math.round(1+Math.random()*13));setProgress(pc);if(pc>=100){OBW.seedlingDone=true;obSave();queueAnalyticsMilestone('onboarding_step_completed','build');if(next){next.disabled=false;next.textContent='Continue';next.setAttribute('aria-label','Continue');}return}obLater(tick,Math.random()<.25?450+Math.random()*500:70+Math.random()*340)};
   obLater(tick,500)
  }
 }
@@ -3267,7 +3339,7 @@ $('#nps').onclick=async()=>{const p=$('#np').value;if(p.length<6){$('#am').textC
 try{const r=await sb.auth.updateUser({password:p});if(r.error){$('#am').textContent=r.error.message;return}mode='in';const a=$('#auth');if(a)a.remove();showSuccess({title:'Password changed.',sub:'You are logged in and ready to go.',cta:'Continue'});if(!U){const s=await sb.auth.getSession();if(s.data.session)await enter(s.data.session.user)}}catch(x){$('#am').textContent='Could not reach the server.'}};return}
 if(mode==='up'){showOnb();return}
 if(mode==='start'){e.innerHTML=`<div class="st"><div id="orchard-reel" class="st-art" aria-hidden="true">${stArt(stReelColumns())}</div><div class="st-tx"><a class="st-logo lgl" href="home.html" aria-label="Hortlog home page">Hort<i>log</i></a><h2>Save hours <i>on orchard records.</i></h2><p>Say it once in the orchard. Hortlog files it, and your audit pack is ready when you need it.</p><button class="btn" id="a-up">Get started</button><button class="btn sec" id="a-cont">Login</button></div></div>`;
-stBind(e);$('#a-cont').onclick=()=>{if(U){e.remove();render();return}mode='in';showAuth()};$('#a-up').onclick=()=>{mode='up';OBdir=1;showAuth()};return}
+stBind(e);syncThemeColor();$('#a-cont').onclick=()=>{if(U){e.remove();render();return}mode='in';showAuth()};$('#a-up').onclick=()=>{mode='up';OBdir=1;showAuth()};return}
 e.innerHTML=`<div class="box cut"><h2><a class="lgl" href="home.html" aria-label="Hortlog home page">Hort<i>log</i></a></h2><p>${mode==='in'?'Log in to your orchard notebook.':'Create your account.'}</p><input id="em" type="email" placeholder="Email" autocomplete="email"><div style="height:10px"></div><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="${mode==='in'?'current-password':'new-password'}">${mode==='up'?'<div style="height:10px"></div><input id="fn" type="text" placeholder="Your name" autocomplete="name"><div style="height:10px"></div><select id="rl" style="width:100%" aria-label="Your role"><option value="">Your role…</option><option value="manager">Manager</option><option value="supervisor">Supervisor</option><option value="worker">Orchard worker</option><option value="contractor">Contractor</option><option value="other">Other</option></select><input id="rlo" type="text" placeholder="Your role (for example: packhouse)" style="display:none;margin-top:10px"><p class="hint" style="margin:6px 0 0">Owners and managers set up the orchard. Everyone else is invited by email.</p>':''}<div id="am" class="hint"></div><div class="acts"><button class="btn" id="ago">${mode==='in'?'Log in':'Sign up'}</button><button class="btn alt" id="asw">${mode==='in'?'Create account':'I have an account'}</button></div><button class="btn" id="agg" type="button" style="width:100%;margin-top:10px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>${mode==='in'?'<button class="btn alt fgp" id="afg" type="button">Forgot your password?</button>':''}</div>`;
 const msg=t=>{const m=$('#am');m.textContent=netMsg(t);m.classList.remove('warn')};const rlS=$('#rl');if(rlS)rlS.onchange=()=>{$('#rlo').style.display=rlS.value==='other'?'block':'none'};
 $('#asw').onclick=()=>{const em=$('#em').value.trim();mode=mode==='in'?'up':'in';suStep=1;OBdir=1;showAuth();$('#em').value=em;setTimeout(()=>{const t=$(em?'#pw':'#em');if(t)t.focus()},50)};
@@ -3739,7 +3811,7 @@ const orchardDetailsCard=()=>{
   const creator=String(x.created_by_name||x.creator_name||(creatorMember&&creatorMember.full_name)||x.full_name||'').trim()||'Not recorded';
   return `<button class="settings-orchard-row${active?' is-current':''}" type="button" data-orchard-switch-id="${esc(String(x.orchard_id))}" ${active?'aria-current="page" disabled':''}><span class="settings-orchard-row-main"><b>${esc(x.name||'Untitled orchard')}</b><small>Your role: ${esc(role)}</small><small>Created by: ${esc(creator)}</small></span><span class="settings-orchard-row-state">${active?'CURRENT':'OPEN →'}</span></button>`;
  }).join('');
- return ROLES?card('var(--soft)',`<h2>Your details & orchard access</h2><div class="settings-current-orchard"><span><small>CURRENT ORCHARD</small><b>${esc(o.name||'This orchard')}</b><em>Your role: ${esc(RLAB[R()]||'Member')}</em></span>${ORCH.length>1?'<button class="settings-switch-orchard" type="button" data-orchard-switch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3M17 4l3 3-3 3M7 14l-3 3 3 3"/></svg>Switch orchard</button>':''}</div>${isMgr()?'<div class="settings-add-orchard-row"><div><b>Another orchard?</b><small>Create a separate orchard with its own blocks, records and team.</small></div><button class="btn alt" id="add-orchard" type="button">+ Add another orchard</button></div>':''}<section class="settings-orchard-directory" aria-label="Your orchards"><h3>Your orchards</h3><div class="settings-orchard-list">${orchardRows}</div></section><div class="settings-field"><label>Your name<input id="tmy" type="text" value="${esc(me.full_name||'')}" placeholder="Your name" autocomplete="name"></label><small id="tmy-save-status" class="settings-helptext" role="status" aria-live="polite">Changes save automatically.</small></div><div class="settings-access-row"><div><b>${esc(o.name||'This orchard')}</b><small>Your role: ${esc(RLAB[R()]||'Member')}</small></div><div class="acts"><button class="btn alt" id="tleave">Leave orchard</button>${R()==='owner'?'<button class="btn alt danger-outline" id="tdel">Delete orchard…</button>':''}</div></div>`):'';
+ return ROLES?card('var(--soft)',`<h2>Your details & orchard access</h2><div class="settings-current-orchard"><span><small>CURRENT ORCHARD</small><b>${esc(o.name||'This orchard')}</b><em>Your role: ${esc(RLAB[R()]||'Member')}</em></span>${ORCH.length>1?'<button class="settings-switch-orchard" type="button" data-orchard-switch><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3M17 4l3 3-3 3M7 14l-3 3 3 3"/></svg>Switch orchard</button>':''}</div>${isMgr()?'<div class="settings-add-orchard-row"><div><b>Another orchard?</b><small>Create a separate orchard with its own blocks, records and team.</small></div><button class="btn alt" id="add-orchard" type="button">+ Add another orchard</button></div>':''}<div class="settings-field"><label>Your name<input id="tmy" type="text" value="${esc(me.full_name||'')}" placeholder="Your name" autocomplete="name"></label><small id="tmy-save-status" class="settings-helptext" role="status" aria-live="polite">Changes save automatically.</small></div><div class="settings-access-row"><div><b>${esc(o.name||'This orchard')}</b><small>Your role: ${esc(RLAB[R()]||'Member')}</small></div><div class="acts"><button class="btn alt" id="tleave">Leave orchard</button>${R()==='owner'?'<button class="btn alt danger-outline" id="tdel">Delete orchard…</button>':''}</div></div><section class="settings-orchard-directory" aria-label="All your orchards"><h3>All your orchards</h3><p class="settings-orchard-intro">Every orchard you belong to. Tap another one to switch.</p><div class="settings-orchard-list">${orchardRows}</div></section>`):'';
 };
 function openAddOrchard(){
  if(!U||!ROLES||!isMgr()){toast('Only orchard owners and managers can create another orchard.');return}
@@ -4479,7 +4551,7 @@ chipSave();const settingsNavScroll=view==='settings'?($('#main .settings-nav')?.
 if(AI){const l=await AI.limits().catch(()=>null);canImg=!!(l&&l.images)}render()}catch(e){}})();
 render();
 boot();
-(function hortlogBackGuard(){const appUrl=location.href;const keepHere=()=>{try{history.pushState(Object.assign({},history.state||{},{hortlogBackGuard:true}),'',appUrl)}catch(e){}};keepHere();window.addEventListener('popstate',()=>{let handled=false;try{if(U){const overlays=[...document.querySelectorAll('.ov,.signon-overlay')].filter(el=>getComputedStyle(el).display!=='none'&&el.getAttribute('aria-hidden')!=='true');const activeOverlay=overlays[overlays.length-1];if(activeOverlay){const close=activeOverlay.querySelector('#sgclose,#sgcancel,#gx,#sign-preview-close,#signed-pdf-close,#se-close,#se-cancel,[data-close]');if(close)close.click();else if(activeOverlay.id==='sg-modal'&&typeof activeOverlay._hide==='function')activeOverlay._hide();else activeOverlay.remove();handled=true}else if(view==='settings'){setSub=null;setView('home');handled=true}else if(view==='records'&&(recForm||recFolder!=='all')){recForm=false;recFolder='all';render();handled=true}else if(view==='blocks'&&blk!=null){blk=null;render();handled=true}if(handled){keepHere();return}return}if(['up','in','sent','reset'].includes(mode)){mode='start';showAuth()}else if($('#auth')&&mode==='start'){showAuth()}}catch(e){}keepHere()})})();
+(function hortlogBackGuard(){const appUrl=location.href;const keepHere=()=>{try{history.pushState(Object.assign({},history.state||{},{hortlogBackGuard:true}),'',appUrl)}catch(e){}};keepHere();window.addEventListener('popstate',()=>{let handled=false;try{if(U){const overlays=[...document.querySelectorAll('.ov,.signon-overlay')].filter(el=>getComputedStyle(el).display!=='none'&&el.getAttribute('aria-hidden')!=='true');const activeOverlay=overlays[overlays.length-1];if(activeOverlay){const close=activeOverlay.querySelector('#sgclose,#sgcancel,#gx,#sign-preview-close,#signed-pdf-close,#se-close,#se-cancel,[data-close]');if(close)close.click();else if(activeOverlay.id==='sg-modal'&&typeof activeOverlay._hide==='function')activeOverlay._hide();else activeOverlay.remove();handled=true}else if(view==='settings'&&setSub){setSub=null;render();window.scrollTo(0,0);handled=true}else if(view==='settings'){setView('home');handled=true}else if(view==='records'&&(recForm||recFolder!=='all')){recForm=false;recFolder='all';render();handled=true}else if(view==='blocks'&&blk!=null){blk=null;render();handled=true}if(handled){keepHere();return}return}if(['up','in','sent','reset'].includes(mode)){mode='start';showAuth()}else if($('#auth')&&mode==='start'){showAuth()}}catch(e){}keepHere()})})();
 function reveal(){const sp=document.getElementById('splash');if(sp){sp.className='out';setTimeout(()=>{sp.remove();document.body.classList.remove('boot');syncThemeColor()},400)}}
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl&&!($('#q')&&$('#q').value)){rl=true;location.reload()}});
 window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{}))}
@@ -5137,7 +5209,7 @@ main>.bp.block-detail-layout{grid-column:1/-1!important;display:grid!important;g
 #orchard-switch-transition.is-visible{opacity:1;visibility:visible}
 #orchard-switch-transition .orchard-transition-content{width:min(560px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(12px) scale(.96);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 #orchard-switch-transition.is-visible .orchard-transition-content{transform:translateY(0) scale(1)}
-#orchard-switch-transition .orchard-transition-mark{width:82px;height:82px;display:grid;place-items:center;background:#FF6B2C;color:#fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));animation:hortlog-orchard-turn 1.15s cubic-bezier(.35,.05,.2,1) infinite;transform-style:preserve-3d;margin-bottom:8px}
+#orchard-switch-transition .orchard-transition-mark{width:82px;height:82px;display:grid;place-items:center;background:#FF6B2C;color:#fff;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));animation:hortlog-orchard-turn 1.15s linear infinite;transform-style:preserve-3d;margin-bottom:8px}
 #orchard-switch-transition .orchard-transition-mark svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #orchard-switch-transition .orchard-transition-mark.is-confirmed{animation:none;background:#0A9C82;transform:scale(1.08)}
 #orchard-switch-transition .orchard-transition-kicker{margin:0;color:#FFD23F;font:800 13px/1 Barlow,sans-serif;letter-spacing:.16em}
@@ -5456,7 +5528,7 @@ input[type="checkbox"]:checked::after{border-left-color:var(--deep)!important;bo
 
 <style id="hortlog-ipad-v2-final-overrides">
 /* Keep the onboarding role artwork in the approved Hortlog palette. */
-#auth.ob-onboarding .surole .em svg.hd .shirt{fill:#FFD23F!important;stroke:#0F3D3E!important;stroke-width:1.55!important;opacity:1!important}
+#auth.ob-onboarding .surole .em svg.hd .shirt{fill:#FF6B2C!important;stroke:#0F3D3E!important;stroke-width:1.55!important;opacity:1!important}
 #auth.ob-onboarding .surole .em svg.hd .accent{fill:#FF6B2C!important;stroke:#FF6B2C!important;stroke-width:1.8!important}
 #auth.ob-onboarding .surole .em svg.hd .gold{stroke:#FF6B2C!important;stroke-width:2.9!important;opacity:1!important;transform:translateY(-1px)}
 #auth.ob-onboarding .surole .em svg.hd .ac{stroke:#FF6B2C!important}
