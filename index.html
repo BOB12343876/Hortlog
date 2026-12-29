@@ -2188,6 +2188,102 @@ header::before,header::after{display:none!important;content:none!important}
 .settings-orchard-row:focus-visible{outline:3px solid rgba(255,107,44,.4);outline-offset:3px}
 /* v123: the unreliable orchard-created overlay and arrow animation have been removed. */
 </style>
+
+<style id="hortlog-v129-mobile-refinements">
+/* Use a single, stable Hortlog teal across the phone's top/status area. */
+@media(max-width:899px){
+  html,body{background:var(--bg)}
+  header{background:#0F3D3E!important;padding-top:calc(10px + env(safe-area-inset-top,0px))!important;transition:none!important}
+  header::after{display:none!important;content:none!important;background:none!important;clip-path:none!important}
+  header::before{display:none!important}
+}
+/* Voice activity: keep the red recording state and bring back a visible moving line pattern. */
+#mic{position:relative;overflow:hidden;isolation:isolate}
+#mic.live{background:var(--psa)!important;background-image:none!important;animation:none!important}
+#mic.live::after{content:"";position:absolute;top:0;bottom:0;left:-42%;width:42%;z-index:0;pointer-events:none;opacity:.9;
+  background:repeating-linear-gradient(90deg,transparent 0 5px,rgba(255,255,255,.92) 5px 7px,transparent 7px 13px);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 88%,transparent 100%);
+  animation:hortlogMicSweep 1.15s linear infinite}
+#mic.live svg,#mic.live span{position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+@keyframes hortlogMicSweep{from{left:-42%}to{left:100%}}
+@media(prefers-reduced-motion:reduce){#mic.live::after{animation:none}}
+/* Type first: the text field fills the row until there is something to send. */
+#log .qr{display:flex;align-items:stretch;gap:0;transition:gap .24s cubic-bezier(.2,.75,.25,1)}
+#log #q{flex:1 1 100%;width:100%;min-width:0;transition:width .24s cubic-bezier(.2,.75,.25,1),flex-basis .24s cubic-bezier(.2,.75,.25,1)}
+#log #go{flex:0 0 0;width:0;min-width:0;margin:0;padding:0;opacity:0;overflow:hidden;pointer-events:none;transform:translateX(10px) scale(.8);background:#0F3D3E!important;color:#fff!important;border:0;border-radius:0!important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));display:grid;place-items:center;transition:flex-basis .24s cubic-bezier(.2,.75,.25,1),width .24s cubic-bezier(.2,.75,.25,1),opacity .18s ease,transform .24s cubic-bezier(.2,.75,.25,1)}
+#log .qr.has-text{gap:8px}
+#log .qr.has-text #q{flex:1 1 auto;width:calc(100% - 56px)}
+#log .qr.has-text #go{flex:0 0 48px;width:48px;height:auto;opacity:1;pointer-events:auto;transform:translateX(0) scale(1);font-size:32px;line-height:1}
+@media(max-width:899px){#log .qr.has-text #go{flex-basis:50px;width:50px}}
+/* Mobile block list: every block gets a proper full-width tile, whether it has imagery or not. */
+@media(max-width:899px){
+  .tiles.mas{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important;width:100%!important}
+  .tiles.mas .tcol{display:contents!important}
+  .tiles.mas .tw2{width:100%!important;margin:0!important;min-width:0!important}
+  .tiles.mas .tile{display:flex!important;position:relative!important;width:100%!important;min-height:clamp(190px,27vh,270px)!important;height:auto!important;aspect-ratio:auto!important;box-sizing:border-box!important;align-items:flex-end!important;padding:20px!important;overflow:hidden!important}
+  .tiles.mas .tile:not(.ti){background:var(--card)!important;color:var(--ink)!important;border:1px solid rgba(15,61,62,.12)!important}
+  .tiles.mas .tile .tx{position:relative;z-index:2;width:100%}
+  .tiles.mas .tile:not(.ti) .tx b{color:var(--ink)!important}
+}
+/* A guided block setup dialog with an unboxed close action. */
+#bcfg .block-start-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
+#bcfg .block-start-head h2{margin:2px 0 0}
+#bcfg .block-start-close{flex:none;width:36px;height:36px;padding:0;border:0;background:transparent;color:var(--deep);font:400 32px/1 Barlow,sans-serif;cursor:pointer}
+#bcfg .block-weather-optional{display:grid;gap:6px;margin:12px 0;color:var(--ink)}
+#bcfg .block-weather-optional input{width:100%;box-sizing:border-box}
+/* Map steps stay in one overlay rather than dropping the grower back onto the Blocks page. */
+#mapov.map-wizard-stage{color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.map-wizard-head{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;flex:none;padding:14px 18px;background:#0F3D3E;color:#fff}
+.map-wizard-head .map-wizard-step{grid-column:1;color:#FFD23F;font:800 11px/1 Barlow,sans-serif;letter-spacing:.13em}
+.map-wizard-head>b{grid-column:1;font:800 26px/1.05 'Barlow Condensed',sans-serif;color:#fff}
+.map-wizard-x{grid-column:2;grid-row:1/3;align-self:center;width:38px;height:38px;border:0;background:transparent;color:#fff;font:400 32px/1 Barlow,sans-serif;cursor:pointer}
+.map-wizard-copy{display:grid;gap:4px;padding:12px 18px 10px;background:var(--card);border-bottom:1px solid var(--map)}
+.map-wizard-copy>b{font:800 17px/1.2 Barlow,sans-serif;color:var(--ink)}
+.map-wizard-copy>span{font:500 13px/1.4 Barlow,sans-serif;color:var(--soft)}
+.map-search-row{display:flex;align-items:center;gap:9px;padding:12px 14px;background:var(--bg)}
+.map-search-box{display:flex;align-items:center;gap:9px;flex:1;min-width:0;min-height:48px;padding:0 10px 0 13px;background:var(--card);border:1px solid #B8CBC5;box-shadow:0 1px 3px rgba(11,31,32,.06)}
+.map-search-box>svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round}
+.map-search-box input{flex:1;min-width:0;width:100%;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:10px 0!important;color:var(--ink)!important;font:600 15px Barlow,sans-serif}
+.map-search-box button{width:36px;height:36px;display:grid;place-items:center;border:0;background:var(--deep);color:#fff;flex:none}
+.map-search-box button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.map-location-button{width:48px;height:48px;display:grid;place-items:center;flex:none;background:var(--card);color:var(--deep);border:1px solid #B8CBC5}
+.map-location-button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.map-wizard-map{flex:1 1 auto;min-height:220px;background:#d7e1de}
+.map-wizard-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--map)}
+.map-wizard-status{flex:1;min-width:0;color:var(--soft);font:600 12px/1.35 Barlow,sans-serif}
+.map-wizard-preview{flex:1 1 auto;min-height:180px;display:flex;align-items:center;justify-content:center;padding:10px 14px;overflow:auto;background:var(--bg)}
+.map-wizard-preview .img,.map-wizard-stage #adjov>.img{display:block;width:100%;max-height:48vh;object-fit:contain;background:#152c2d;touch-action:pan-y}
+.map-wizard-footer .btn{flex:none;white-space:nowrap}
+.map-wizard-stage #adjov{position:static!important;display:block!important;flex:1 1 auto;min-height:0;overflow:auto;margin:0!important;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))!important;background:var(--bg)!important;color:var(--ink)!important;border:0!important;box-shadow:none!important}
+.map-wizard-stage #adjov .adjh{position:static!important;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:0;background:transparent;color:var(--ink)}
+.map-wizard-stage #adjov .adjh span{font:700 14px/1.3 Barlow,sans-serif;color:var(--ink)}
+.map-wizard-stage #adjov>.img{width:100%;max-height:38vh}
+.map-wizard-stage #adjov .ar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:9px 0;padding:9px;background:var(--card);border:1px solid var(--map)}
+.map-wizard-stage #adjov .ar>span{flex:0 0 100%;font:700 12px Barlow,sans-serif;color:var(--soft)}
+.map-wizard-stage #adjov .ar .btn{min-height:36px;padding:7px 11px;font-size:15px}
+@media(max-width:899px){
+ .map-wizard-head{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+ .map-wizard-copy{padding-inline:14px}
+ .map-wizard-footer{flex-wrap:wrap}
+ .map-wizard-footer .map-wizard-status{flex-basis:100%}
+ .map-wizard-footer .btn{width:100%}
+ .map-wizard-stage #adjov .adjh{position:sticky!important;top:0;z-index:3;background:var(--bg)!important;padding:6px 0}
+}
+/* Remove the duplicate mobile block overview caption and give all block tiles equal weight. */
+@media(max-width:899px){.block-page-header{background:transparent!important;border:0!important;padding:8px 2px!important;margin:0 0 10px!important;border-radius:0!important}.block-page-header .block-eyebrow{font-size:11px}.block-page-header p{display:none!important}}
+/* Records page controls: aligned actions and a simple plus for folder creation. */
+.export-info{width:34px;height:34px;min-width:34px;display:inline-grid;place-items:center;margin-left:6px;border:1px solid var(--map);background:var(--card);color:var(--deep);font:800 16px/1 Barlow,sans-serif;cursor:pointer}
+.folder-add-icon{width:38px;min-width:38px;height:36px;padding:0!important;display:inline-grid!important;place-items:center;font:800 25px/1 Barlow,sans-serif!important;color:var(--hot)!important}
+@media(max-width:899px){
+ .rfhead{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%}
+ .rfhead-left{display:flex!important;flex:1 1 0!important;min-width:0!important}
+ .rfhead-left #rftog{width:100%!important;min-width:0!important;min-height:44px!important;white-space:nowrap!important}
+ .rfhead-left .rcount{display:none!important}
+ .rfhead>#addr{flex:0 0 auto!important;min-width:112px!important;min-height:44px!important;white-space:nowrap!important;padding-inline:12px!important}
+ .export-info{width:34px;height:34px;min-width:34px;display:inline-grid;place-items:center;margin-left:6px;border:1px solid var(--map);background:var(--card);color:var(--deep);font:800 16px/1 Barlow,sans-serif;cursor:pointer}
+}
+</style>
 </head><body><div class="top"><div class="in"><span class="lg">Hort<i>log</i></span></div></div><main id="m"><p class="s">Loading…</p></main>`;var F=function page(T,U){var $=function(s){return document.querySelector(s)},m=$('#m');
 function say(t,h){m.innerHTML='<div class="card"><h1>'+h+'</h1><p>'+t+'</p></div>'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -2307,7 +2403,7 @@ const sb=window.supabase.createClient(SB_URL,SB_KEY);
 const VAPID_PUBLIC='BCfJDZtvSsJ70BqWbqitJ3C53ctfzCnZgPQHzvDroznZcFsiRa8GzSWxWrq4IMN32cPhaLeThuO83wyI2c4jgNw';
 const KEY='hortlog.v1',BK='hortlog.blocks',SK='hortlog.seen';
 const CATS={psa:['PSA','--psa'],dead:['Dead vine','--dead'],buy:['To buy','--buy'],todo:['To do','--todo'],crew:['Crew jobs','--crew'],meet:['Meetings','--bio'],spray:['Spray','--spray'],rec:['Record','--note'],note:['Note','--note']};
-const VER='v128',NEWS=['Quick Actions opens the camera, microphone and type-to-log panel.','Your orchard list has clearer orchard-by-orchard controls.','Spray records can use the current time, fetch weather automatically and calculate total spray volume from hectares.','New orchard creation has a letter-mark animation.'];
+const VER='v129',NEWS=['Mobile home now adapts its greeting to one or multiple orchards.','Quick logging, voice feedback and mobile block cards have been refined.','Block imagery setup is now a guided map, boundary and row-alignment flow.','Mobile records controls are cleaner and easier to reach.'];
 const NUM={one:1,two:2,three:3,four:4};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2846,9 +2942,12 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;maybeI
 window.addEventListener('appinstalled',()=>{track('pwa_installed');dp=null;seen.instAt=9e15;wr(SK,seen);const e=$('#instq');if(e)e.remove()});
 const modalBusy=()=>!!document.querySelector('.ov,#upd,#ob,#setup,#coach,#recintro,#auth,#mxo,#rcp,#cau,#sux');
 const busy=()=>!!document.querySelector('#upd,#bcfg,#fq,#iq,#ob,#setup,#bizq,#perm,#spq,#cap,#nbq,#prodq,#rn,#recintro,#coach,#delq,#legal,#instq,#nudge,#edq,#wq,#orq,#spw,#bkq,#nmq,#invq,#wnq,#bpq,#ppq,#plq,#mapov,#sux');
-function showBlockCfg(n){if($('#bcfg'))return;const b=B[n],e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'bcfg',className:'ov'}));
-e.innerHTML=`<div class="box cut"><h2>Set up ${esc(bn(n))}</h2><p>How big is this block? If it is not the same all the way across, enter the average.</p><div class="edf"><label>Rows in this block<input id="cr" type="number" min="1" value="${b.rows||60}"></label><label>Bays per row<input id="cb" type="number" min="1" value="${b.bays||30}"></label></div><p class="hint" style="margin:6px 0 12px">A bay is the gap between two posts along a row.</p><div class="acts"><button class="btn" id="cn">Next: add imagery</button></div></div>`;
-$('#cn').onclick=()=>{b.rows=Math.max(1,parseInt($('#cr').value,10)||60);b.bays=Math.max(1,parseInt($('#cb').value,10)||30);b.cfg=true;saveB();e.remove();dropN=n;render();window.scrollTo(0,0);toast('Now add your imagery. Open Maps, take a screenshot of your block, and upload it.')}}
+function showBlockCfg(n){
+ if($('#bcfg'))return;const b=B[n]=B[n]||{rows:60,bays:30},e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'bcfg',className:'ov'}));
+ e.innerHTML=`<div class="box cut block-start-dialog" role="dialog" aria-modal="true" aria-labelledby="bcfg-title"><div class="block-start-head"><div><span class="settings-eyebrow">BLOCK SETUP</span><h2 id="bcfg-title">Set up ${esc(bn(n))}</h2></div><button class="block-start-close" id="bcfg-x" type="button" aria-label="Close">×</button></div><p>First, add the basic dimensions. Then Hortlog will help you find the aerial view for this block.</p><div class="edf"><label>Rows in this block<input id="cr" type="number" min="1" value="${b.rows||60}"></label><label>Bays per row<input id="cb" type="number" min="1" value="${b.bays||30}"></label></div><p class="hint" style="margin:6px 0 12px">A bay is the gap between two posts along a row.</p><label class="block-weather-optional">Weather location (optional)<input id="cfgweather" type="text" value="${esc(b.weatherAddress||'')}" placeholder="Nearby road, town or address"></label><p class="hint">Hortlog can also use the centre of the aerial view you choose to find historical weather.</p><div class="acts"><button class="btn" id="cn">Find block on map →</button></div></div>`;
+ const close=()=>e.remove();$('#bcfg-x').onclick=close;
+ $('#cn').onclick=()=>{const rows=Math.max(1,parseInt($('#cr').value,10)||60),bays=Math.max(1,parseInt($('#cb').value,10)||30);b.rows=rows;b.bays=bays;b.cfg=true;const wa=String($('#cfgweather')?.value||'').trim();if(wa)b.weatherAddress=wa;else delete b.weatherAddress;saveB();e.remove();blk=n;showMapPick()};
+}
 function showFertAsk(id){const it=items.find(x=>x.id===id);if(!it||$('#fq'))return;const e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'fq',className:'ov'}));
 e.innerHTML=`<div class="box cut"><h2>Spray or fertiliser?</h2><p>“${esc(it.t)}”<br>Should this be filed as a spray, a fertiliser, or both?</p><div class="acts"><button class="btn" data-fk="spray">Spray</button><button class="btn" data-fk="fert">Fertiliser</button><button class="btn alt" data-fk="both">Both</button></div></div>`;
 e.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{it.fk=b.dataset.fk;save();e.remove();render();toast('Filed under '+(it.fk==='both'?'Spray diary and Fertiliser':it.fk==='fert'?'Fertiliser':'Spray diary')+'.');if(it.prod&&!seen.prodq&&!((B[0]&&B[0].products)||[]).some(p=>p.n.toLowerCase()===it.prod.toLowerCase()))setTimeout(()=>showProd(it.prod),400)})}
@@ -2947,23 +3046,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkSpra
 setInterval(()=>{if(U&&ROLES&&!document.hidden)alertsRefresh()},300000);
 (function(){try{var t=localStorage.getItem('hortlog.theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();
 const themeNow=()=>{try{return localStorage.getItem('hortlog.theme')||'auto'}catch(e){return 'auto'}};
-const syncThemeColor=()=>{const m=document.querySelector('meta[name="theme-color"]');if(!m)return;
-const deep=getComputedStyle(document.documentElement).getPropertyValue('--deep').trim()||'#0f3d3e';
-/* On phones, match the system/browser strip to the active page: green on Home,
-   and the active app background surface on all other pages (including dark mode). */
-if(window.matchMedia&&window.matchMedia('(max-width:899px)').matches){
-  const onHome=document.body.classList.contains('mobile-home-view');
-  const onWelcome=!!document.querySelector('.st');
-  const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#E6EFEC';
-  m.setAttribute('content',(onHome||onWelcome)?deep:bg);return
-}
-const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('out')){m.setAttribute('content',deep);return}
-const t=themeNow(),dark=t==='dark'||(t==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);m.setAttribute('content',dark?'#0a1718':'#e6efec')};
+const syncThemeColor=()=>{const m=document.querySelector('meta[name="theme-color"]');if(!m)return;const deep=getComputedStyle(document.documentElement).getPropertyValue('--deep').trim()||'#0f3d3e';if(window.matchMedia&&window.matchMedia('(max-width:899px)').matches){m.setAttribute('content',deep);return}const sp=document.getElementById('splash');if(sp&&!sp.classList.contains('out')){m.setAttribute('content',deep);return}const t=themeNow(),dark=t==='dark'||(t==='auto'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);m.setAttribute('content',dark?'#0a1718':'#e6efec')};
 syncThemeColor();
 try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeNow()==='auto')syncThemeColor()})}catch(e){}
 function setTheme(t){try{if(t==='auto'){localStorage.removeItem('hortlog.theme');document.documentElement.removeAttribute('data-theme')}else{localStorage.setItem('hortlog.theme',t);document.documentElement.setAttribute('data-theme',t)}}catch(e){}syncThemeColor()}
 const themeCard=()=>{const t=themeNow();return card('var(--note)',`<h2>Appearance</h2><div class="acts">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(x=>`<button class="btn ${t===x[0]?'':'alt'}" data-th="${x[0]}">${x[1]}</button>`).join('')}</div><p class="hint" style="margin:6px 0 0">Auto follows this device.</p>`)};
-const APP_VER='v128',WHATS_NEW=['Quick Actions opens the camera, microphone and type-to-log panel.','Your orchard list has clearer orchard-by-orchard controls.','Spray records can use the current time, fetch weather automatically and calculate total spray volume from hectares.','New orchard creation has a letter-mark animation.'],TOUR=[];
+const APP_VER='v129',WHATS_NEW=['Mobile home now adapts its greeting to one or multiple orchards.','Quick logging, voice feedback and mobile block cards have been refined.','Block imagery setup is now a guided map, boundary and row-alignment flow.','Mobile records controls are cleaner and easier to reach.'],TOUR=[];
 function showNew(){if($('#wnq'))return;seen.ver=APP_VER;wr(SK,seen);const e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'wnq',className:'ov'}));
 e.innerHTML=`<div class="box cut"><h2>What’s new in ${APP_VER}</h2><ul style="margin:6px 0 10px;padding-left:20px;font-weight:600">${WHATS_NEW.map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ul><div class="acts">${TOUR.length?'<button class="btn" id="wnt">Show me how</button>':''}<button class="btn${TOUR.length?' alt':''}" id="wnok">Got it</button></div></div>`;
 $('#wnok').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove()};if($('#wnt'))$('#wnt').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove();openTour()}}
@@ -3613,7 +3701,7 @@ if(photo){if(it.c==='rec'){recCat=RMAP[it.rc]||it.rc;recFolder=it.rf;setView('re
 const loc=it.ab?' → All blocks':it.b?` → ${bn(it.b)}${it.r?' row '+it.r:''}${it.y?' bay '+it.y:''}`:'';
 const undoLogged=()=>{items=items.filter(i=>i.id!==it.id);save();render()}; if(opts&&opts.viaVoice){const toastEl=$('#toast');if(toastEl)toastEl.style.display='none';showTalkFilesIt(it,opts.spokenText||text,undoLogged)}else toast('Logged: '+CATS[it.c][0]+loc+(it.due?' · '+dayLabel(it.due):'')+(it.d&&it.c==='spray'?' · in Records':''),undoLogged);
 const deferPrompt=opts&&opts.viaVoice?6200:0;if(deferPrompt)setTimeout(()=>maybeNotifAsk(),deferPrompt);else maybeNotifAsk();if(it.b&&!B[it.b]&&!askedBlk[it.b]){askedBlk[it.b]=1;setTimeout(()=>askBlock(it.b),500+deferPrompt)}else if((it.c==='psa'||it.c==='dead')&&!it.b&&!it.ab&&bl().length)setTimeout(()=>showBlockPick(it.id),500+deferPrompt);else if((it.c==='psa'||it.c==='dead')&&it.b&&!it.r&&it.mx==null&&B[it.b]&&B[it.b].img)setTimeout(()=>showPlacePin(it.id),600+deferPrompt);else if(it.ask2==='spraydone')setTimeout(()=>showSprayDone(it.id),500+deferPrompt);else if(it.ask==='induct')setTimeout(()=>showIndAsk(it.id),500+deferPrompt);else if(it.c==='spray'&&it.d&&!it.sprayAt)setTimeout(()=>showEdit(it.id),500+deferPrompt);else if(it.c==='spray'&&it.d&&fertKind(it)==='ask')setTimeout(()=>showFertAsk(it.id),500+deferPrompt);else if(it.c==='spray'&&!it.prod&&fertKind(it)!=='ask')setTimeout(()=>showProdPick(it.id),700+deferPrompt);else if(it.c==='spray'&&it.prod&&!seen.prodq&&!((B[0]&&B[0].products)||[]).some(p=>p.n.toLowerCase()===it.prod.toLowerCase()))setTimeout(()=>showProd(it.prod),700+deferPrompt);else if((it.c==='todo'||it.c==='crew')&&ROLES&&canBlk()&&MEMBERS.length>1)setTimeout(()=>showAssignAsk(it.id),700+deferPrompt);else if((it.c==='todo'||it.c==='crew')&&ROLES&&isMgr()&&MEMBERS.length<2)setTimeout(showJobsTeam,900+deferPrompt)}
-function sendQ(){const v=$('#q').value;$('#q').value='';$('#q').placeholder='Type, or use your keyboard mic';$('#log').classList.remove('open');$('#mobilePlus').setAttribute('aria-expanded','false');$('#plus').setAttribute('aria-expanded','false');const nav=$('#mobileNav');if(nav)nav.classList.remove('quick-open');add(v)}
+function sendQ(){const v=$('#q').value;$('#q').value='';syncQuickText();$('#q').placeholder='Type, or use your keyboard mic';$('#log').classList.remove('open');$('#mobilePlus').setAttribute('aria-expanded','false');$('#plus').setAttribute('aria-expanded','false');const nav=$('#mobileNav');if(nav)nav.classList.remove('quick-open');add(v)}
 $('#q').onkeydown=e=>{if(e.key==='Enter')sendQ()};$('#go').onclick=sendQ;
 function toast(m,fn,label){const t=$('#toast');t.innerHTML='<span>'+esc(m)+'</span>'+(fn?'<button id="un">'+(label||'UNDO')+'</button>':'');t.style.display='flex';
 if(fn)$('#un').onclick=()=>{fn();t.style.display='none'};
@@ -3627,6 +3715,7 @@ function fixIn(x){return x.replace(/\b(and|an|end)\s+(?=(?:block|blocks|row|bay|
 const liveTxt=()=>{const f=curFin,i=curInt,nf=norm(f),ni=norm(i);let t;if(!i)t=f;else if(!f)t=i;else if(ni.startsWith(nf))t=i;else if(nf.includes(ni))t=f;else t=f+' '+i;return fixMowWords(fixIn(collapseRep((base+' '+t).replace(/\s+/g,' ').trim())))};
 let lastVoice={n:'',ts:0},restarts=0;
 function micUI(on){$('#mic').classList.toggle('live',on);$('#ml').textContent=on?'Listening… tap to finish':'Tap and speak'}
+function syncQuickText(){const q=$('#q'),row=q&&q.closest('.qr');if(row)row.classList.toggle('has-text',!!String(q.value||'').trim())}if($('#q')){['input','change','keyup'].forEach(ev=>$('#q').addEventListener(ev,syncQuickText));syncQuickText()}
 function armSil(ms){clearTimeout(silT);silT=setTimeout(()=>stopRec(),ms)}
 function stopRec(){listening=false;clearTimeout(silT);clearTimeout(maxT);if(rec){try{rec.stop()}catch(e){finishRec()}}else finishRec()}
 function finishRec(){const t=liveTxt();listening=false;clearTimeout(silT);clearTimeout(maxT);rec=null;base=curFin=curInt='';micUI(false);const nt=norm(t);if(t&&nt===lastVoice.n&&Date.now()-lastVoice.ts<8000){return}if(t){lastVoice={n:nt,ts:Date.now()};add(t,null,null,{viaVoice:true,spokenText:t})}else if(!micErr)toast('Heard nothing. Type it, or use your keyboard mic.')}
@@ -4120,7 +4209,7 @@ const overdue=items.filter(i=>!i.d&&i.due&&i.due<T&&!(i.wk&&T<=i.wk)).sort((a,b)
 const recent=items.filter(i=>Number(i.id)>1e12&&(i.d||['note','psa','dead','rec'].includes(i.c))&&!(i.due&&i.due>T&&!i.d)).sort((a,b)=>b.id-a.id).slice(0,2);
 const blockCount=bl().length,hr=d.getHours(),greeting=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',firstName=myFullName().trim().split(/\s+/)[0];
 const weekday=d.toLocaleDateString('en-NZ',{weekday:'long'}),month=d.toLocaleDateString('en-NZ',{month:'long'}),n=d.getDate(),suffix=n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th';
-const dateLine=`${weekday} the ${n}${suffix} of ${month}`;
+const dateLine=`${weekday} the ${n}${suffix} of ${month}`,multiOrchard=!!(ROLES&&ORCH.length>1),homeOrchardLine=multiOrchard?`<p class="mh-sub">Working in ${esc(currentOrchardName())}${orchardSwitchButton()}</p>`:'';
 const alerts=alertBar();
 const attentionLine=overdue.length
   ?`<button class="mh-attention-link" type="button" data-home-nav="overdue"><span class="mh-attention-mark"></span><span>${overdue.length} task${overdue.length===1?'':'s'} need attention</span></button>`
@@ -4142,7 +4231,7 @@ const recentRows=recent.map(i=>{
   return `<div class="mh-activity-row"><span class="sq" style="background:var(${(CATS[i.c]||CATS.note)[1]})"></span><span class="mh-activity-copy"><b>${esc(recentTitle(i))}</b><small>${esc(meta)}</small></span></div>`;
 }).join('');
 return `<div class="mobile-home">
-  <section class="mh-welcome"><div class="mh-welcome-head"><div class="mh-welcome-copy"><div class="mh-date">${dateLine}</div><h2>${greeting}${firstName?', '+esc(firstName):''}</h2><p class="mh-sub">${ROLES&&currentOrchardName()?'Working in '+esc(currentOrchardName())+orchardSwitchButton():'Your orchard at a glance.'}</p></div></div></section>
+  <section class="mh-welcome"><div class="mh-welcome-head"><div class="mh-welcome-copy"><div class="mh-date" style="${multiOrchard?'display:none':''}">${dateLine}</div><h2>${greeting}${firstName?', '+esc(firstName):''}</h2>${homeOrchardLine}</div></div></section>
   ${yearWrappedBanner()}
   ${alerts?`<section class="mh-alerts" aria-label="Orchard alerts">${alerts}</section>`:''}
   <section class="mh-panel mh-work"><span class="mh-stripe" style="background:var(--hot)"></span><h2 class="mh-panel-title">Today's work</h2><div class="mh-work-summary"><div class="mh-due-count"><b>${due.length}</b><span>due</span></div><span class="mh-work-divider"></span>${attentionLine}</div><button class="mh-panel-link" type="button" data-home-nav="today">View today's tasks →</button></section>
@@ -4269,10 +4358,10 @@ function applySprayWeatherOverrides(weather,overrides){if(!weather||!overrides||
 
 function recHtml(){if(isContractor())return tip('records')+contractorLockPanel('Records are private','Your orchard manager has restricted access to orchard records and compliance documents.','records');const all=recRows(),cat=all.filter(r=>r.rc===recCat),F=fold(recCat),rows=exRows(),dr=recDraft;
 let s=tip('records')+brandStrip()+demoFor('records',!recRows().length)+'<div class="rec"><div class="recl">'+`<div class="rlabel">Category</div><div class="chips catrow wrap">${Object.keys(RC).filter(k=>k!=='sf'||seesSpray()).map(k=>`<button class="chip ${recCat===k?'on':''}" data-rc="${k}"><span class="sq" style="background:${RC[k][1]}"></span>${RC[k][0]} ${all.filter(r=>r.rc===k).length}</button>`).join('')}${canBlk()?'<button class="chip" id="addc">+ Add</button><button class="chip" id="renc" aria-label="Rename this category">✎ Rename</button>':''}</div>`+'<div class="aud">'+(canExp()?auditCard():'')+'</div>' ;s+='</div><div class="recr">';
-s+=`<div class="rlabel">Folder in ${esc(RC[recCat][0])}</div><div class="chips wrap"><button class="chip ${recFolder==='all'?'on':''}" data-rf="all">All</button>${F.map(f=>`<button class="chip ${recFolder===f?'on':''}" data-rf="${esc(f)}">${esc(f)} ${cat.filter(r=>r.rf===f).length}</button>`).join('')}${canBlk()?'<button class="chip" id="addf">+ Folder</button>':''}</div>`;
+s+=`<div class="rlabel">Folder in ${esc(RC[recCat][0])}</div><div class="chips wrap"><button class="chip ${recFolder==='all'?'on':''}" data-rf="all">All</button>${F.map(f=>`<button class="chip ${recFolder===f?'on':''}" data-rf="${esc(f)}">${esc(f)} ${cat.filter(r=>r.rf===f).length}</button>`).join('')}${canBlk()?'<button class="chip folder-add-icon" id="addf" type="button" aria-label="Add folder" title="Add folder">+</button>':''}</div>`;
 const fon=!!(recF.from||recF.to||recF.b||recF.q);
 s+=`<div class="rfhead"><div class="rfhead-left"><button class="btn alt" id="rftog" aria-expanded="${recFiltOpen?'true':'false'}">${recFiltOpen?'Hide filters':'Advanced filters'}${fon?' (on)':''}</button><div class="rcount">${rows.length} record${rows.length===1?'':'s'}${fon?' (filtered)':''}</div></div>${canWrite()&&(recCat!=='sf'||seesSpray())?'<button class="btn" id="addr">+ Add record</button>':''}</div><div class="rfilt${recFiltOpen?' open':''}"><label>From<input type="date" data-rfl="from" value="${recF.from}"></label><label>To<input type="date" data-rfl="to" value="${recF.to}"></label><label>Block<select data-rfl="b"><option value="">All blocks</option>${bl().map(n=>`<option value="${n}" ${recF.b===String(n)?'selected':''}>${esc(bn(n))}</option>`).join('')}</select></label><label class="grow2">Search<input type="text" data-rfl="q" placeholder="Product, details…" value="${esc(recF.q)}"></label>${fon?'<button class="btn alt" id="rfclr">Clear filters</button>':''}</div>`;
-s+=`<div class="acts">${canExp()&&recCat==='vine'?'<button class="btn" id="vtl">Timeline PDF</button>':''}${canExp()&&recCat==='sf'&&(recFolder==='all'||recFolder==='Spray diary')?'<button class="btn" id="zespri-spray-export" type="button">Download Zespri CSV</button><span class="hint">Downloads a CSV in Zespri’s exact 26-column spray-lines layout. Check blank fields before uploading.</span>':''}</div>`;
+s+=`<div class="acts">${canExp()&&recCat==='vine'?'<button class="btn" id="vtl">Timeline PDF</button>':''}${canExp()&&recCat==='sf'&&(recFolder==='all'||recFolder==='Spray diary')?'<button class="btn" id="zespri-spray-export" type="button">Download Zespri CSV</button><button class="export-info" id="export-info" type="button" aria-label="About this export" title="Downloads Zespri’s 26-column spray-lines CSV. Check blank fields before uploading.">i</button>':''}</div>`;
 if(recForm)s+=`<div id="record-add-overlay" class="record-add-overlay" role="dialog" aria-modal="true" aria-label="Add a record"><div class="record-add-panel">${card(RC[recCat][1],`<div class="record-add-head"><h2>Add a record</h2><button class="x" id="rcancel" type="button" aria-label="Close">×</button></div><label class="record-add-type"><span>Record type</span><select id="rctype">${Object.keys(RC).filter(k=>k!=='sf'||seesSpray()).map(k=>`<option value="${esc(k)}" ${k===recCat?'selected':''}>${esc(RC[k][0])}</option>`).join('')}</select></label><div class="acts"><select id="rf2">${F.map(f=>`<option ${f===(dr.rf||(recFolder!=='all'?recFolder:F[0]))?'selected':''}>${esc(f)}</option>`).join('')}</select><input id="rd" type="date" value="${dr.rd||iso(new Date())}"><select id="rb"><option value="">Choose block</option>${bl().map(n=>`<option value="${n}" ${String(dr.rb)===String(n)?'selected':''}>${esc(bn(n))}</option>`).join('')}</select></div>${recCat==='sf'?`<p class="hint">Orchard: ${esc((B[0]||{}).biz||'Not set')} · KPIN: ${esc((B[0]||{}).kpin||'Not set')} · Block: ${esc(dr.rb?bn(+dr.rb):'Choose your block above')}.</p>${(B[0]||{}).kpin?'':`<label>Your orchard Zespri KPIN<input id="rkpin" type="text" value="${esc(dr.kpin||'')}" placeholder="Enter KPIN once" autocomplete="off" required></label><p class="hint">We'll save this to Business settings so you won't need to enter it again.</p>`}<div class="pair"><label>Application time <input id="rtm" type="time" value="${esc(dr.tm||'')}" required></label><label>Product name <input id="rprod" type="text" value="${esc(dr.prod||'')}" placeholder="Product trade name" required></label></div><div class="pair"><label>Product rate <input id="rrate" type="text" value="${esc(dr.rate||'')}" placeholder="e.g. 2 L/ha"></label><label>Water rate (L/ha) <input id="rwaterRate" type="text" value="${esc(dr.waterRate||dr.water||lookupWater(dr.prod)||'')}" placeholder="e.g. 1000"></label></div><div class="pair"><label>Total product used <input id="ramount" type="text" value="${esc(dr.amount||'')}" placeholder="e.g. 12 L"></label><label>Total spray volume (litres) <input id="rlitres" type="number" inputmode="decimal" step="0.1" value="${esc(dr.litres||'')}" placeholder="Calculated from water rate and hectares"></label></div><p class="spray-edit-calculation" id="rlitrescalc">Total spray volume calculates from the water rate and selected block hectares.</p>${sprayFieldsMarkup('r',dr)}<div class="pair"><label>Wind speed (km/h) <input id="rwind" type="number" inputmode="decimal" step="0.1" value="${esc(dr.wind??'')}" placeholder="Loading from weather"></label><label>Wind direction (°) <input id="rwinddir" type="number" inputmode="decimal" step="1" min="0" max="360" value="${esc(dr.winddir??'')}" placeholder="Loading from weather"></label></div><div class="pair"><label>Temperature (°C) <input id="rtemp" type="number" inputmode="decimal" step="0.1" value="${esc(dr.temp??'')}" placeholder="Loading from weather"></label><label>Humidity (%) <input id="rhumidity" type="number" inputmode="decimal" step="1" min="0" max="100" value="${esc(dr.humidity??'')}" placeholder="Loading from weather"></label></div><label>Drift and boundary mitigation measures <input id="rdrift" type="text" value="${esc(dr.drift||'')}" placeholder="e.g. shelter, buffer zones, windward controls"></label><p class="hint">Weather is fetched automatically for the application time and selected block. You can check or adjust the values above.</p><p class="spray-edit-status" id="rweatherstatus">Choose a block and application time to fetch weather automatically.</p>`:''}${recCat==='sf'?'':`<div style="padding:0 0 6px"><input id="rt" type="text" placeholder="Details" value="${esc(dr.t||'')}"></div>`}<div class="acts"><button class="btn alt" id="rph">${recPhoto?'Change photo':'Add photo'}</button>${recPhoto?'<img class="thumb" src="'+recPhoto+'" alt="Photo">':''}<button class="btn" id="rsave">Save record</button></div>`)}</div></div>`;
 const sfc=recCat==='sf';if(recCat==='compliance'&&canBlk())s+=signCard();if(recCat==='vine')s+=vineCard();
 const selectedRows=selectedRecRows().length+selectedSignRows().length;s+=`<div class="record-bulk-bar" id="record-bulk-bar" style="${selectedRows?'':'display:none'}"><span><b id="record-bulk-count">${selectedRows}</b> selected across folders</span><div class="acts"><button class="btn" id="record-bulk-pdf" type="button">Download selected PDFs</button><button class="btn alt" id="record-bulk-clear" type="button">Clear selection</button></div></div>`;
@@ -4429,25 +4518,44 @@ for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const u=LINZ_URL.replace('{z}',zz
 const got=await Promise.all(jobs);let ok=0;got.forEach(t=>{if(t.im){g.drawImage(t.im,t.x*256-nw.x,t.y*256-nw.y);ok++}});
 if(!ok)throw new Error('The map pictures did not load.');
 const sc=Math.min(1,900/Math.max(w,h)),c2=document.createElement('canvas');c2.width=Math.round(w*sc);c2.height=Math.round(h*sc);c2.getContext('2d').drawImage(cv,0,0,c2.width,c2.height);return c2}
-async function showMapPick(){if(!blk||$('#mapov'))return;const n=blk;
-const e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'mapov'}));
-e.style.cssText='position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
-e.innerHTML=`<div style="background:var(--deep);color:#fff;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b class="hd" style="font-size:24px;flex:1;min-width:130px">Find ${esc(bn(n))}</b><button class="btn alt" id="mpx" style="min-height:44px">Cancel</button></div><div style="padding:8px 10px;display:flex;gap:8px;flex-wrap:wrap"><input id="mps" type="text" placeholder="Search an address or place" style="flex:1;min-width:160px"><button class="btn alt" id="mpg" style="min-height:44px">Search</button><button class="btn alt" id="mpl" style="min-height:44px">My location</button></div><div id="mpmap" style="flex:1;min-height:0;background:#222"></div><div style="padding:8px 10px"><p class="hint" id="mpm" style="margin:0 0 6px">Zoom in until the block fills the screen, then tap Use this view.</p><div class="acts"><button class="btn" id="mpu">Use this view</button></div></div>`;
-$('#mpx').onclick=()=>{if(e._map)e._map.remove();e.remove()};
-try{await loadLeaflet()}catch(x){$('#mpm').textContent='The map needs a signal to load. Try again with signal, or upload a screenshot instead.';$('#mpu').disabled=true;return}
-let v={lat:-39,lng:175.5,z:5};try{v=Object.assign(v,JSON.parse(localStorage.getItem('hortlog.mapview')||'{}'))}catch(x){}
-const map=L.map('mpmap',{zoomControl:true,maxZoom:21}).setView([v.lat,v.lng],v.z);e._map=map;
-const tl=L.tileLayer(LINZ_URL,{attribution:LINZ_ATTR,maxZoom:21,maxNativeZoom:21,crossOrigin:'anonymous'}).addTo(map);
-let bad=0;tl.on('tileerror',()=>{if(++bad===4)$('#mpm').textContent='Some map pictures did not load. The LINZ key may have expired, so tell your admin. You can still upload a screenshot.'});
-setTimeout(()=>map.invalidateSize(),60);
-$('#mpg').onclick=async()=>{const q=$('#mps').value.trim();if(!q)return;$('#mpm').textContent='Searching…';try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=nz&q='+encodeURIComponent(q)),j=await r.json();if(j&&j[0]){map.setView([+j[0].lat,+j[0].lon],17);$('#mpm').textContent='Zoom in until the block fills the screen, then tap Use this view.'}else $('#mpm').textContent='Nothing found. Try a nearby road or town.'}catch(x){$('#mpm').textContent='Search needs a signal.'}};
-$('#mps').onkeydown=ev=>{if(ev.key==='Enter')$('#mpg').click()};
-$('#mpl').onclick=()=>{if(!navigator.geolocation){$('#mpm').textContent='This phone cannot share its location.';return}navigator.geolocation.getCurrentPosition(p=>map.setView([p.coords.latitude,p.coords.longitude],18),()=>{$('#mpm').textContent='Could not get your location. Check the location setting for this site.'},{enableHighAccuracy:true,timeout:15000})};
-$('#mpu').onclick=async()=>{if(map.getZoom()<15){$('#mpm').textContent='Zoom in closer first, so the block fills the screen.';return}$('#mpu').disabled=true;$('#mpm').textContent='Saving the picture…';
-try{const c=await grabMap(map),img=c.toDataURL('image/jpeg',.7),ct=map.getCenter();
-try{localStorage.setItem('hortlog.mapview',JSON.stringify({lat:ct.lat,lng:ct.lng,z:map.getZoom()}))}catch(x){}
-const o=B[n]||{};B[n]={rows:o.rows,bays:o.bays,img,w:c.width,h:c.height,poly:null,src:'linz',weatherPoint:{lat:ct.lat,lon:ct.lng,source:'map-centre'}};saveB();map.remove();e.remove();blk=n;drawing=n;pts=[];render();window.scrollTo(0,0)}
-catch(x){$('#mpu').disabled=false;$('#mpm').textContent=/Zoom in/.test(x.message)?x.message:'The map picture could not be saved on this phone. Please upload a screenshot instead.'}}}
+async function showMapPick(){
+ if(!blk||$('#mapov'))return;const n=blk,e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'mapov',className:'map-wizard-stage'}));
+ e.style.cssText='position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+ let map=null;const close=()=>{try{if(map)map.remove()}catch(x){}e.remove();drawing=null;pts=[];strPrev=null;imgOpen=false;imgSet=false;render()};
+ const header=(step,title)=>`<div class="map-wizard-head"><span class="map-wizard-step">STEP ${step} OF 3</span><b>${title}</b><button class="map-wizard-x" id="mapwiz-close" type="button" aria-label="Close block setup">×</button></div>`;
+ const edgeStage=()=>{
+  e.innerHTML=header(2,'Mark the block edges')+`<div class="map-wizard-copy"><b>Tap around the outside of your block.</b><span>This outline is a visual guide for pins and rows. It is not a surveyed boundary or an area measurement.</span></div><div class="map-wizard-preview">${imgSvg(n,true)}</div><div class="map-wizard-footer"><button class="btn alt" id="mapwiz-back">← Back to map</button><button class="btn" id="mapwiz-next">Next: line up rows →</button></div>`;
+  $('#mapwiz-close').onclick=close;$('#mapwiz-back').onclick=()=>{drawing=null;pts=[];try{e.remove()}catch(x){}showMapPick()};
+  const svg=e.querySelector('#bsvg');if(svg)svg.onclick=ev=>{const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;pts.push([Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height))]);edgeStage()};
+  $('#mapwiz-next').onclick=async()=>{if(pts.length<3){toast('Tap at least three corners around the block.');return}const b=B[n];b.poly=pts.map(p=>p.slice());b.orig=null;drawing=null;pts=[];saveB();$('#mapwiz-next').disabled=true;try{await applyRot(n,0,{grid:false});await straighten(n);rowStage()}catch(x){toast('The block image could not be prepared. Please try again.');$('#mapwiz-next').disabled=false}};
+ };
+ const rowStage=()=>{
+  e.innerHTML=header(3,'Line up the rows')+`<div class="map-wizard-copy"><b>Hortlog has tried to straighten the image.</b><span>Check the dashed guide lines against the orchard rows. Use the controls if they need adjusting, then finish.</span></div>${adjPanel(n)}`;
+  $('#mapwiz-close').onclick=close;
+  const redraw=()=>{const svg=e.querySelector('#adjov #bsvg');if(svg)svg.outerHTML=imgSvg(n,false)};
+  e.querySelectorAll('[data-adj]').forEach(btn=>btn.onclick=()=>{adjGrid(n,btn.dataset.adj);redraw();saveB()});
+  const rotate=async deg=>{await applyRot(n,(B[n].ang||0)+deg);redraw();saveB()};
+  const bind=(id,fn)=>{const el=e.querySelector('#'+id);if(el)el.onclick=fn};
+  bind('rotl5',()=>rotate(-5));bind('rotl',()=>rotate(-1));bind('rotr',()=>rotate(1));bind('rotr5',()=>rotate(5));
+  bind('orient',()=>{B[n].landscape=!B[n].landscape;refit(n);redraw()});
+  bind('flipx',()=>{B[n].flipX=!B[n].flipX;saveB();redraw()});bind('flipy',()=>{B[n].flipY=!B[n].flipY;saveB();redraw()});
+  bind('adjreset',()=>{refit(n);redraw()});
+  bind('strok',()=>{strPrev=null;imgOpen=false;imgSet=false;drawing=null;pts=[];B[n].cfg=true;saveB();e.remove();blk=n;render();window.scrollTo(0,0);toast(bn(n)+' block setup saved.')});
+ };
+ const mapStage=async()=>{
+  e.innerHTML=header(1,'Find the block view')+`<div class="map-wizard-copy"><b>Move and zoom to the aerial view you want to use.</b><span>This step only chooses the photo view. You are not drawing an outline or measuring the block yet. The map centre is also saved as the starting weather location.</span></div><div class="map-search-row"><div class="map-search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="mps" type="text" placeholder="Search address or place" aria-label="Search address or place"><button id="mpg" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14 0M13 5l7 7-7 7"/></svg></button></div><button class="map-location-button" id="mpl" type="button" aria-label="Find my location" title="Find my location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg></button></div><div id="mpmap" class="map-wizard-map"></div><div class="map-wizard-footer"><span class="map-wizard-status" id="mpm">Pan and zoom until the block is centred in the view.</span><button class="btn" id="mpu">Use this view →</button></div>`;
+  $('#mapwiz-close').onclick=close;
+  try{await loadLeaflet()}catch(x){$('#mpm').textContent='The map needs an internet connection. Please try again.';$('#mpu').disabled=true;return}
+  let v={lat:-39,lng:175.5,z:5};try{v=Object.assign(v,JSON.parse(localStorage.getItem('hortlog.mapview')||'{}'))}catch(x){}
+  map=L.map('mpmap',{zoomControl:true,maxZoom:21}).setView([v.lat,v.lng],v.z);e._map=map;
+  const tl=L.tileLayer(LINZ_URL,{attribution:LINZ_ATTR,maxZoom:21,maxNativeZoom:21,crossOrigin:'anonymous'}).addTo(map);let bad=0;tl.on('tileerror',()=>{if(++bad===4&&$('#mpm'))$('#mpm').textContent='Some aerial tiles could not load. Check your connection and try again.'});setTimeout(()=>map.invalidateSize(),80);
+  const search=async()=>{const q=String($('#mps')?.value||'').trim();if(!q)return;$('#mpm').textContent='Searching…';try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=nz&q='+encodeURIComponent(q)),j=await r.json();if(j&&j[0]){map.setView([+j[0].lat,+j[0].lon],17);$('#mpm').textContent='Found a place. Adjust the map to frame your block.'}else $('#mpm').textContent='No match found. Try a nearby road or town.'}catch(x){$('#mpm').textContent='Search needs an internet connection.'}};
+  $('#mpg').onclick=search;$('#mps').onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();search()}};
+  $('#mpl').onclick=()=>{if(!navigator.geolocation){$('#mpm').textContent='This device cannot share its location.';return}$('#mpm').textContent='Finding your location…';navigator.geolocation.getCurrentPosition(p=>{map.setView([p.coords.latitude,p.coords.longitude],18);$('#mpm').textContent='Location found. Adjust the map to frame your block.'},()=>{$('#mpm').textContent='Could not get your location. Check the browser permission.'},{enableHighAccuracy:true,timeout:15000})};
+  $('#mpu').onclick=async()=>{if(map.getZoom()<15){$('#mpm').textContent='Zoom in closer to the orchard before using this view.';return}$('#mpu').disabled=true;$('#mpm').textContent='Saving aerial view…';try{const c=await grabMap(map),img=c.toDataURL('image/jpeg',.82),ct=map.getCenter(),o=B[n]||{};try{localStorage.setItem('hortlog.mapview',JSON.stringify({lat:ct.lat,lng:ct.lng,z:map.getZoom()}))}catch(x){}B[n]={...o,img,w:c.width,h:c.height,poly:null,grid:null,orig:null,poly0:null,skipGrid:false,src:'linz',weatherPoint:{lat:ct.lat,lon:ct.lng,source:'map-centre'}};saveB();map.remove();map=null;drawing=n;dmode='poly';pts=[];edgeStage()}catch(x){$('#mpu').disabled=false;$('#mpm').textContent=/Zoom in/.test(x.message)?x.message:'The aerial view could not be saved. Please try again.'}};
+ };
+ mapStage();
+}
 function imagery(n){const b=B[n]||{};if(ROLES&&!canBlk())return b.img&&b.poly?card('var(--deep)','<h2>Imagery</h2>'+imgSvg(n,false)+(b.src==='linz'&&!(imgDone(n)&&!imgOpen)?'<details class="imagery-credit"><summary>Imagery credits</summary><p>'+LINZ_ATTR+'</p></details>':'')).replace('class="card cut"','class="card cut imgcard"'):'';let s;
 if(!b.img)s=`<p style="margin:4px 0 10px">Add real imagery of this block. Choose it on the map, then you will mark the edges and roughly where the rows run.</p><div class="acts"><button class="btn" id="mapimg">Choose on map</button><button class="btn alt" id="newimg">Upload screenshot</button></div>`;
 else if(drawing===n)s=`<p class="hint" style="margin:0 0 8px">${dmode==='poly'?'Tap the corners of your block, going around the edge. You need at least 3.':'Tap 3 points: 1) the start of the first row, 2) the end of that same row, 3) the start of the last row.'}</p>`+imgSvg(n,true)+`<div class="acts"><button class="btn" id="finish">${dmode==='poly'&&!b.grid?'Next':'Done'}</button><button class="btn" id="undopt">Undo point</button><button class="btn" id="cancel">Cancel</button></div>`;
@@ -4462,6 +4570,8 @@ function blockPage0(n){
 const b=B[n]||{},all=items.filter(i=>inBlk(i,n)),op=all.filter(i=>!i.d),dated=op.filter(i=>i.due).sort((a,c)=>a.due<c.due?-1:1),und=op.filter(i=>!i.due),sp=all.filter(i=>i.c==='spray'&&i.d),
 canManage=!ROLES||canBlk(),def=zespriDefaultBlock(n),varietyCode=b.zespriVariety||def.variety||'',variety=ZESPRI_VARIETIES.find(v=>v.code===varietyCode),
 area=b.hectares!=null&&b.hectares!==''?Number(b.hectares):null,meta=[variety?variety.brand+' · '+variety.name:'Variety not set',b.zespriGrowingMethod||def.gm?'GM '+(b.zespriGrowingMethod||def.gm):'Growing method not set'].filter(Boolean),
+mobileBlockContext=window.innerWidth<900?(ORCH.length>1?esc(currentOrchardName()||'ORCHARD'):''):'BLOCK OVERVIEW · '+esc(currentOrchardName()||'ORCHARD'),
+mobileBlockSubtitle=window.innerWidth<900?'':`${esc(bn(n))}${meta.length?' · '+meta.map(esc).join(' · '):''}`,
 imageHtml=imagery(n),
 summary=`<section class="block-stat-row" aria-label="Block at a glance">
  <div class="block-stat"><span>Area</span><b>${area!=null&&Number.isFinite(area)?esc(String(area))+' ha':'—'}</b></div>
@@ -4480,7 +4590,7 @@ settingsHtml=canManage?`<details class="block-settings-panel card cut" id="block
  </div>
  </details>`:'';
 return `<button class="back" data-blk="0">← All blocks</button>
-<div class="block-page-header"><div class="block-page-title-wrap"><span class="block-eyebrow">BLOCK OVERVIEW · ${esc(currentOrchardName()||'ORCHARD')}</span><div class="block-heading-line"><h1 id="bname">${esc(bn(n))}</h1>${canManage?'<button class="block-rename" id="rnb" type="button" aria-label="Rename block" title="Rename block">✎</button>':''}</div><p>${esc(bn(n))}${meta.length?' · '+meta.map(esc).join(' · '):''}</p></div></div>
+<div class="block-page-header"><div class="block-page-title-wrap">${mobileBlockContext?`<span class="block-eyebrow">${mobileBlockContext}</span>`:''}<div class="block-heading-line"><h1 id="bname">${esc(bn(n))}</h1>${canManage?'<button class="block-rename" id="rnb" type="button" aria-label="Rename block" title="Rename block">✎</button>':''}</div>${mobileBlockSubtitle?`<p>${mobileBlockSubtitle}</p>`:''}</div></div>
 ${tip('blockpage')}
 <div class="bp block-detail-layout">
  ${summary}
@@ -4573,10 +4683,10 @@ A('[data-mood]',b=>b.onclick=()=>{const v=+b.dataset.mood,cd=b.closest('.card');
 A('[data-ap]',b=>b.onchange=()=>{apSel[b.dataset.ap]=b.checked});if(view==='records')signWire($('#main'));if(view==='home')startSlides();
 A('[data-th]',b=>b.onclick=()=>{setTheme(b.dataset.th);render()});A('[data-su]',b=>b.onclick=()=>suGo(b.dataset.su));A('[data-suhide]',b=>b.onclick=()=>{seen.suHide=1;wr(SK,seen);render()});A('[data-kp]',b=>b.onclick=()=>showProdPick(+b.dataset.kp));
 A('[data-del]',b=>b.onclick=e=>{e.stopPropagation();confirmDel(+b.dataset.del)});
-A('[data-try]',b=>b.onclick=()=>{const q=$('#q');q.value=b.dataset.try;if(window.innerWidth>=900)$('#log').classList.add('open');q.focus();toast('Now press → to log it.')});
+A('[data-try]',b=>b.onclick=()=>{const q=$('#q');q.value=b.dataset.try;syncQuickText();if(window.innerWidth>=900)$('#log').classList.add('open');q.focus();toast('Now press → to log it.')});
 A('[data-cm]',b=>b.onclick=()=>{const[y,m]=calM.split('-').map(Number),d=new Date(y,m-1+ +b.dataset.cm,1);calM=iso(d).slice(0,7);render()});A('[data-gd]',b=>b.onclick=()=>{day=b.dataset.gd;calM=day.slice(0,7);render();window.scrollTo({top:0,behavior:'smooth'})});A('#rftog',b=>b.onclick=()=>{recFiltOpen=!recFiltOpen;render()});A('.cr .row[data-rd]',r=>r.onclick=e=>{if(e.target.closest('button,a,img'))return;day=r.dataset.rd;calM=day.slice(0,7);render();window.scrollTo({top:0,behavior:'smooth'})});
 A('[data-rfl]',el=>{el.onchange=()=>{recF[el.dataset.rfl]=el.value;render()};el.onkeydown=e=>{if(e.key==='Enter')el.blur()}});
-A('[data-dx]',b=>b.onclick=()=>endDemo(b.dataset.dx));
+A('[data-dx]',b=>b.onclick=()=>endDemo(b.dataset.dx));A('#export-info',b=>b.onclick=()=>toast('This downloads Zespri’s 26-column spray-lines CSV. Check any blank fields before uploading.'));
 A('[data-rc]',b=>b.onclick=()=>{recCat=b.dataset.rc;recFolder='all';recForm=false;render()});
 A('[data-rf]',b=>b.onclick=()=>{recFolder=b.dataset.rf;render()});
 on('addc',()=>{const nm=(prompt('Name your new category, for example: Harvest')||'').trim();if(!nm)return;if(Object.values(RC).some(v=>v[0].toLowerCase()===nm.toLowerCase())){toast('That category already exists.');return}
