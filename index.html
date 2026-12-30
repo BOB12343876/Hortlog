@@ -572,7 +572,7 @@ textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 ul.tw{margin:8px 0 12px;padding-left:20px}ul.tw li{margin:0 0 6px}
 #teampg .fi{gap:8px;align-items:center}#teampg .fi small{display:block;margin:0;overflow-wrap:anywhere}#teampg .fi select{max-width:150px;flex:none}#teampg .fi .edb{flex:none}#teampg .rolegd .fi{align-items:flex-start}
 details.tset summary{cursor:pointer;font:800 20px 'Barlow Condensed',sans-serif;padding:6px 0}
-#wk{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(10,23,24,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:wkin .18s ease-out}#wk.out{opacity:0;transition:opacity .2s}
+#wk{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:var(--deep)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:wkin .18s ease-out;isolation:isolate}#wk.out{opacity:0;transition:opacity .2s}
 .wk-box{position:relative;background:var(--deep);color:#fff;padding:22px 26px 26px;min-width:240px;max-width:86vw;text-align:center;overflow:hidden;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
 .wk-sp{width:76px;height:76px;display:block;margin:0 auto 10px;overflow:visible}.wk-flesh{fill:#3A9D23;stroke:#A0643A;stroke-width:3}.wk-core{fill:#E7F2C9}
 .wk-seeds{fill:#0B1F20;transform-origin:32px 32px;animation:wkrot 2.4s linear infinite}.wk-arc{fill:none;stroke:#FFD23F;stroke-width:3;stroke-linecap:round;stroke-dasharray:44 132;transform-origin:32px 32px;animation:wkrot 1.1s linear infinite}
@@ -1965,6 +1965,15 @@ main#main>.tiles.mas .tile{display:flex!important;width:100%!important;min-width
 /* No yellow top stripe is shown when focusing the Orchard details fields. */
 #bizaddress,#bizkpin,#bizharvest{scroll-margin-top:100px}
 </style>
+
+<style id="hortlog-v131-onboarding-ready-card">
+.ob3-ready-card{position:relative;margin:18px 0 8px;padding:18px 18px 17px;background:var(--card);color:var(--ink);border:1px solid var(--map);border-left:7px solid var(--hot);clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));}
+.ob3-ready-card>span{display:block;margin:0 0 9px;color:var(--hot);font:700 12px/1 Barlow,system-ui,sans-serif;letter-spacing:.13em;}
+.ob3-ready-card h3{margin:0 0 7px;font:800 28px/1.05 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;}
+.ob3-ready-card p{margin:0 0 12px;color:var(--soft);font:500 16px/1.45 Barlow,system-ui,sans-serif;}
+.ob3-ready-card>b{display:block;color:var(--deep);font:800 19px/1.1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;}
+@media(prefers-reduced-motion:reduce){.ob3-ready-card{scroll-behavior:auto}}
+</style>
 </head>
 <body class="boot">
 <script>(function(){var T=new URLSearchParams(location.search).get('sign');if(T===null)return;T=String(T);var U='https://hqarztbbnayyjlpzyufp.supabase.co/functions/v1/sign-doc';var H=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><title>Hortlog: sign a document</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Condensed:wght@800&display=swap"><style>*{box-sizing:border-box}:root{--bg:#E6EFEC;--card:#FBFDFC;--ink:#0B1F20;--soft:#4D6665;--line:#D4E3DE}@media(prefers-color-scheme:dark){:root{--bg:#0A1718;--card:#122A2B;--ink:#E6F2EF;--soft:#9DB8B3;--line:#1D6B6C}}html,body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif}.top{background:#0F3D3E;padding:12px 20px;padding-top:calc(12px + env(safe-area-inset-top,0px));min-height:72px}.top .in{max-width:880px;min-height:48px;margin:0 auto;display:flex;align-items:center;justify-content:flex-start}.lg{display:inline-block;font:800 38px/1 \'Barlow Condensed\',sans-serif;color:#fff;letter-spacing:.5px;text-decoration:none}.lg i{font-style:normal;color:#FFD23F}main{max-width:880px;margin:0 auto;padding:18px 16px 40px}h1,p,b,a,label,small{overflow-wrap:anywhere;word-break:break-word}.card{background:var(--card);border:1px solid var(--line);padding:18px}h1{font:800 30px/1.1 \'Barlow Condensed\',sans-serif;margin:0 0 8px}label{display:block;font-weight:600;color:var(--soft);margin:14px 0 4px}input[type=text],textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}canvas{display:block;width:100%;background:#fff;border:1px solid var(--line);touch-action:none}.doc{max-width:100%;display:block;margin:10px 0}.btn{display:inline-block;font:600 17px Barlow,sans-serif;background:#FF6B2C;color:#fff;border:0;padding:12px 20px;margin-top:12px;text-decoration:none;cursor:pointer}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-right:8px}.btn:disabled{opacity:.6}.ck{display:flex;gap:8px;align-items:center;color:var(--ink)}.err{color:#E03131;font-weight:600;min-height:1em}.s{text-align:center;color:var(--soft)}#go{display:block;width:100%;text-align:center;margin-top:18px;font-size:19px}.pitch .btn{display:block;text-align:center}.pitch{margin-top:14px;border-top:6px solid #FFD23F}.pitch h2{font:800 26px/1.1 Barlow Condensed,sans-serif;margin:0 0 6px}</style>
@@ -2501,7 +2510,7 @@ const sb=window.supabase.createClient(SB_URL,SB_KEY);
 const VAPID_PUBLIC='BCfJDZtvSsJ70BqWbqitJ3C53ctfzCnZgPQHzvDroznZcFsiRa8GzSWxWrq4IMN32cPhaLeThuO83wyI2c4jgNw';
 const KEY='hortlog.v1',BK='hortlog.blocks',SK='hortlog.seen';
 const CATS={psa:['PSA','--psa'],dead:['Dead vine','--dead'],buy:['To buy','--buy'],todo:['To do','--todo'],crew:['Crew jobs','--crew'],meet:['Meetings','--bio'],spray:['Spray','--spray'],rec:['Record','--note'],note:['Note','--note']};
-const VER='v129',NEWS=['Mobile home now adapts its greeting to one or multiple orchards.','Quick logging, voice feedback and mobile block cards have been refined.','Profile photos, orchard settings and block controls have been refined.','Block imagery setup is now a guided map, boundary and row-alignment flow.','Mobile records controls are cleaner and easier to reach.'];
+const VER='v131',NEWS=['Onboarding now enables Continue as soon as setup reaches 100%.','Your first record will be waiting in your account when you sign in.','A clearer orchard-ready screen guides you into Hortlog.','Login now opens your saved orchard sooner and keeps the loading screen clear.'];
 const NUM={one:1,two:2,three:3,four:4};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2600,11 +2609,11 @@ async function fixPushPrefs(){try{const reg=await navigator.serviceWorker.getReg
 async function alertsRefresh(quiet){if(!ROLES||!U||!OID)return;if(!window.__fpp){window.__fpp=1;fixPushPrefs()}try{const r=await sb.rpc('todays_alerts',{o:OID});if(r.error)return;ALERTS=r.data||[];setTimeout(cautionCheck,800);
 /* The persistent alert bar stays in the app. Do not push or toast the same 'spraying today' alert on every desktop/app entry. */
 if(view==='home'&&!busy())render()}catch(e){}}
-async function rolesRefresh(){if(!ROLES)return;try{const[m,p]=await Promise.all([sb.rpc('list_members',{o:OID}),sb.from('profiles').select('prefs').eq('user_id',U.id)]);
+async function rolesRefresh(skipAlerts){if(!ROLES)return;try{const[m,p]=await Promise.all([sb.rpc('list_members',{o:OID}),sb.from('profiles').select('prefs').eq('user_id',U.id)]);
 if(!m.error)MEMBERS=m.data||[];
 PROF=(!p.error&&p.data&&p.data[0]&&p.data[0].prefs)||(()=>{try{return JSON.parse(localStorage.getItem('hortlog.prof.'+U.id)||'{}')}catch(e){return {}}})();
 if(R()==='owner'&&!PROF._m){if(B[0]&&B[0].avatar&&!PROF.avatar)PROF.avatar=B[0].avatar;if(B[0]&&B[0].checkins&&!PROF.checkins)PROF.checkins=B[0].checkins;PROF._m=1;saveProf()}}catch(e){}
-await alertsRefresh(true)}
+if(!skipAlerts)await alertsRefresh(true)}
 async function rolesInit(u){const ck='hortlog.rolesc.'+u.id;let cache=null;try{cache=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){}
 let r;try{r=await sb.rpc('my_orchards')}catch(e){r={error:{message:String(e)}}}
 MEMBERS=[];ALERTS=[];PROF={};AUTH={};
@@ -2735,16 +2744,48 @@ const up=Object.keys(B).filter(k=>syncedB[k]!==cur[k]).map(k=>ROLES?{block:+k,da
 try{if(up.length){const r=await sb.from('blocks').upsert(up);if(r.error)throw r.error}
 if(del.length){let q=sb.from('blocks').delete().in('block',del);if(ROLES)q=q.eq('orchard_id',OID);const r=await q;if(r.error)throw r.error}
 syncedB=cur;setSync('Saved ✓')}catch(e){setSync('Offline. Will save when connected.')}}
-async function pull(){if(pending)await push();if(pending)return;
-let qa=sb.from('entries').select(ROLES?'data,user_id':'data').order('id',{ascending:false}),qb=sb.from('blocks').select('block,data');if(ROLES){qa=qa.eq('orchard_id',OID);qb=qb.eq('orchard_id',OID)}const a=await qa,b=await qb;
-if(a.error||b.error){setSync('Offline. Showing your saved copy.');return}
-items=a.data.map(r=>r.data);items.forEach(migrate);B={};b.data.forEach(r=>B[r.block]=r.data);AUTH={};if(ROLES)a.data.forEach(r=>{if(r.data&&r.data.id!=null)AUTH[r.data.id]=r.user_id});
-synced={};items.forEach(i=>synced[i.id]=JSON.stringify(i));syncedB={};Object.keys(B).forEach(k=>syncedB[k]=JSON.stringify(B[k]));
-try{localStorage.setItem(KEY+'.'+scope(),JSON.stringify(items));localStorage.setItem(BK+'.'+scope(),JSON.stringify(B))}catch(e){}
-setSync('Saved ✓');if(ROLES)await rolesRefresh();loaded=true;render();checkAssigned();maybeSetup();checkSprays()}
-async function enter(u){U=u;const st=await rolesInit(u);if(st==='wait')return;await syncHelperTipsFromAccount();if(OID){const ov=seen.orchardVisits||(seen.orchardVisits={}),ok=String(OID);ov[ok]=Math.min(999,(+ov[ok]||0)+1);wr(SK,seen)}deferSetupDuringOnboarding=!!newOrchardName;items=rd(KEY+'.'+scope(),rd(KEY+'.'+u.id,[]));B=rd(BK+'.'+scope(),rd(BK+'.'+u.id,{}));items.forEach(migrate);prevUse=seen.lu||0;seen.lu=Date.now();if(!openCounted){openCounted=true;seen.opens=(seen.opens||0)+1}wr(SK,seen);pending=rd(PK(),false)===true;synced={};syncedB={};loaded=false;
+async function pull(){
+ if(pending)await push();
+ if(pending){setSync('Saved copy available. Will sync when connected.');loaded=true;render();return}
+ const uid=U&&U.id,oid=OID,roleMode=!!ROLES;
+ let qa=sb.from('entries').select(roleMode?'data,user_id':'data').order('id',{ascending:false});
+ let qb=sb.from('blocks').select('block,data');
+ if(roleMode){qa=qa.eq('orchard_id',oid);qb=qb.eq('orchard_id',oid)}
+ const request=Promise.all([qa,qb]);
+ const applyRows=async([a,b])=>{
+  if(!U||U.id!==uid||(roleMode&&(!ROLES||OID!==oid)))return;
+  if(a.error||b.error){setSync('Offline. Showing your saved copy.');loaded=true;render();return}
+  items=(a.data||[]).map(r=>r.data).filter(Boolean);items.forEach(migrate);
+  B={};(b.data||[]).forEach(r=>B[r.block]=r.data);
+  AUTH={};if(roleMode)(a.data||[]).forEach(r=>{if(r.data&&r.data.id!=null)AUTH[r.data.id]=r.user_id});
+  synced={};items.forEach(i=>synced[i.id]=JSON.stringify(i));
+  syncedB={};Object.keys(B).forEach(k=>syncedB[k]=JSON.stringify(B[k]));
+  try{localStorage.setItem(KEY+'.'+scope(),JSON.stringify(items));localStorage.setItem(BK+'.'+scope(),JSON.stringify(B))}catch(e){}
+  setSync('Saved ✓');
+  const roleLoad=roleMode?rolesRefresh(true).catch(()=>{}):Promise.resolve();
+  loaded=true;render();checkAssigned();maybeSetup();checkSprays();
+  roleLoad.then(()=>{
+   if(!U||U.id!==uid||(roleMode&&(!ROLES||OID!==oid)))return;
+   if(roleMode){render();alertsRefresh(true).catch(()=>{})}
+  });
+ };
+ let timer;
+ const result=await Promise.race([
+  request.then(rows=>({rows})),
+  new Promise(resolve=>{timer=setTimeout(()=>resolve({slow:true}),8500)})
+ ]);
+ if(timer)clearTimeout(timer);
+ if(result.slow){
+  setSync('Loading your saved orchard records…');
+  loaded=true;render();
+  request.then(applyRows).catch(()=>setSync('Offline. Showing your saved copy.'));
+  return;
+ }
+ await applyRows(result.rows);
+}
+async function enter(u){U=u;const st=await rolesInit(u);if(st==='wait')return;syncHelperTipsFromAccount().catch(()=>{});if(OID){const ov=seen.orchardVisits||(seen.orchardVisits={}),ok=String(OID);ov[ok]=Math.min(999,(+ov[ok]||0)+1);wr(SK,seen)}deferSetupDuringOnboarding=!!newOrchardName;items=rd(KEY+'.'+scope(),rd(KEY+'.'+u.id,[]));B=rd(BK+'.'+scope(),rd(BK+'.'+u.id,{}));items.forEach(migrate);prevUse=seen.lu||0;seen.lu=Date.now();if(!openCounted){openCounted=true;seen.opens=(seen.opens||0)+1}wr(SK,seen);pending=rd(PK(),false)===true;synced={};syncedB={};loaded=false;
 const a=$('#auth');if(a)a.remove();view='home';blk=null;render();try{localStorage.setItem('hl.acct','1')}catch(e){}if(!seen.goals){try{const g=JSON.parse(localStorage.getItem('hl.goals')||'null');if(g){seen.goals=g;localStorage.removeItem('hl.goals');wr(SK,seen)}}catch(e){}}if(!seen.ob){const pb0=pendingOb(U);if(pb0&&(pb0.orch||pb0.role)){seen.ob=1;seen.micAsk=0;seen.notifAsk=0;try{localStorage.setItem('hortlog.ver',VER)}catch(e){}if(!(seen.goals&&seen.goals.length)&&pb0.goals)seen.goals=pb0.goals.slice();wr(SK,seen)}}if(seen.ob&&seen.micAsk===undefined){seen.micAsk=1;seen.notifAsk=1;wr(SK,seen)}let pv=null;try{pv=localStorage.getItem('hortlog.ver')}catch(e){}try{localStorage.setItem('hortlog.ver',VER)}catch(e){}/* The main What's New flow is handled by showNew(); do not stack the legacy update modal. */
-if(WK)WK.set('Fetching your records','Getting your orchard, blocks and jobs');await pull();const um=(U&&U.user_metadata)||{},tourPending=!!um.hortlog_tour_pending&&!um.hortlog_tour_complete,firstMinutePending=!!um.hortlog_first_minute_flow&&!!um.hortlog_first_minute_pending&&!um.hortlog_first_minute_done,hadNewOrchard=!!newOrchardName;seen.firstMinutePending=firstMinutePending?1:0;if(tourPending||firstMinutePending){seen.fw=0;wr(SK,seen)}if(!seen.ob){const known=(U.user_metadata&&U.user_metadata.onboarded)||(items.length>0&&!INVITED);if(known){seen.ob=1;seen.micAsk=1;seen.notifAsk=1;if(!tourPending)seen.fw=1;wr(SK,seen)}else afterSplash(openOb)}if(ROLES){if(newOrchardName){const B0=B[0]=B[0]||{};B0.biz=newOrchardName;newOrchardName='';const pb=skipPendingObForNewOrchard?null:pendingOb(U);skipPendingObForNewOrchard=false;if(pb){const nb=Math.min(40,Math.max(0,+pb.nb||0));B0.cropType=pb.cropType||'kiwifruit';for(let k=1;k<=nb;k++){if(!B[k])B[k]={rows:60,bays:30};const bd=pb.blockInfo&&pb.blockInfo[k]||{};if(bd.variety)B[k].zespriVariety=bd.variety;if(bd.growingMethod)B[k].zespriGrowingMethod=String(bd.growingMethod).toUpperCase();if(bd.hectares!==undefined&&String(bd.hectares).trim()!==''&&Number.isFinite(Number(bd.hectares))&&Number(bd.hectares)>=0)B[k].hectares=Number(bd.hectares)}seen.biz=1;wr(SK,seen);try{localStorage.removeItem(OB_KEY)}catch(e){}const fn0=(myFullName()||'').split(/\s+/)[0];deferSetupDuringOnboarding=false;afterSplash(()=>showSuccess({title:'Your orchard is ready.',sub:(fn0?fn0+', ':'')+(B0.biz||'your orchard')+' is set up and waiting.',done:()=>setTimeout(showFirstWin,500)}))}else{deferSetupDuringOnboarding=false;if(!hadNewOrchard)afterSplash(()=>setTimeout(maybeSetup,500))}saveB()}else if(OID&&pendingOb(U)){try{localStorage.removeItem(OB_KEY)}catch(e){}}if(joinedMsg){toast('You joined '+joinedMsg+'.');joinedMsg=''}if(INVITED&&!seen.pwset)showSetPw();else{maybeAskName();maybeInviteNudge()}}if((firstMinutePending||tourPending)&&!hadNewOrchard&&!(INVITED&&!seen.pwset))afterSplash(()=>setTimeout(showFirstWin,700));else if(!tourPending&&!firstMinutePending&&!hadNewOrchard&&seen.fw&&!items.length&&!um.hortlog_firstlog_demo_seen&&!seen.firstLogDemo&&!(INVITED&&!seen.pwset))afterSplash(()=>setTimeout(showFirstLogDemo,700))}
+if(WK)WK.set('Fetching your records','Getting your orchard, blocks and jobs');await pull();const um=(U&&U.user_metadata)||{},tourPending=!!um.hortlog_tour_pending&&!um.hortlog_tour_complete,firstMinutePending=!!um.hortlog_first_minute_flow&&!!um.hortlog_first_minute_pending&&!um.hortlog_first_minute_done,hadNewOrchard=!!newOrchardName;seen.firstMinutePending=firstMinutePending?1:0;if(tourPending||firstMinutePending){seen.fw=0;wr(SK,seen)}if(!seen.ob){const known=(U.user_metadata&&U.user_metadata.onboarded)||(items.length>0&&!INVITED);if(known){seen.ob=1;seen.micAsk=1;seen.notifAsk=1;if(!tourPending)seen.fw=1;wr(SK,seen)}else afterSplash(openOb)}if(ROLES){if(newOrchardName){const B0=B[0]=B[0]||{};B0.biz=newOrchardName;newOrchardName='';const pb=skipPendingObForNewOrchard?null:pendingOb(U);skipPendingObForNewOrchard=false;if(pb){const nb=Math.min(40,Math.max(0,+pb.nb||0));B0.cropType=pb.cropType||'kiwifruit';for(let k=1;k<=nb;k++){if(!B[k])B[k]={rows:60,bays:30};const bd=pb.blockInfo&&pb.blockInfo[k]||{};if(bd.variety)B[k].zespriVariety=bd.variety;if(bd.growingMethod)B[k].zespriGrowingMethod=String(bd.growingMethod).toUpperCase();if(bd.hectares!==undefined&&String(bd.hectares).trim()!==''&&Number.isFinite(Number(bd.hectares))&&Number(bd.hectares)>=0)B[k].hectares=Number(bd.hectares)}seen.biz=1;wr(SK,seen);try{localStorage.removeItem(OB_KEY)}catch(e){}const fn0=(myFullName()||'').split(/\s+/)[0];deferSetupDuringOnboarding=false;afterSplash(()=>showSuccess({title:'Your orchard is ready!',sub:(fn0?fn0+', ':'')+(B0.biz||'your orchard')+' is set up and waiting.',done:()=>setTimeout(showFirstWin,500)}))}else{deferSetupDuringOnboarding=false;if(!hadNewOrchard)afterSplash(()=>setTimeout(maybeSetup,500))}saveB()}else if(OID&&pendingOb(U)){try{localStorage.removeItem(OB_KEY)}catch(e){}}if(joinedMsg){toast('You joined '+joinedMsg+'.');joinedMsg=''}if(INVITED&&!seen.pwset)showSetPw();else{maybeAskName();maybeInviteNudge()}}if((firstMinutePending||tourPending)&&!hadNewOrchard&&!(INVITED&&!seen.pwset))afterSplash(()=>setTimeout(showFirstWin,700));else if(!tourPending&&!firstMinutePending&&!hadNewOrchard&&seen.fw&&!items.length&&!um.hortlog_firstlog_demo_seen&&!seen.firstLogDemo&&!(INVITED&&!seen.pwset))afterSplash(()=>setTimeout(showFirstLogDemo,700))}
 function coach(n,t){const tile=document.querySelector('.tw2 .tile[data-blk="'+n+'"]');if(!tile)return;const w=tile.closest('.tw2'),o=document.body.appendChild(Object.assign(document.createElement('div'),{id:'coach'}));
 o.innerHTML=`<div class="cbox cut"><b>${esc(t)}</b><div class="acts"><button class="btn alt" id="cok">Got it</button></div></div>`;w.classList.add('spot');if(w.scrollIntoView)w.scrollIntoView({block:'center'});
 const done=()=>{o.remove();w.classList.remove('spot')};$('#cok').onclick=done;o.onclick=e=>{if(e.target===o)done()};tile.addEventListener('click',done,{once:true})}
@@ -3149,7 +3190,7 @@ syncThemeColor();
 try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themeNow()==='auto')syncThemeColor()})}catch(e){}
 function setTheme(t){try{if(t==='auto'){localStorage.removeItem('hortlog.theme');document.documentElement.removeAttribute('data-theme')}else{localStorage.setItem('hortlog.theme',t);document.documentElement.setAttribute('data-theme',t)}}catch(e){}syncThemeColor()}
 const themeCard=()=>{const t=themeNow();return card('var(--note)',`<h2>Appearance</h2><div class="acts">${[['auto','Auto'],['light','Light'],['dark','Dark']].map(x=>`<button class="btn ${t===x[0]?'':'alt'}" data-th="${x[0]}">${x[1]}</button>`).join('')}</div><p class="hint" style="margin:6px 0 0">Auto follows this device.</p>`)};
-const APP_VER='v130',WHATS_NEW=['Mobile home now adapts its greeting to one or multiple orchards.','Quick logging, voice feedback and mobile block cards have been refined.','Profile photos, orchard settings and block controls have been refined.','Block imagery setup is now a guided map, boundary and row-alignment flow.','Mobile records controls are cleaner and easier to reach.'],TOUR=[];
+const APP_VER='v131',WHATS_NEW=['Onboarding now enables Continue as soon as setup reaches 100%.','Your first record will be waiting in your account when you sign in.','A clearer orchard-ready screen guides you into Hortlog.','Login now opens your saved orchard sooner and keeps the loading screen clear.'],TOUR=[];
 function showNew(){if($('#wnq'))return;seen.ver=APP_VER;wr(SK,seen);const e=document.body.appendChild(Object.assign(document.createElement('div'),{id:'wnq',className:'ov'}));
 e.innerHTML=`<div class="box cut"><h2>What’s new in ${APP_VER}</h2><ul style="margin:6px 0 10px;padding-left:20px;font-weight:600">${WHATS_NEW.map(x=>`<li style="margin:6px 0">${esc(x)}</li>`).join('')}</ul><div class="acts">${TOUR.length?'<button class="btn" id="wnt">Show me how</button>':''}<button class="btn${TOUR.length?' alt':''}" id="wnok">Got it</button></div></div>`;
 $('#wnok').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove()};if($('#wnt'))$('#wnt').onclick=()=>{seen.ver=APP_VER;wr(SK,seen);e.remove();openTour()}}
@@ -3235,7 +3276,7 @@ function working(t,sub){const old=document.getElementById('wk');if(old)old.remov
 const seeds=Array.from({length:10},(_,k)=>{const a=k*36*Math.PI/180,x=(32+11*Math.cos(a)).toFixed(1),y=(32+11*Math.sin(a)).toFixed(1);return `<ellipse cx="${x}" cy="${y}" rx="1.5" ry="2.6" transform="rotate(${k*36+90} ${x} ${y})"/>`}).join('');
 e.innerHTML=`<div class="wk-box"><svg class="wk-sp" viewBox="0 0 64 64" aria-hidden="true"><circle class="wk-flesh" cx="32" cy="32" r="22"/><circle class="wk-arc" cx="32" cy="32" r="28"/><g class="wk-seeds">${seeds}</g><circle class="wk-core" cx="32" cy="32" r="5"/></svg><b id="wkt">${esc(t)}</b><span id="wks">${esc(sub||'')}</span><i class="wk-bar"></i></div>`;
 document.body.appendChild(e);const t0=Date.now(),h={set(a,b){const x=document.getElementById('wkt'),y=document.getElementById('wks');if(x&&a!=null)x.textContent=a;if(y&&b!=null)y.textContent=b},done(){if(WK===h)WK=null;const k=Math.max(0,450-(Date.now()-t0));setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),220)},k)}};
-setTimeout(()=>{if(document.body.contains(e))h.done()},90000);WK=h;return h}
+const slowNotice=setTimeout(()=>{if(document.body.contains(e))h.set('Still getting your orchard ready','This is taking longer than usual. Your saved records will open as soon as they are available.')},12000);h.done=()=>{clearTimeout(slowNotice);if(WK===h)WK=null;const k=Math.max(0,450-(Date.now()-t0));setTimeout(()=>{e.classList.add('out');setTimeout(()=>e.remove(),220)},k)};WK=h;return h}
 function showSuccess(o){
 o=o||{};const old=document.getElementById('sux');if(old)old.remove();const e=document.createElement('div');e.id='sux';e.setAttribute('role','status');
 e.innerHTML=`<svg class="sx-orchard-art" viewBox="0 0 240 170" aria-hidden="true">
@@ -3422,7 +3463,7 @@ else if(OBW.s==='blocks'){const tiles=n=>Array.from({length:n},(_,k)=>`<span cla
 else if(OBW.s==='blockDetails'){const count=Math.max(1,Math.min(30,+OBW.nb||1));let blockValidationAttempted=false;h=`<div class="ob-block-top"><h2 class="ob3-h">A little about <i>${count===1?'the block':'each block'}.</i></h2><button type="button" class="lnk" id="obblockskip">Skip for now</button></div><p class="ob3-p">Choose the variety, planted area and growing method for each block.</p><p id="obm" class="hint ob-block-msg"></p><div class="ob-block-grid">${Array.from({length:count},(_,ix)=>{const n=ix+1,v=OBW.blockInfo[n]||{};return `<section class="ob-block-detail"><b>Block ${n}</b><div class="ob-block-fields"><label>Variety<select data-obvar="${n}"><option value="">Choose variety</option>${ZESPRI_VARIETIES.map(q=>`<option value="${q.code}" ${v.variety===q.code?'selected':''}>${esc(q.name+' — '+q.brand)}</option>`).join('')}</select></label><label>Hectares<input type="number" min="0" step="0.01" data-obha="${n}" value="${esc(v.hectares??'')}" placeholder="e.g. 2.4"></label><label>Growing method<select data-obgm="${n}"><option value="">Choose method</option>${ZESPRI_GROWING_METHODS.map(q=>`<option value="${q.code}" ${v.growingMethod===q.code?'selected':''}>${esc(q.code+' — '+q.name)}</option>`).join('')}</select></label></div><small class="ob-block-error" hidden>Choose a variety, hectares and growing method.</small></section>`}).join('')}</div>`;const saveBlockInputs=()=>{document.querySelectorAll('#auth [data-obvar]').forEach(el=>{const n=el.dataset.obvar;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{variety:el.value})});document.querySelectorAll('#auth [data-obha]').forEach(el=>{const n=el.dataset.obha;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{hectares:el.value})});document.querySelectorAll('#auth [data-obgm]').forEach(el=>{const n=el.dataset.obgm;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{growingMethod:el.value})});obSave()};const validateBlockCard=card=>{if(!card)return true;const fields=[{el:card.querySelector('[data-obvar]'),valid:el=>!!el.value.trim()},{el:card.querySelector('[data-obha]'),valid:el=>el.value.trim()!==''&&Number(el.value)>0},{el:card.querySelector('[data-obgm]'),valid:el=>!!el.value.trim()}];const missing=fields.filter(f=>!f.el||!f.valid(f.el));const anyEntered=fields.some(f=>f.el&&String(f.el.value||'').trim()!=='');card.classList.toggle('invalid',missing.length>0&&!anyEntered);card.classList.toggle('incomplete',missing.length>0&&anyEntered);fields.forEach(f=>{const label=f.el&&f.el.closest('label');if(label)label.classList.toggle('field-invalid',!f.el||!f.valid(f.el))});const er=card.querySelector('.ob-block-error');if(er){er.hidden=missing.length===0;er.textContent=anyEntered?(missing.length===1?'Complete the highlighted field.':'Complete the highlighted fields.'):'Add the block details, or use Skip for now.'}return missing.length===0};chk=()=>{saveBlockInputs();blockValidationAttempted=true;let ok=true;document.querySelectorAll('#auth .ob-block-detail').forEach(card=>{if(!validateBlockCard(card))ok=false});if(!ok)nm('Complete the highlighted fields, or use Skip for now.');else nm('');return ok};after=()=>{const vars=[...document.querySelectorAll('#auth [data-obvar]')],areas=[...document.querySelectorAll('#auth [data-obha]')],methods=[...document.querySelectorAll('#auth [data-obgm]')],refreshCard=card=>{if(blockValidationAttempted)validateBlockCard(card)};vars.forEach(el=>el.onchange=()=>{const n=el.dataset.obvar;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{variety:el.value});obSave();refreshCard(el.closest('.ob-block-detail'));nm('')});areas.forEach(el=>el.oninput=()=>{const n=el.dataset.obha;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{hectares:el.value});obSave();refreshCard(el.closest('.ob-block-detail'));nm('')});methods.forEach(el=>el.onchange=()=>{const n=el.dataset.obgm;OBW.blockInfo[n]=Object.assign({},OBW.blockInfo[n]||{},{growingMethod:el.value});obSave();refreshCard(el.closest('.ob-block-detail'));nm('')});const sk=$('#obblockskip');if(sk)sk.onclick=()=>{saveBlockInputs();OBW.blockDetailsSkipped=true;go(1)}}}
 else if(OBW.s==='firstjob'){
  const example=obFirstExample();
- h=`<section class="ob3-first-job-card"><h2 class="ob3-h">Let’s add your <i>first record.</i></h2><p class="ob3-p">Start with a real job or observation you want to keep track of. We’ll save it in your orchard so it’s there when you need it.</p><label class="ob3-first-job-label" for="obfirstjob">What would you like to record?</label><input id="obfirstjob" type="text" maxlength="240" autocomplete="off" placeholder="${esc(example)}" value="${esc(OBW.firstJob||'')}"><p id="obm" class="ob3-first-job-help">Saved in your orchard records so you can find it again. You can add more any time.</p></section>`;
+ h=`<section class="ob3-first-job-card"><h2 class="ob3-h">Let’s add your <i>first record.</i></h2><p class="ob3-p">Start with a real job or observation you want to keep track of. We’ll save it to your account, ready and waiting when you sign in.</p><label class="ob3-first-job-label" for="obfirstjob">What would you like to record?</label><input id="obfirstjob" type="text" maxlength="240" autocomplete="off" placeholder="${esc(example)}" value="${esc(OBW.firstJob||'')}"></section>`;
  cta=String(OBW.firstJob||'').trim()?'Use this as my first log':'Skip for now';
  chk=()=>{OBW.firstJob=($('#obfirstjob')&&$('#obfirstjob').value||'').trim();obSave();return true};
  after=()=>{const f=$('#obfirstjob'),b=$('#obnext');if(f){f.oninput=()=>{OBW.firstJob=f.value.trim();obSave();if(b)b.textContent=OBW.firstJob?'Use this as my first log':'Skip for now'};f.onkeydown=ev=>{if(ev.key==='Enter')$('#obnext').click()}}};
@@ -3440,23 +3481,49 @@ else if(OBW.s==='build'){
   const enableContinue=()=>{
    const wasDone=!!OBW.seedlingDone;
    OBW.seedlingDone=true;
-   if(!wasDone){obSave();queueAnalyticsMilestone('onboarding_step_completed','build')}
+   obSave();
+   if(!wasDone)queueAnalyticsMilestone('onboarding_step_completed','build');
    setProgress(100);
    if(next){
-    next.disabled=false;next.removeAttribute('disabled');next.textContent='Continue';
-    next.setAttribute('aria-label','Continue');next.setAttribute('aria-disabled','false');
-    next.style.opacity='1';next.style.pointerEvents='auto';
-    next.onclick=()=>{if(OBW.s!=='build'||!OBW.seedlingDone)return;OBW.s='ready';OBdir=1;obSave();showOnb()};
+    next.disabled=false;
+    next.removeAttribute('disabled');
+    next.classList.remove('disabled','is-disabled','loading');
+    next.setAttribute('aria-label','Continue');
+    next.setAttribute('aria-disabled','false');
+    next.textContent='Continue';
+    next.style.opacity='1';
+    next.style.pointerEvents='auto';
+    next.style.filter='none';
+    next.style.cursor='pointer';
    }
   };
   if(complete){enableContinue();return}
-  if(next){next.disabled=true;next.setAttribute('disabled','');next.setAttribute('aria-disabled','true');next.textContent='Setting up…';next.style.pointerEvents='none'}
+  if(next){
+   next.disabled=true;
+   next.setAttribute('disabled','');
+   next.setAttribute('aria-disabled','true');
+   next.textContent='Setting up…';
+   next.style.opacity='.55';
+   next.style.pointerEvents='none';
+  }
   let pc=0;
-  const tick=()=>{if(OBW.s!=='build')return;pc=Math.min(100,pc+Math.round(1+Math.random()*13));setProgress(pc);if(pc>=100){enableContinue();return}obLater(tick,Math.random()<.25?450+Math.random()*500:70+Math.random()*340)};
+  const tick=()=>{
+   if(OBW.s!=='build')return;
+   pc=Math.min(100,pc+Math.max(1,Math.round(1+Math.random()*13)));
+   setProgress(pc);
+   if(pc>=100){enableContinue();return}
+   obLater(tick,Math.random()<.25?450+Math.random()*500:70+Math.random()*340);
+  };
   obLater(tick,500)
  }
 }
-else if(OBW.s==='ready'){const gl=(OBW.goals||[]).filter(g=>PLAN[g]);h=obOwner()?`<h2 class="ob3-h">${esc(OBW.orch||'Your orchard')} is <i>ready.</i></h2><p class="ob3-p">Your orchard is set up and your ${OBW.nb} block${OBW.nb===1?' is':'s are'} waiting.</p><div class="ob3-tiles" style="margin:0 0 14px">${Array.from({length:Math.min(OBW.nb,12)},(_,k)=>`<span class="ob3-tile on" style="animation-delay:${k*50}ms">Block ${k+1}</span>`).join('')}${OBW.nb>12?`<span class="ob3-tile on">+${OBW.nb-12}</span>`:''}</div><ul class="ob2-plan">${gl.slice(0,3).map(g=>`<li><b>${PLAN[g][0]}</b><span>${PLAN[g][1]}</span></li>`).join('')}</ul>`:`<h2 class="ob3-h">Your profile is <i>ready.</i></h2><p class="ob3-p">Create your account, then ask your manager to invite you. You will see what your role allows.</p>`;cta=OBW.authed?'Finish setup':'Create account to continue'}
+else if(OBW.s==='ready'){
+ const orchName=String(OBW.orch||'your orchard').trim();
+ h=obOwner()
+  ?`<p class="ob3-k">YOUR ORCHARD IS READY</p><h2 class="ob3-h">Your orchard’s <i>ready!</i></h2><p class="ob3-p">Everything is set up. Just sign in to start using Hortlog.</p><section class="ob3-ready-card"><span>YOU’RE READY TO GO</span><h3>${esc(orchName)}</h3><p>Your orchard details have been saved. Your records, blocks and jobs are ready and waiting for you.</p><b>Ready when you are.</b></section>`
+  :`<p class="ob3-k">YOUR PROFILE IS READY</p><h2 class="ob3-h">You’re <i>ready!</i></h2><p class="ob3-p">Everything is set up. Sign in to start using Hortlog.</p><section class="ob3-ready-card"><span>YOU’RE READY TO GO</span><p>Your profile details are saved. Sign in and your orchard access will be ready when your manager invites you.</p><b>Ready when you are.</b></section>`;
+ cta=OBW.authed?'Finish setup':'Sign in to Hortlog'
+}
 else{h=`<h2 class="ob3-h">Save your <i>${obOwner()?'orchard':'profile'}.</i></h2><p class="ob3-p">Last step. Then you are in.</p>${GBTN}<div class="ob2-or"><span>or use your email</span></div><input id="em" type="email" placeholder="Email" autocomplete="email" value="${esc(OBW.em||'')}"><div style="height:10px"></div><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="new-password"><div id="obm" class="hint"></div><button class="btn" id="obcreate" style="width:100%">Create my account</button><p class="ob3-p" style="text-align:center;margin:12px 0 0">Already have an account? <button class="lnk" id="obin">Log in</button></p><p class="ob3-legal" style="margin:16px 0 0">By continuing, you agree to the Hortlog <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</p>`;nocta=true;after=()=>{const g=$('#agg');if(g)g.addEventListener('click',()=>obSave(),true);$('#obin').onclick=()=>{mode='in';showAuth()};
 $('#obcreate').onclick=async()=>{const em=$('#em').value.trim(),pw=$('#pw').value;if(!em){nm('Type your email address first.');return}if(pw.length<6){nm('Your password needs at least 6 characters.');return}OBW.em=em;obSave();nm('');$('#obcreate').disabled=true;const wk=working('Creating your account',obOwner()?'Setting up '+(OBW.orch||'your orchard'):'Setting up your profile');
 const firstMinuteFlow=!!OBW.firstMinuteFlow,firstJob=firstMinuteFlow?String(OBW.firstJob||'').trim():'',meta={full_name:OBW.fn,requested_role:OBW.role,requested_role_other:OBW.role==='other'?(OBW.roleOther||''):'',goals:OBW.goals.join(','),crop_type:obOwner()?OBW.cropType:'',ob_block_info:obOwner()?JSON.stringify(OBW.blockInfo||{}):'',ob_orch:obOwner()?OBW.orch:'',ob_blocks:obOwner()?String(OBW.nb):'',onboarded:true,hortlog_tour_pending:!firstMinuteFlow,hortlog_tour_complete:false,hortlog_first_minute_flow:firstMinuteFlow,hortlog_first_minute_pending:!!firstJob,hortlog_first_minute_done:false,hortlog_first_minute_skipped:firstMinuteFlow&&!firstJob,hortlog_first_job:firstJob,hortlog_firstlog_demo_seen:firstMinuteFlow};
